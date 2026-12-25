@@ -1,5 +1,6 @@
 import { useLocation } from '@tanstack/react-router';
 import { useEffect, useId, useRef, useState } from 'react';
+import { EditionNotice } from '#/components/edition-notice';
 import { ExternalLink } from '#/components/external-link';
 import { CloseIcon, ExternalIcon, GithubIcon, MenuIcon } from '#/components/icons';
 import { LocaleLink } from '#/components/locale-link';
@@ -7,6 +8,9 @@ import { ICON_BUTTON_CLASS, SiteControls } from '#/components/site-controls';
 import { DROPDOWN_ITEM_CLASS, DropdownMenu } from '#/components/ui/dropdown-menu';
 import { ScrollHint } from '#/components/ui/scroll-hint';
 import { WidgetFilter } from '#/components/widget-filter';
+import { WidgetLink, WidgetName } from '#/components/widget-link';
+import { LISTED_OVERLAYS, LISTED_TOOLS, LISTED_WIDGETS, type ListedWidget } from '#/lib/cloud';
+import { EDITION } from '#/lib/edition';
 import { useI18n } from '#/lib/i18n';
 import { type SitePath, stripLocale } from '#/lib/i18n/paths';
 import { CONTENT_PATHS, LINKS } from '#/lib/links';
@@ -14,9 +18,6 @@ import {
   type CategoryFilter,
   getWidget,
   inCategory,
-  OVERLAYS,
-  TOOLS,
-  WIDGETS,
   type WidgetEntry,
   type WidgetId,
 } from '#/lib/widgets';
@@ -52,10 +53,16 @@ const NAV_LINK_CLASS =
 const GROUP_LABEL_CLASS =
   'px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400';
 
+/** The header, under the notice that names this edition; a tool in an OBS dock gets no notice. */
 export function SiteHeader(props: SiteHeaderProps) {
-  if (props.variant === 'compact') return <CompactHeader {...props} />;
   if (props.variant === 'tool') return <ToolHeader {...props} />;
-  return <FullHeader />;
+  return (
+    <>
+      <SkipLink />
+      <EditionNotice />
+      {props.variant === 'compact' ? <CompactHeader {...props} /> : <FullHeader />}
+    </>
+  );
 }
 
 function ToolHeader({ title, widgetId }: Extract<SiteHeaderProps, { variant: 'tool' }>) {
@@ -100,15 +107,18 @@ function HomeLink({ showName }: { showName: boolean }) {
     >
       <img src="/senchabot-logo.svg" alt="" width={28} height={28} className="size-7" />
       {showName && (
-        <span className="whitespace-nowrap">
-          {base} <span className="text-green-600 dark:text-green-400">{rest.join(' ')}</span>
+        <span className="whitespace-nowrap leading-tight">
+          {base} <span className="text-green-600 dark:text-green-400">{rest.join(' ')}</span>{' '}
+          <span className="block text-[11px] leading-tight font-medium text-zinc-500 dark:text-zinc-400">
+            {EDITION}
+          </span>
         </span>
       )}
     </LocaleLink>
   );
 }
 
-function WidgetIconTile({ widget, size = 'md' }: { widget: WidgetEntry; size?: 'sm' | 'md' }) {
+function WidgetIconTile({ widget, size = 'md' }: { widget: ListedWidget; size?: 'sm' | 'md' }) {
   return (
     <span
       className={`flex shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-green-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-green-400 ${
@@ -121,23 +131,23 @@ function WidgetIconTile({ widget, size = 'md' }: { widget: WidgetEntry; size?: '
 }
 
 /** No platform chips here: eleven repeats of the same pair ran the menu off the screen. */
-function WidgetMenuLink({ widget }: { widget: WidgetEntry }) {
+function WidgetMenuLink({ widget }: { widget: ListedWidget }) {
   const { t } = useI18n();
   return (
-    <LocaleLink
-      to={widget.setupPath}
+    <WidgetLink
+      widget={widget}
       className="flex gap-3 rounded-lg p-2.5 transition-colors hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 dark:hover:bg-zinc-800/70"
     >
       <WidgetIconTile widget={widget} />
       <span className="min-w-0">
         <span className="block text-sm font-medium text-zinc-900 dark:text-white">
-          {t(widget.nameKey)}
+          <WidgetName widget={widget} />
         </span>
         <span className="mt-0.5 block text-xs leading-snug text-zinc-500 dark:text-zinc-400">
           {t(widget.taglineKey)}
         </span>
       </span>
-    </LocaleLink>
+    </WidgetLink>
   );
 }
 
@@ -147,13 +157,15 @@ function useWidgetGroups() {
   const [category, setCategory] = useState<CategoryFilter>('all');
   const groups = (
     [
-      ['overlays', OVERLAYS],
-      ['tools', TOOLS],
+      ['overlays', LISTED_OVERLAYS],
+      ['tools', LISTED_TOOLS],
     ] as const
   )
     .map(([group, widgets]) => [group, inCategory(widgets, category)] as const)
     .filter(([, widgets]) => widgets.length > 0);
-  const filter = <WidgetFilter widgets={WIDGETS} value={category} onChange={setCategory} compact />;
+  const filter = (
+    <WidgetFilter widgets={LISTED_WIDGETS} value={category} onChange={setCategory} compact />
+  );
   return { groups, filter };
 }
 
@@ -321,7 +333,6 @@ function FullHeader() {
   const { t } = useI18n();
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-zinc-50/80 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/75">
-      <SkipLink />
       <div className="relative mx-auto flex h-14 max-w-6xl items-center gap-2 px-4">
         <HomeLink showName />
         <nav
@@ -376,13 +387,15 @@ function WidgetSwitcher({ current, title }: { current: WidgetEntry; title: strin
               const isCurrent = widget.id === current.id;
               return (
                 <li key={widget.id}>
-                  <LocaleLink
-                    to={widget.setupPath}
+                  <WidgetLink
+                    widget={widget}
                     aria-current={isCurrent ? 'page' : undefined}
                     className={DROPDOWN_ITEM_CLASS}
                   >
                     <WidgetIconTile widget={widget} size="sm" />
-                    <span className="flex-1">{t(widget.nameKey)}</span>
+                    <span className="flex-1">
+                      <WidgetName widget={widget} />
+                    </span>
                     {isCurrent && (
                       <svg
                         className="size-4 shrink-0"
@@ -395,7 +408,7 @@ function WidgetSwitcher({ current, title }: { current: WidgetEntry; title: strin
                         <path strokeLinecap="round" strokeLinejoin="round" d="m5 12 5 5L20 7" />
                       </svg>
                     )}
-                  </LocaleLink>
+                  </WidgetLink>
                 </li>
               );
             })}
@@ -412,7 +425,6 @@ function CompactHeader({ title, widgetId }: Extract<SiteHeaderProps, { variant: 
 
   return (
     <header className="mx-auto flex min-h-12 w-full max-w-6xl items-center gap-2 px-4">
-      <SkipLink />
       <HomeLink showName={false} />
       <span aria-hidden="true" className="text-zinc-300 dark:text-zinc-700">
         /

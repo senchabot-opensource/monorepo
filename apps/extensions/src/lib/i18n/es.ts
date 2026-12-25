@@ -88,7 +88,7 @@ export const es: typeof en = {
     },
     footer: {
       about:
-        'Overlays y herramientas de stream gratis para Twitch y Kick. Sin iniciar sesión, sin descargas y con el código abierto.',
+        'La Community Edition de código abierto de Senchabot Extensions: overlays y herramientas de stream gratis para Twitch y Kick, sin iniciar sesión y sin descargas.',
       license: 'GPL-3.0, código fuente en GitHub',
       social: 'Senchabot en redes sociales',
       guides: 'Guías',
@@ -101,6 +101,84 @@ export const es: typeof en = {
       discussions: 'GitHub Discussions',
       reportBug: 'Reporta un error o pide un widget',
       notAffiliated: 'Sin relación oficial con Twitch ni Kick.',
+    },
+  },
+  cloud: {
+    name: 'Versión en la nube',
+    notice: 'Esta es la Community Edition de Senchabot Extensions.',
+    openPage: 'Abrir esta página en la versión en la nube',
+    openHome: 'Abrir la versión en la nube',
+    widgets: {
+      banHammer: {
+        name: 'Martillo de Ban',
+        tagline:
+          'Un martillo cae en el stream cada vez que un mod banea a alguien o le da timeout.',
+      },
+      firstChatter: {
+        name: 'Bienvenida al Primer Mensaje',
+        tagline:
+          'Da la bienvenida en el stream, con su nombre, a cada espectador que escribe por primera vez en el chat.',
+      },
+      giftMenu: {
+        name: 'Menú de Regalos',
+        tagline:
+          'Tu menú de lo que consiguen las subs regaladas: se ilumina con el nombre de quien regala cuando llegan.',
+      },
+      hypeMeter: {
+        name: 'Medidor de Hype',
+        tagline:
+          'Subs, regalos, cheers y raids llenan una barra que sube de nivel mientras dura el hype.',
+      },
+      tugOfWar: {
+        name: 'Tira y Afloja',
+        tagline:
+          'Dos chats, tus subs y el resto, o dos equipos de espectadores tiran de una cuerda uno contra otro.',
+      },
+      parachuteJump: {
+        name: 'Salto en Paracaídas',
+        tagline:
+          'Los espectadores escriben !jump o !atla, bajan en paracaídas e intentan aterrizar en una plataforma.',
+      },
+      supportGoal: {
+        name: 'Meta de Apoyo',
+        tagline:
+          'Una barra de meta que las subs, los Bits y los Kicks llenan juntos. Tú decides qué cuenta y cuánto.',
+      },
+      commandRotator: {
+        name: 'Rotador de Comandos',
+        tagline: 'Rota tus comandos del chat, como !discord, con una animación elegante.',
+      },
+      snowfall: {
+        name: 'Nieve',
+        tagline:
+          'Nieve que cae, se acumula, se derrite y se vuelve hielo, con un árbol de Navidad.',
+      },
+      goalList: {
+        name: 'Lista de Metas',
+        tagline: 'Metas de subs, Bits, Kicks y seguidores que tus mods tachan desde el chat.',
+      },
+      pomodoro: {
+        name: 'Temporizador Pomodoro',
+        tagline:
+          'Rondas de concentración y descansos que se turnan solos, para streams de estudio y coworking.',
+      },
+      clipReplay: {
+        name: 'Repetición de Clips',
+        tagline: 'Tus mejores clips en bucle: el chat vota el siguiente entre tres.',
+      },
+    },
+    guides: {
+      multistream: {
+        title: 'Herramientas de multistream gratis para OBS, Streamlabs y más',
+        summary:
+          'Qué necesita un multistream, en qué programas de streaming funcionan los overlays, cómo se juntan los chats de Twitch, Kick y TikTok LIVE, y cada herramienta con sus plataformas.',
+      },
+      tiktok: {
+        title:
+          'Cómo mostrar el chat, los regalos y los follows de TikTok LIVE en tus overlays de OBS',
+        summary:
+          'Vincular tu canal de TikTok con un código en tu biografía, qué overlays y herramientas leen TikTok LIVE, cómo cuentan los regalos y las monedas, y qué revisar si no aparece nada.',
+      },
     },
   },
   widgets: {
@@ -333,9 +411,9 @@ export const es: typeof en = {
     urlSettingsTitle: 'Tu configuración vive en la URL',
     urlSettingsText:
       'La configuración del widget se guarda en la propia URL, así que no necesitas una cuenta para conservarla. Guarda la URL y siempre tendrás tu widget.',
-    senchabotTitle: '¿También necesitas un bot de chat? Prueba Senchabot',
+    senchabotTitle: 'Conoce Senchabot, tu copiloto en todas las plataformas',
     senchabotText:
-      'El equipo detrás de estos widgets también hace Senchabot: comandos de chat personalizados, temporizadores y shoutouts en Twitch, además de un aviso en tu servidor de Discord cuando empiezas el directo.',
+      'El equipo detrás de estos widgets también hace Senchabot, un solo panel para Twitch, Kick, YouTube, TikTok y Discord: comandos de chat, temporizadores y una economía de monedas, avisos de directo en tu servidor de Discord y todos tus chats juntos en el Gestor de transmisión. Esa es la versión en la nube; la Community Edition solo trae los bots de Twitch y Discord.',
     senchabotCta: 'Visita senchabot.com',
     communityTitle: 'Participa',
     communityLead: 'Es código abierto, y hay varias formas fáciles de ayudar.',
@@ -352,16 +430,16 @@ export const es: typeof en = {
       'Sí. Todos los widgets y herramientas son gratis, sin plan de pago y sin marca de agua en tus overlays. El proyecto es de código abierto y lo hace el equipo de Senchabot.',
     faq2Q: '¿Qué significa exactamente "sin iniciar sesión"?',
     faq2A:
-      'Nunca inicias sesión ni conectas tu cuenta de Twitch o Kick. Escribes el nombre de tu canal y el widget lee el chat público de ese canal de forma anónima, como un espectador sin sesión iniciada. Así que ve lo que cualquiera puede ver en el chat, y nada más.',
+      'Nunca inicias sesión ni conectas tu cuenta de Twitch o Kick. Escribes el nombre de tu canal y el widget lee el chat público de ese canal de forma anónima, como un espectador sin sesión iniciada. Así que ve lo que cualquiera puede ver en el chat, y nada más. Las excepciones son unos pocos extras: las alertas y metas de follows, el chat de YouTube y los clips de Twitch usan tu conexión con Senchabot, y esas páginas de configuración las abres desde el Dashboard de Senchabot.',
     faq3Q: '¿Con qué programas de streaming funciona?',
     faq3A:
       'Con OBS Studio y otros programas que admiten fuentes de navegador. Añade la URL del widget como fuente de navegador y usa el tamaño que aparece en la página de configuración.',
     faq4Q: '¿Puedo usar Twitch y Kick juntos?',
     faq4A:
-      'Sí. Caja de Chat, Muro de Emotes, Sub Sprout, Subathon Timer, Alertas de Stream, Meta de Subs, Contador, Lista de Eventos, Créditos Finales, Fila de Espectadores, Ranking de Apoyos, Rótulos, Lista de Tareas, Combo de Emotes, Mensaje Destacado, Meta de Bits y Kicks, Clima, Encuesta de Chat, Cuenta Regresiva, Overlay HUD IRL y Ruleta aceptan un canal de Twitch y uno de Kick en la misma URL. OBS Bridge también puede escuchar los dos chats a la vez. Sorteo funciona en una sola plataforma a la vez.',
+      'Sí. Caja de Chat, Muro de Emotes, Sub Sprout, Subathon Timer, Alertas de Stream, Meta de Subs, Meta de Seguidores, Contador, Lista de Eventos, Créditos Finales, Fila de Espectadores, Ranking de Apoyos, Rótulos, Lista de Tareas, Lista de Metas, Combo de Emotes, Martillo de Ban, Bienvenida al Primer Mensaje, Menú de Regalos, Medidor de Hype, Tira y Afloja, Salto en Paracaídas, Mensaje Destacado, Meta de Bits y Kicks, Meta de Apoyo, Clima, Nieve, Encuesta de Chat, Cuenta Regresiva, Temporizador Pomodoro, Overlay HUD IRL, Repetición de Clips y Ruleta aceptan un canal de Twitch y uno de Kick en la misma URL. OBS Bridge también puede escuchar los dos chats a la vez. Sorteo funciona en una sola plataforma a la vez.',
     faq5Q: '¿Cómo cambio un widget más adelante?',
     faq5A:
-      'Abre su página de configuración, déjalo como quieras y reemplaza la URL en tu fuente de navegador. Caja de Chat, Muro de Emotes, Sub Sprout, Subathon Timer, Alertas de Stream, Meta de Subs, Contador, Lista de Eventos, Créditos Finales, Fila de Espectadores, Ranking de Apoyos, Rótulos, Lista de Tareas, Combo de Emotes, Mensaje Destacado, Meta de Bits y Kicks, Sonando Ahora, Encuesta de Chat, Marcos de Stream, Redes Sociales, Cuenta Regresiva, Overlay HUD IRL, Clima y Ruleta también pueden abrir una URL existente: pégala en la página de configuración, tu configuración vuelve y cambias solo lo que necesites.',
+      'Abre su página de configuración, déjalo como quieras y reemplaza la URL en tu fuente de navegador. Caja de Chat, Muro de Emotes, Sub Sprout, Subathon Timer, Alertas de Stream, Meta de Subs, Meta de Seguidores, Contador, Lista de Eventos, Créditos Finales, Fila de Espectadores, Ranking de Apoyos, Rótulos, Lista de Tareas, Lista de Metas, Combo de Emotes, Martillo de Ban, Bienvenida al Primer Mensaje, Menú de Regalos, Medidor de Hype, Tira y Afloja, Salto en Paracaídas, Mensaje Destacado, Meta de Bits y Kicks, Meta de Apoyo, Sonando Ahora, Encuesta de Chat, Marcos de Stream, Redes Sociales, Rotador de Comandos, Cuenta Regresiva, Temporizador Pomodoro, Overlay HUD IRL, Clima, Nieve, Repetición de Clips y Ruleta también pueden abrir una URL existente: pégala en la página de configuración, tu configuración vuelve y cambias solo lo que necesites.',
     faq6Q: '¿La URL de mi widget seguirá funcionando después de las actualizaciones?',
     faq6A:
       'Sí. Las actualizaciones mantienen funcionando los ajustes y valores de las URL existentes, así que un widget que ya está en tu escena no necesita una URL nueva.',
@@ -2867,7 +2945,7 @@ export const es: typeof en = {
     openSetup: 'Abrir la página de configuración',
     index: {
       title: 'Guías',
-      lead: 'Cada guía responde una pregunta paso a paso: añadir un widget a OBS, juntar el chat de Twitch y Kick, leer el chat en un panel de OBS, añadir alertas al stream, montar un subathon timer, hacer una encuesta en el chat, enmarcar tu cámara y tu chat, poner una cuenta regresiva para tu stream, hacer un sorteo en el chat y cambiar de escena desde el chat. Todas tratan de herramientas gratis que no piden iniciar sesión.',
+      lead: 'Cada guía responde una pregunta paso a paso: añadir un widget a OBS, juntar el chat de Twitch y Kick, leer el chat en un panel de OBS, añadir alertas al stream, montar un subathon timer, hacer una encuesta en el chat, enmarcar tu cámara y tu chat, poner una cuenta regresiva para tu stream, hacer un sorteo en el chat, cambiar de escena desde el chat, llevar TikTok LIVE a tus overlays y armar un multistream gratis. Salvo TikTok LIVE, que llega a través de Senchabot, todas tratan de herramientas gratis que no piden iniciar sesión.',
       listLabel: 'Todas las guías',
       moreText:
         'Para preguntas generales, mira las [preguntas frecuentes](/faq). Para ver qué ha cambiado, entra en las [novedades](/changelog).',
@@ -2982,7 +3060,7 @@ export const es: typeof en = {
         title: '¿Cómo cambio un widget más adelante?',
         p1: 'Tu configuración vive dentro de la URL del widget, así que cambiar un ajuste significa una URL nueva. Cambia el ajuste en la página de configuración, copia la URL nueva, luego haz doble clic en la fuente en OBS y pégala encima de la URL vieja en el campo URL.',
         p2:
-          'No tienes que empezar de cero con [Caja de Chat](/setup/chat-widget), [Muro de Emotes](/setup/emote-wall), [Sub Sprout](/setup/sub-growing-plant), [Subathon Timer](/setup/subathon-timer), [Alertas de Stream](/setup/stream-alerts), [Meta de Subs](/setup/sub-goal), [Contador](/setup/counter), [Lista de Eventos](/setup/event-list), [Créditos Finales](/setup/end-credits), [Fila de Espectadores](/setup/viewer-queue), [Ranking de Apoyos](/setup/top-supporters), [Rótulos](/setup/lower-thirds), [Lista de Tareas](/setup/task-list), [Combo de Emotes](/setup/emote-combo), [Mensaje Destacado](/setup/featured-message), [Meta de Bits y Kicks](/setup/bits-goal), [Sonando Ahora](/setup/now-playing), [Encuesta de Chat](/setup/chat-poll), [Marcos de Stream](/setup/stream-frames), [Redes Sociales](/setup/socials), [Cuenta Regresiva](/setup/stream-countdown), [Overlay HUD IRL](/setup/irl-hud), [Clima](/setup/weather) o [Ruleta](/setup/spin-wheel). Pega tu URL actual en el campo URL del widget de la página de configuración y vuelven tus canales y toda tu configuración. Cambia lo que quieras y copia la URL nueva.',
+          'No tienes que empezar de cero con [Caja de Chat](/setup/chat-widget), [Muro de Emotes](/setup/emote-wall), [Sub Sprout](/setup/sub-growing-plant), [Subathon Timer](/setup/subathon-timer), [Alertas de Stream](/setup/stream-alerts), [Meta de Subs](/setup/sub-goal), [Meta de Seguidores](/setup/follower-goal), [Contador](/setup/counter), [Lista de Eventos](/setup/event-list), [Créditos Finales](/setup/end-credits), [Fila de Espectadores](/setup/viewer-queue), [Ranking de Apoyos](/setup/top-supporters), [Rótulos](/setup/lower-thirds), [Lista de Tareas](/setup/task-list), [Combo de Emotes](/setup/emote-combo), [Mensaje Destacado](/setup/featured-message), [Meta de Bits y Kicks](/setup/bits-goal), [Sonando Ahora](/setup/now-playing), [Encuesta de Chat](/setup/chat-poll), [Marcos de Stream](/setup/stream-frames), [Redes Sociales](/setup/socials), [Cuenta Regresiva](/setup/stream-countdown), [Overlay HUD IRL](/setup/irl-hud), [Clima](/setup/weather) o [Ruleta](/setup/spin-wheel). Pega tu URL actual en el campo URL del widget de la página de configuración y vuelven tus canales y toda tu configuración. Cambia lo que quieras y copia la URL nueva.',
         p3: 'OBS Bridge no tiene campo para pegar, así que vuelve a poner tu configuración en su página y copia la URL nueva de la herramienta. También puedes cambiar las escenas elegidas y los usuarios autorizados en la propia página de la herramienta y sacar la URL nueva con su botón Copiar URL actualizada. Las URL viejas siguen funcionando, así que no tienes que actualizarlas.',
       },
       troubleshoot: {
@@ -3772,29 +3850,39 @@ export const es: typeof en = {
     title: 'Preguntas frecuentes',
     lead: 'Respuestas rápidas sobre precio, privacidad, plataformas compatibles y URL de widgets de Senchabot Extensions. Para configurar un widget concreto, mira las [guías](/guides).',
     groups: {
+      edition: 'Community Edition y versión en la nube',
       basics: 'Precio y cuenta',
       platforms: 'Programas y plataformas',
       urls: 'La URL de tu widget y la privacidad',
       help: 'Soporte',
     },
+    editionQ: '¿Qué es la Community Edition de Senchabot Extensions?',
+    editionA:
+      'Es la versión de código abierto de Senchabot Extensions. Su código está [en GitHub](https://github.com/senchabot-opensource/monorepo) bajo la licencia GPL-3.0 y cualquiera puede alojarla. La versión en la nube es la que el equipo de Senchabot aloja en [extensions.senchabot.com](https://extensions.senchabot.com).',
+    cloudQ: '¿Qué diferencia hay entre la Community Edition y la versión en la nube?',
+    cloudA:
+      'Con la Community Edition tienes el código, para leerlo, cambiarlo y alojarlo tú. Con la versión en la nube no hay nada que alojar: eliges un widget y pegas su URL en OBS. También lee el chat de TikTok LIVE y tiene más widgets, presets y guías. Las dos son gratis.',
+    botsQ: '¿El bot de chat Senchabot es parte de la Community Edition?',
+    botsA:
+      'En parte. Su repositorio tiene el bot de Twitch, el bot de Discord y el panel web junto a estos widgets. Para Kick, YouTube y TikTok, usa la versión en la nube, en [senchabot.com](https://senchabot.com).',
     freeQ: '¿Senchabot Extensions es gratis?',
     freeA:
-      'Sí. Los trece widgets y herramientas son gratis: Caja de Chat, Muro de Emotes, Sub Sprout, Subathon Timer, Alertas de Stream, Meta de Subs, Marcos de Stream, Cuenta Regresiva, Encuesta de Chat, Redes Sociales, Sorteo, OBS Bridge y Ruleta. No hay plan de pago, marca de agua ni cuenta premium. El código fuente está abierto en GitHub bajo la licencia GPL-3.0.',
+      'Sí. Todos los widgets y herramientas son gratis, sin plan de pago, sin marca de agua y sin cuenta premium. El código fuente de la Community Edition está abierto en GitHub bajo la licencia GPL-3.0.',
     loginQ: '¿Qué significa "sin iniciar sesión"?',
     loginA:
-      'No creas una cuenta en este sitio, no inicias sesión con Twitch ni con Kick y no descargas nada. Escribes el nombre de tu canal y la página de configuración te da una URL. Los widgets leen el chat público de forma anónima: en Twitch se conectan como un espectador anónimo y en Kick escuchan el feed público del chat. Por eso no pueden escribir en el chat, moderar ni acceder a información privada de tu cuenta.',
+      'No creas una cuenta en este sitio, no inicias sesión con Twitch ni con Kick y no descargas nada. Escribes el nombre de tu canal y la página de configuración te da una URL. Los widgets leen el chat público de forma anónima: en Twitch se conectan como un espectador anónimo y en Kick escuchan el feed público del chat. Por eso no pueden escribir en el chat, moderar ni acceder a información privada de tu cuenta. Unos pocos extras van más allá del chat público y usan tu conexión con Senchabot: las alertas y metas de follows, el chat de YouTube en Caja de Chat y los clips de Twitch en Repetición de Clips. Para ellos abres la página de configuración desde el Dashboard de Senchabot.',
     affiliatedQ: '¿Senchabot Extensions tiene relación con Twitch o Kick?',
     affiliatedA:
-      'No. Senchabot Extensions lo hace Senchabot, un bot comunitario de código abierto para Twitch, Discord, Kick y YouTube. No tiene ninguna relación oficial, alianza ni respaldo de Twitch o Kick.',
+      'No. Senchabot Extensions lo hace Senchabot, un bot comunitario para Twitch, Kick, YouTube, TikTok y Discord. No tiene ninguna relación oficial, alianza ni respaldo de Twitch, Kick, YouTube o TikTok.',
     appsQ: '¿Con qué programas de streaming funciona?',
     appsA:
       'Con OBS Studio y cualquier otro programa de streaming que admita una fuente de navegador. Cada widget funciona como una URL web, y pegas esa URL en la fuente. Nuestras guías están escritas para OBS Studio.',
     platformsQ: '¿Qué widgets funcionan con Twitch y cuáles con Kick?',
     platformsA:
-      'Los 27 funcionan con las dos plataformas. Caja de Chat, Muro de Emotes, Sub Sprout, Subathon Timer, Alertas de Stream, Meta de Subs, Contador, Lista de Eventos, Créditos Finales, Fila de Espectadores, Ranking de Apoyos, Rótulos, Lista de Tareas, Combo de Emotes, Mensaje Destacado, Meta de Bits y Kicks, Clima, Encuesta de Chat, Cuenta Regresiva, Overlay HUD IRL y Ruleta escuchan un canal de Twitch y uno de Kick juntos en una sola URL. OBS Bridge escucha comandos de los dos chats, y cada usuario autorizado se añade con su propia plataforma. Sorteo funciona en una plataforma a la vez, Twitch o Kick. Marcos de Stream, Redes Sociales y Sonando Ahora no leen el chat, así que funcionan igual en cualquiera de las dos. En Caja de Chat, los emotes de 7TV se ven en las dos plataformas, mientras que los de BTTV y FFZ solo en Twitch.',
+      'Todos funcionan con las dos plataformas. Caja de Chat, Muro de Emotes, Sub Sprout, Subathon Timer, Alertas de Stream, Meta de Subs, Meta de Seguidores, Contador, Lista de Eventos, Créditos Finales, Fila de Espectadores, Ranking de Apoyos, Rótulos, Lista de Tareas, Lista de Metas, Combo de Emotes, Martillo de Ban, Bienvenida al Primer Mensaje, Menú de Regalos, Medidor de Hype, Tira y Afloja, Salto en Paracaídas, Mensaje Destacado, Meta de Bits y Kicks, Meta de Apoyo, Clima, Nieve, Encuesta de Chat, Cuenta Regresiva, Temporizador Pomodoro, Overlay HUD IRL, Repetición de Clips y Ruleta escuchan un canal de Twitch y uno de Kick juntos en una sola URL. OBS Bridge escucha comandos de los dos chats, y cada usuario autorizado se añade con su propia plataforma. Sorteo funciona en una plataforma a la vez, Twitch o Kick. Marcos de Stream, Redes Sociales, Rotador de Comandos y Sonando Ahora no leen el chat, así que funcionan igual en cualquiera de las dos. En Caja de Chat, los emotes de 7TV se ven en las dos plataformas, mientras que los de BTTV y FFZ solo en Twitch.',
     editQ: '¿Cómo cambio un widget más adelante?',
     editA:
-      'Cambia la configuración en la página de configuración, copia la URL nueva y pégala encima de la vieja en el campo URL de la fuente en OBS. Con Caja de Chat, Muro de Emotes, Sub Sprout, Subathon Timer, Alertas de Stream, Meta de Subs, Contador, Lista de Eventos, Créditos Finales, Fila de Espectadores, Ranking de Apoyos, Rótulos, Lista de Tareas, Combo de Emotes, Mensaje Destacado, Meta de Bits y Kicks, Sonando Ahora, Encuesta de Chat, Marcos de Stream, Redes Sociales, Cuenta Regresiva, Overlay HUD IRL, Clima y Ruleta, si pegas tu URL vieja en el campo URL del widget de la página de configuración, vuelve toda tu configuración y no tienes que empezar de cero.',
+      'Cambia la configuración en la página de configuración, copia la URL nueva y pégala encima de la vieja en el campo URL de la fuente en OBS. Con Caja de Chat, Muro de Emotes, Sub Sprout, Subathon Timer, Alertas de Stream, Meta de Subs, Meta de Seguidores, Contador, Lista de Eventos, Créditos Finales, Fila de Espectadores, Ranking de Apoyos, Rótulos, Lista de Tareas, Lista de Metas, Combo de Emotes, Martillo de Ban, Bienvenida al Primer Mensaje, Menú de Regalos, Medidor de Hype, Tira y Afloja, Salto en Paracaídas, Mensaje Destacado, Meta de Bits y Kicks, Meta de Apoyo, Sonando Ahora, Encuesta de Chat, Marcos de Stream, Redes Sociales, Rotador de Comandos, Cuenta Regresiva, Temporizador Pomodoro, Overlay HUD IRL, Clima, Nieve, Repetición de Clips y Ruleta, si pegas tu URL vieja en el campo URL del widget de la página de configuración, vuelve toda tu configuración y no tienes que empezar de cero.',
     oldUrlsQ: '¿Mis URL viejas de widgets seguirán funcionando?',
     oldUrlsA:
       'Sí. Las actualizaciones se hacen para que las URL existentes no se rompan: los nombres de los parámetros, los valores y los predeterminados se mantienen. Por ejemplo, el viejo keep=true de Caja de Chat sigue significando Siempre, y Sub Sprout sigue leyendo los viejos parámetros channel y platform.',
@@ -3805,7 +3893,7 @@ export const es: typeof en = {
     emptyA:
       'Caja de Chat y Muro de Emotes se quedan transparentes y vacíos hasta que pasa algo en el chat, así que primero manda un mensaje en el chat. Si sigue sin aparecer nada, asegúrate de haber escrito solo el nombre del canal, no un enlace, en el campo del canal, y de que el nombre esté bien escrito. La lista completa de comprobaciones está en la guía de OBS.',
     bugQ: '¿Cómo pido un widget o reporto un error?',
-    bugA: 'Abre un issue nuevo en el repositorio senchabot-opensource/monorepo de GitHub. Si reportas un error, incluye la URL del widget (quita la contraseña si tiene), el programa de streaming que usas y lo que ves. Para ideas, también puedes usar GitHub Discussions o el servidor de Discord de Senchabot.',
+    bugA: 'Abre un issue nuevo en el repositorio senchabot-opensource/monorepo de GitHub. Si reportas un error, incluye la URL del widget (quita la contraseña si tiene), el programa de streaming que usas y lo que ves. Para ideas, también puedes usar GitHub Discussions o el servidor de Discord de Senchabot. ¿Es sobre la versión en la nube, extensions.senchabot.com? Envíalo desde la [página de contacto](https://senchabot.com/dashboard/contact).',
     ctaTitle: '¿No encontraste tu respuesta?',
     ctaText:
       'Las guías cubren la configuración paso a paso y la solución de problemas. ¿Sigues atascado? Escríbenos en GitHub.',

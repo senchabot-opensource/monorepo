@@ -3,6 +3,7 @@ import type { SitePath } from '#/lib/i18n/paths';
 const REPO = 'https://github.com/senchabot-opensource/monorepo';
 
 export const LINKS = {
+  repository: REPO,
   source: `${REPO}/tree/dev/apps/extensions`,
   license: `${REPO}/blob/dev/LICENSE`,
   newIssue: `${REPO}/issues/new`,

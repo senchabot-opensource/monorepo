@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import type { UserEvent } from '@testing-library/user-event';
 import { PRESETS } from '#/features/presets/registry';
+import { isCloudWidget, type ListedWidget } from '#/lib/cloud';
 import { type Locale, type TranslationKey, translate } from '#/lib/i18n';
 
 /**
@@ -19,6 +20,12 @@ export const inLocale = (locale: Locale) => (key: TranslationKey, vars?: Vars) =
 /** Text of every heading of one level, in page order. */
 export const headings = (level: 1 | 2 | 3 | 4) =>
   [...document.querySelectorAll(`h${level}`)].map((heading) => heading.textContent);
+
+/** Where a link to a widget's setup page leads: on this site, or in the cloud version. */
+export function setupHref(widget: ListedWidget, locale: Locale = 'en') {
+  const site = isCloudWidget(widget) ? 'https://extensions.senchabot.com' : '';
+  return `${site}${locale === 'en' ? '' : `/${locale}`}${widget.setupPath}`;
+}
 
 /** The section a heading with this text labels. */
 export function section(title: string) {

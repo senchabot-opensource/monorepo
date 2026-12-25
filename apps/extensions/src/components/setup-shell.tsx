@@ -14,9 +14,12 @@ import type { WidgetId } from '#/lib/widgets';
 export const PANEL_CLASS =
   'rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900';
 
-/** One desktop screen under the 3rem header and the grid's 1rem bottom padding, but not below 576px. */
-const SCREEN_MAX_H = 'lg:max-h-[max(576px,calc(100dvh-4rem))]';
-const SCREEN_H = 'lg:h-[max(576px,calc(100dvh-4rem))]';
+/**
+ * One desktop screen under the 2rem edition notice, the 3rem header and the grid's 1rem bottom
+ * padding, but not below 576px.
+ */
+const SCREEN_MAX_H = 'lg:max-h-[max(576px,calc(100dvh-6rem))]';
+const SCREEN_H = 'lg:h-[max(576px,calc(100dvh-6rem))]';
 
 /** One tab of a long settings panel: its label and the SettingsGroup blocks it holds. */
 export interface SettingsTab {

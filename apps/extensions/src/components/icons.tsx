@@ -292,6 +292,129 @@ export function SpinWheelIcon(props: IconProps) {
   );
 }
 
+export function BanHammerIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="m13 6 4-4 5 5-4 4Z" />
+      <path d="m15.5 8.5-10 10a1.5 1.5 0 0 0 2.1 2.1l10-10" />
+    </StrokeIcon>
+  );
+}
+
+export function FirstChatterIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M4 5.5h11A1.5 1.5 0 0 1 16.5 7v7a1.5 1.5 0 0 1-1.5 1.5H9l-4 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 14V7A1.5 1.5 0 0 1 4 5.5Z" />
+      <path d="m19.5 2 .9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z" />
+    </StrokeIcon>
+  );
+}
+
+export function GiftMenuIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <rect x="3.5" y="8" width="11" height="3" rx="0.8" />
+      <path d="M4.8 11v7.5h8.4V11M9 8v10.5" />
+      <path d="M9 8C8 6 5.8 5.7 5.8 7 5.8 8 7.8 8 9 8Zm0 0c1-2 3.2-2.3 3.2-1 0 1-2 1-3.2 1Z" />
+      <path d="M17.5 9.5h3.5M17.5 13h3.5M17.5 16.5h3.5" />
+    </StrokeIcon>
+  );
+}
+
+export function HypeMeterIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <rect x="2.5" y="14" width="19" height="6" rx="2" />
+      <path d="M5.5 17h7" />
+      <path d="m13.5 2.5-4 6h3.5l-1.5 4 4.5-6H12.5Z" />
+    </StrokeIcon>
+  );
+}
+
+export function TugOfWarIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <circle cx="4" cy="15.5" r="2" />
+      <circle cx="20" cy="15.5" r="2" />
+      <path d="M6 15.5h12" />
+      <path d="M12 15.5V5l4.5 2.2L12 9.4" />
+    </StrokeIcon>
+  );
+}
+
+export function ParachuteJumpIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M3.5 11a8.5 8.5 0 0 1 17 0Z" />
+      <path d="M3.5 11 10.5 16.5M20.5 11l-7 5.5M12 11v5" />
+      <rect x="10" y="16.5" width="4" height="4.5" rx="1.2" />
+    </StrokeIcon>
+  );
+}
+
+export function SupportGoalIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M12 14S5.5 10.4 5.5 6.8A3.3 3.3 0 0 1 12 5.7a3.3 3.3 0 0 1 6.5 1.1C18.5 10.4 12 14 12 14Z" />
+      <rect x="3.5" y="17" width="17" height="4" rx="2" />
+      <path d="M7 19h6" />
+    </StrokeIcon>
+  );
+}
+
+export function CommandRotatorIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <rect x="2.5" y="7" width="19" height="10" rx="5" />
+      <path d="M7.5 10v2.4M7.5 14.4v.01M11 12h6" />
+      <path d="m10 4 2-1.5L14 4M10 20l2 1.5 2-1.5" />
+    </StrokeIcon>
+  );
+}
+
+export function SnowfallIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M12 2.8 8 8.6h2.2L6.6 14h10.8l-3.6-5.4H16Z" />
+      <path d="M12 14v3" />
+      <path d="M2.5 20.5c3-2.7 6-2.9 9.5-3.5 3.5.6 6.5.8 9.5 3.5" />
+      <path d="M4 4.5v.01M20 4.5v.01M3.5 11v.01M20.5 11v.01" strokeWidth={2.4} />
+    </StrokeIcon>
+  );
+}
+
+export function GoalListIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="m3.5 6 1.5 1.5 3-3" />
+      <path d="M11 6h9.5" />
+      <rect x="3.5" y="10.5" width="4" height="4" rx="1" />
+      <path d="M11 12.5h5.5" />
+      <path d="M15 21v-6.5" />
+      <path d="M15 15h5.5l-1.25 1.75 1.25 1.75H15" />
+    </StrokeIcon>
+  );
+}
+
+export function PomodoroIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <circle cx="12" cy="13.5" r="7.5" />
+      <path d="M12 6V3.5M9 6.5l3 1.8 3-1.8M12 10.5v3l2 1.5" />
+    </StrokeIcon>
+  );
+}
+
+export function ClipReplayIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4" />
+      <path d="M10.5 9.8v4.4l3.6-2.2z" />
+    </StrokeIcon>
+  );
+}
+
 export function ChevronDownIcon(props: IconProps) {
   return (
     <StrokeIcon {...props}>

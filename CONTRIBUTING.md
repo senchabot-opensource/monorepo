@@ -1,7 +1,12 @@
 # Contributing
 
-Thanks for helping out. Found a bug or want a feature? Search the existing issues first, then open
-a new one — yours may be a duplicate.
+Thanks for helping out. This repository is **Senchabot Community Edition**, the open-source community
+version of Senchabot. The cloud version is at [senchabot.com](https://senchabot.com/) and
+[extensions.senchabot.com](https://extensions.senchabot.com/). For a bug or an idea about that one, use
+its [contact page](https://senchabot.com/dashboard/contact) (sign-in required).
+
+Found a bug in this code or want a feature here? Search the existing issues first, then open a new
+one — yours may be a duplicate.
 
 ## Working on code
 

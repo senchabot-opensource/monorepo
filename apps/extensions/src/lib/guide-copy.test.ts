@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { shouldAcceptEntry } from '#/hooks/use-raffle-chat';
+import { isCloudWidget, LISTED_WIDGETS, type ListedWidget } from './cloud';
 import { GUIDES, type GuideId } from './guides';
 import { dictionaries, type Locale, translate } from './i18n/index';
 import { LOCALES } from './i18n/locales';
-import { WIDGETS, type WidgetEntry } from './widgets';
 
 // Raffle runs on one platform and keeps its rules in the browser, and OBS Bridge ties each
 // command user to a platform; every other widget reopens a pasted URL, and all of those but
-// Stream Frames, Socials and Now Playing, which read no chat, take both channels. Weather takes
-// them too, only for the mods' !h weather.
-const PASTE_WIDGETS = WIDGETS.filter(
+// Stream Frames, Socials, Command Rotator and Now Playing, which read no chat, take both channels.
+// Weather takes them too, only for the mods' !h weather.
+const PASTE_WIDGETS = LISTED_WIDGETS.filter(
   (widget) => widget.id !== 'raffle' && widget.id !== 'obs-bridge',
 );
-const NO_CHAT: readonly string[] = ['frames', 'socials', 'now-playing'];
+const NO_CHAT: readonly string[] = ['frames', 'socials', 'command-rotator', 'now-playing'];
 const BOTH_CHANNEL_WIDGETS = PASTE_WIDGETS.filter((widget) => !NO_CHAT.includes(widget.id));
 
-const missingIn = (widgets: readonly WidgetEntry[], text: string, locale: Locale) =>
+const missingIn = (widgets: readonly ListedWidget[], text: string, locale: Locale) =>
   widgets
     .filter((widget) => !text.includes(translate(locale, widget.nameKey)))
     .map((widget) => widget.id);
@@ -36,7 +36,9 @@ describe.each(LOCALES)('guide and FAQ copy in %s', (locale) => {
   it('names every widget whose setup page reopens a pasted URL', () => {
     expect(pasteNamesIn(dict.home.faq5A, locale)).toEqual([]);
     expect(pasteNamesIn(dict.faqPage.editA, locale)).toEqual([]);
-    expect(pasteNamesIn(dict.guides.obs.update.p2, locale)).toEqual([]);
+    // The guide is about the setup pages here.
+    const here = PASTE_WIDGETS.filter((widget) => !isCloudWidget(widget));
+    expect(missingIn(here, dict.guides.obs.update.p2, locale)).toEqual([]);
   });
 
   it('names the Raffle rules the way the setup page labels them', () => {

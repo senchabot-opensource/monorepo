@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { GUIDES } from '#/lib/guides';
 import { en } from '#/lib/i18n/en';
+import { LOCALES } from '#/lib/i18n/locales';
 import { tr } from '#/lib/i18n/tr';
 import { WIDGETS } from '#/lib/widgets';
-import { APP_FEATURES, getGuideHead, getSetupPageHead, PAGE_META } from './pages';
+import { APP_FEATURES, getGuideHead, getSeoHead, getSetupPageHead, PAGE_META } from './pages';
 import {
   getAppNode,
   getFaqNode,
   getPageGraph,
   ORGANIZATION_ID,
+  SOURCE_ID,
   WEBSITE_ID,
 } from './structured-data';
 
@@ -94,7 +96,46 @@ describe('getPageGraph', () => {
 
   it('leaves out the breadcrumb, main entity and FAQ when a page has none', () => {
     const bare = getPageGraph(page)['@graph'];
-    expect(bare.map((node) => node['@type'])).toEqual(['Organization', 'WebSite', 'WebPage']);
+    expect(bare.map((node) => node['@type'])).toEqual([
+      'Organization',
+      'WebSite',
+      'SoftwareSourceCode',
+      'WebPage',
+    ]);
+  });
+});
+
+// The canonical URLs, and with them every other node's @id, are the cloud version's.
+describe.each(LOCALES)('the Community Edition in the %s graphs', (locale) => {
+  const home = graphOf(getSeoHead({ path: '/', locale, meta: PAGE_META.home, image: 'home' }));
+  const setup = graphOf(
+    getSetupPageHead('raffle', locale, { breadcrumb: 'raffle.breadcrumb', faq: [] }),
+  );
+
+  it('is an entity of its own: the public repository, linking to the cloud version', () => {
+    for (const graph of [home, setup]) {
+      const source = graph.find((node) => node['@type'] === 'SoftwareSourceCode') as Node;
+      expect(source).toMatchObject({
+        '@id': SOURCE_ID,
+        name: 'Senchabot Community Edition',
+        codeRepository: 'https://github.com/senchabot-opensource/monorepo',
+      });
+      expect(source.description).toContain('Community Edition');
+      expect(source.description).toContain('https://senchabot.com');
+      expect(source.description).toContain('https://extensions.senchabot.com');
+      expect(source.description).not.toMatch(/[{}]/);
+      expect(graph.find((node) => node['@type'] === 'WebPage')?.mentions).toEqual({
+        '@id': SOURCE_ID,
+      });
+    }
+  });
+
+  it("is never what the cloud version's own nodes are called", () => {
+    for (const node of [...home, ...setup].filter((n) => n['@id'] !== SOURCE_ID)) {
+      expect(`${node.name} ${node.description}`, String(node['@id'])).not.toContain(
+        'Community Edition',
+      );
+    }
   });
 });
 
@@ -117,6 +158,15 @@ describe('getFaqNode', () => {
         acceptedAnswer: { '@type': 'Answer', text: en.home.faq3A },
       },
     ]);
+  });
+
+  it('gives an answer with links as plain text, with the URL of an outside link', () => {
+    const node = getFaqNode('/faq', [['faqPage.editionQ', 'faqPage.editionA']], 'en');
+    const [{ acceptedAnswer }] = node.mainEntity as { acceptedAnswer: { text: string } }[];
+    expect(acceptedAnswer.text).toContain(
+      'on GitHub (https://github.com/senchabot-opensource/monorepo)',
+    );
+    expect(acceptedAnswer.text).not.toMatch(/\]\(/);
   });
 
   it('uses the Turkish copy and the /tr URL on Turkish pages', () => {
@@ -218,6 +268,7 @@ describe('page heads', () => {
       ).toEqual([
         'Organization',
         'WebSite',
+        'SoftwareSourceCode',
         'WebPage',
         'BreadcrumbList',
         'WebApplication',

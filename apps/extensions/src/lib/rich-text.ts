@@ -22,3 +22,17 @@ export function parseRichText(input: string): RichToken[] {
 }
 
 export const isExternalHref = (href: string) => /^https?:\/\//.test(href);
+
+/**
+ * The same copy without markup, for structured data: a code span keeps its text, a site link its
+ * label, and an outside link its label followed by the URL, so search engines still get the URL.
+ */
+export function toPlainText(input: string): string {
+  return parseRichText(input)
+    .map((token) =>
+      token.type === 'link' && isExternalHref(token.href)
+        ? `${token.text} (${token.href})`
+        : token.text,
+    )
+    .join('');
+}

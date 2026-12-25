@@ -1,4 +1,11 @@
-import { FileIcon, MessagesSquareIcon, WrenchIcon } from 'lucide-react'
+import {
+  CloudIcon,
+  FileIcon,
+  MessagesSquareIcon,
+  WrenchIcon,
+} from 'lucide-react'
+
+import { CLOUD_URL } from '@/lib/edition'
 
 import { NavLinkItem } from './nav-link-item'
 import { UserDropdown } from './user-dropdown'
@@ -21,6 +28,11 @@ export function BottomNav() {
           label: 'Community',
           href: '/discord',
           icon: MessagesSquareIcon,
+        },
+        {
+          label: 'Cloud version',
+          href: CLOUD_URL,
+          icon: CloudIcon,
         },
       ].map((item) => {
         const ItemIcon = item.icon

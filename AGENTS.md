@@ -6,6 +6,25 @@ agents; humans should start with [CONTRIBUTING.md](./CONTRIBUTING.md), which poi
 `apps/extensions` has [its own AGENTS.md](./apps/extensions/AGENTS.md). Read it before changing
 that app.
 
+## This is the Community Edition
+
+This repository is **Senchabot Community Edition**, the open-source community version of Senchabot.
+The cloud version is what the Senchabot team hosts at [senchabot.com](https://senchabot.com/) and
+[extensions.senchabot.com](https://extensions.senchabot.com/). It has bots (Kick, YouTube, TikTok),
+widgets and features that are not in this repository.
+
+- Call this repository and what it builds "Senchabot Community Edition", or "Senchabot Extensions
+  Community Edition" for `apps/extensions`. Don't translate the name. Never describe it as the cloud
+  version, or as all of Senchabot.
+- Titles, READMEs, landing pages, metadata and `llms.txt` files say it is the Community Edition and
+  link to the cloud version. Keep that when you edit them.
+- Lists of widgets, guides and presets hold those of both versions together, linked to the cloud
+  version. Don't split them, and don't add notes on what is missing here.
+- Don't write that this repository has the code of something only the cloud version has. The
+  [README](./README.md#community-edition-or-cloud-version) compares the two; update it when that
+  changes.
+- Canonical URLs point to the cloud version on purpose.
+
 ## Layout
 
 | Path | What | Stack |

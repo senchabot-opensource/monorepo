@@ -1,0 +1,14 @@
+# Senchabot Community Edition
+
+> This site runs Senchabot Community Edition, the open source community version of Senchabot (GPL-3.0): a Twitch bot, a Discord bot and a web dashboard that people host themselves. It is not the cloud version. The cloud version of Senchabot is at https://senchabot.com, hosted by the Senchabot team, with a free plan.
+
+- Community Edition: bots for Twitch and Discord. Code: https://github.com/senchabot-opensource/monorepo
+- Cloud version: https://senchabot.com, for Twitch, Kick, Discord, YouTube and Telegram, with TikTok LIVE in beta. It also has the [Stream Manager](https://senchabot.com/stream-manager) and the [Dynamic Overlay](https://senchabot.com/dynamic-overlay). More: https://senchabot.com/llms.txt
+- To add Senchabot to a channel or a server without hosting anything: https://senchabot.com/invite
+- OBS overlays and stream tools, cloud version: https://extensions.senchabot.com. More: https://extensions.senchabot.com/llms.txt
+
+## Pages on this site
+
+- /: what the Community Edition is
+- /commands/CHANNEL: the public command list of a Twitch channel
+- /dashboard: servers, channels, commands and settings (sign-in required)

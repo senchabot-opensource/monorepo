@@ -1,6 +1,9 @@
-# Senchabot Web Dashboard
+# Senchabot Web Dashboard (Community Edition)
 
-A Next.js web dashboard for managing Senchabot bots, commands, settings, and streamer tools.
+The dashboard of [Senchabot Community Edition](../../README.md), the open-source community version of Senchabot: a Next.js app for managing the Twitch and Discord bots, their commands and settings, and streamer tools.
+
+> [!IMPORTANT]
+> **This is the Community Edition, for running the dashboard yourself.** To use Senchabot without hosting anything, open the cloud version: **[senchabot.com](https://senchabot.com/)**. Its dashboard also covers Kick, YouTube and TikTok, and has the [Stream Manager](https://senchabot.com/stream-manager) and the [Dynamic Overlay](https://senchabot.com/dynamic-overlay).
 
 ## What It Does
 
@@ -96,7 +99,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Related Projects
 
-- [Senchabot Extensions](https://extensions.senchabot.com/) — Free streaming widgets/tools for Twitch and Kick
+- [Senchabot](https://senchabot.com/) — The cloud version of this dashboard and the bots, hosted by the Senchabot team
+- [Senchabot Extensions Community Edition](../extensions/README.md) — The overlays and tools in this repository
+- [Senchabot Extensions](https://extensions.senchabot.com/) — Their cloud version, ready to use
   - [Sub Sprout](https://extensions.senchabot.com/setup/sub-growing-plant)
   - [Universal Chat](https://extensions.senchabot.com/setup/chat-widget)
   - [Raffle](https://extensions.senchabot.com/setup/raffle)

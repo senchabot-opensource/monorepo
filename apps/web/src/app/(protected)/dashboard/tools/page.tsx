@@ -7,6 +7,7 @@ import { LayersIcon, SproutIcon } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 import { auth } from '@/lib/auth'
+import { CLOUD_EXTENSIONS_URL } from '@/lib/edition'
 
 export const metadata: Metadata = {
   title: 'Tools',
@@ -64,6 +65,18 @@ export default async function ToolsPage() {
           )
         })}
       </div>
+      <p className="text-sm text-muted-foreground">
+        Looking for more? The cloud version of{' '}
+        <Link
+          className="font-medium underline underline-offset-4"
+          href={CLOUD_EXTENSIONS_URL}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Senchabot Extensions
+        </Link>{' '}
+        has free overlays and chat tools for OBS, with nothing to host.
+      </p>
     </div>
   )
 }

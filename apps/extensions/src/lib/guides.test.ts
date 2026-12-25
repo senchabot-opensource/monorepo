@@ -59,10 +59,9 @@ describe('guide registry', () => {
 });
 
 describe('content page meta', () => {
-  it('gives the widget count the FAQ page itself states', () => {
+  it('counts no widgets in the FAQ description', () => {
     for (const locale of LOCALES) {
-      const numbers = CONTENT_META.faq[locale].description.match(/\d+/g)?.map(Number);
-      expect(numbers, locale).toEqual([WIDGETS.length]);
+      expect(CONTENT_META.faq[locale].description, locale).not.toMatch(/\d/);
     }
   });
 

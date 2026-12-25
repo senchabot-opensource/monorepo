@@ -25,12 +25,13 @@ describe('getPageHead', () => {
   const head = getPageHead({ path: '/setup/raffle', locale: 'en', meta, image: 'raffle' });
 
   it('sets each tag once, mirroring title and description', () => {
-    expect(head.meta.filter((tag) => 'title' in tag)).toEqual([{ title: 'A title' }]);
+    const title = 'A title | Senchabot Community Edition';
+    expect(head.meta.filter((tag) => 'title' in tag)).toEqual([{ title }]);
     for (const key of ['description', 'og:description', 'twitter:description']) {
       expect(content(head.meta, key), key).toEqual(['A description.']);
     }
     for (const key of ['og:title', 'twitter:title']) {
-      expect(content(head.meta, key), key).toEqual(['A title']);
+      expect(content(head.meta, key), key).toEqual([title]);
     }
     expect(content(head.meta, 'robots')).toEqual([
       'index, follow, max-image-preview:large, max-snippet:-1',

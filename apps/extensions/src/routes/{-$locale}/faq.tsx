@@ -11,6 +11,15 @@ import { getSeoHead } from '#/lib/seo/pages';
 
 const FAQ_GROUPS: readonly { id: string; title: TranslationKey; entries: readonly FaqEntry[] }[] = [
   {
+    id: 'community-edition',
+    title: 'faqPage.groups.edition',
+    entries: [
+      ['faqPage.editionQ', 'faqPage.editionA'],
+      ['faqPage.cloudQ', 'faqPage.cloudA'],
+      ['faqPage.botsQ', 'faqPage.botsA'],
+    ],
+  },
+  {
     id: 'cost-and-account',
     title: 'faqPage.groups.basics',
     entries: [

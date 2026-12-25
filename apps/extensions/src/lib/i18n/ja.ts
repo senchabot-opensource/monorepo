@@ -87,7 +87,7 @@ export const ja: typeof en = {
     },
     footer: {
       about:
-        'TwitchとKick向けの無料オーバーレイと配信ツール。ログインもダウンロードも不要で、コードはオープンソースです。',
+        'Senchabot Extensionsのオープンソース版、Community Editionです。TwitchとKick向けの無料オーバーレイと配信ツールを、ログインもダウンロードもなしで使えます。',
       license: 'GPL-3.0、ソースコードはGitHubで公開中',
       social: 'SenchabotのSNS',
       guides: 'ガイド',
@@ -100,6 +100,81 @@ export const ja: typeof en = {
       discussions: 'GitHub Discussions',
       reportBug: 'バグ報告・ウィジェットのリクエスト',
       notAffiliated: 'TwitchおよびKickとは提携していません。',
+    },
+  },
+  cloud: {
+    name: 'クラウド版',
+    notice: 'これはSenchabot ExtensionsのCommunity Editionです。',
+    openPage: 'このページをクラウド版で開く',
+    openHome: 'クラウド版を開く',
+    widgets: {
+      banHammer: {
+        name: 'BANハンマー',
+        tagline:
+          'モデレーターが誰かをBANやタイムアウトするたびに、配信画面にハンマーが振り下ろされます。',
+      },
+      firstChatter: {
+        name: '初チャット歓迎',
+        tagline: '視聴者がその配信で初めてチャットすると、名前入りの歓迎を配信画面に表示します。',
+      },
+      giftMenu: {
+        name: 'ギフトメニュー',
+        tagline:
+          'ギフトサブの数ごとにあなたがやることを並べたメニュー。ギフトが届くと、贈った人の名前入りで光ります。',
+      },
+      hypeMeter: {
+        name: 'ハイプメーター',
+        tagline:
+          'サブスク、ギフト、Cheer、レイドでバーがたまり、ハイプが続くあいだレベルが上がっていきます。',
+      },
+      tugOfWar: {
+        name: '綱引き',
+        tagline:
+          '2つのチャット、サブスクとそれ以外の視聴者、または視聴者の2チームが綱を引き合います。',
+      },
+      parachuteJump: {
+        name: 'パラシュートジャンプ',
+        tagline:
+          '視聴者が !jump か !atla と打つとパラシュートで降りてきて、動く足場への着地を狙います。',
+      },
+      supportGoal: {
+        name: '応援目標',
+        tagline:
+          'サブスク、Bits、Kicksがいっしょに埋める1本の目標バー。何をどれだけカウントするかは自由に決められます。',
+      },
+      commandRotator: {
+        name: 'コマンドローテーター',
+        tagline: '!discordなどのチャットコマンドを、なめらかなアニメーションで順番に表示します。',
+      },
+      snowfall: {
+        name: '雪景色',
+        tagline: '降って、積もって、溶けて、氷になる雪と、クリスマスツリー。',
+      },
+      goalList: {
+        name: '目標リスト',
+        tagline:
+          'サブスク、Bits、Kicks、フォロワーの目標リスト。達成したらモデレーターがチャットでチェックします。',
+      },
+      pomodoro: {
+        name: 'ポモドーロタイマー',
+        tagline: '集中ラウンドと休憩が自動で入れ替わる、勉強配信やもくもく配信向けのタイマー。',
+      },
+      clipReplay: {
+        name: 'クリップリプレイ',
+        tagline: '人気クリップをループ再生。チャットが3つの中から次の1本を選びます。',
+      },
+    },
+    guides: {
+      multistream: {
+        title: 'OBS・Streamlabsなどで使える無料マルチストリームツール',
+        summary:
+          'マルチストリームに必要なもの、オーバーレイが動く配信ソフト、Twitch・Kick・TikTok LIVEのチャットをまとめる仕組み、各ツールの対応プラットフォームを紹介します。',
+      },
+      tiktok: {
+        title: 'TikTok LIVEのチャット、ギフト、フォローをOBSのオーバーレイに表示する方法',
+        summary:
+          '自己紹介のコードでTikTokチャンネルを連携する方法、TikTok LIVEに対応するオーバーレイとツール、ギフトとコインの数え方、何も表示されないときの確認点。',
+      },
     },
   },
   widgets: {
@@ -318,9 +393,9 @@ export const ja: typeof en = {
     urlSettingsTitle: '設定はURLの中に',
     urlSettingsText:
       'ウィジェットの設定はURLそのものに書き込まれるので、保存のためのアカウントは必要ありません。URLを取っておけば、いつでも同じウィジェットを使えます。',
-    senchabotTitle: 'チャットボットもお探しなら、Senchabotをどうぞ',
+    senchabotTitle: 'どのプラットフォームでも頼れる相棒、Senchabot',
     senchabotText:
-      'これらのウィジェットを作っているチームは、Senchabotも開発しています。Twitchのカスタムチャットコマンド、タイマー、シャウトアウトに加えて、Discordサーバーへの配信開始のお知らせにも対応しています。',
+      'これらのウィジェットを作っているチームは、Senchabotも開発しています。Twitch、Kick、YouTube、TikTok、Discordをひとつのダッシュボードで。チャットコマンド、タイマー、コイン経済、Discordサーバーへの配信開始のお知らせ、すべてのチャットをまとめる配信マネージャーがそろっています。これはクラウド版の話で、Community EditionにあるのはTwitchとDiscordのボットだけです。',
     senchabotCta: 'senchabot.comへ',
     communityTitle: '参加しよう',
     communityLead: 'オープンソースなので、気軽に協力できる方法がいくつかあります。',
@@ -337,16 +412,16 @@ export const ja: typeof en = {
       'はい。すべてのウィジェットとツールが無料で、有料プランもオーバーレイへの透かしもありません。プロジェクトはオープンソースで、Senchabotチームが作っています。',
     faq2Q: '「ログイン不要」とは具体的にどういう意味ですか？',
     faq2A:
-      'TwitchやKickのアカウントでサインインしたり、連携したりすることは一切ありません。チャンネル名を入力すると、ウィジェットはそのチャンネルの公開チャットを、ログインしていない視聴者と同じく匿名で読み取ります。つまり、チャットで誰でも見られる内容だけが見え、それ以上のものは見えません。',
+      'TwitchやKickのアカウントでサインインしたり、連携したりすることは一切ありません。チャンネル名を入力すると、ウィジェットはそのチャンネルの公開チャットを、ログインしていない視聴者と同じく匿名で読み取ります。つまり、チャットで誰でも見られる内容だけが見え、それ以上のものは見えません。例外は一部の追加機能です。フォローのアラートと目標、YouTubeチャット、TwitchのクリップはSenchabotとの連携を使い、その設定ページはSenchabotダッシュボードから開きます。',
     faq3Q: 'どの配信ソフトで使えますか？',
     faq3A:
       'OBS Studioをはじめ、ブラウザソースに対応したソフトで使えます。ウィジェットURLをブラウザソースとして追加し、設定ページに表示されるサイズにしてください。',
     faq4Q: 'TwitchとKickを同時に使えますか？',
     faq4A:
-      'はい。チャットボックス、エモートウォール、Sub Sprout、Subathon Timer、配信アラート、サブスク目標、カウンター、イベントリスト、エンドロール、参加待ちリスト、トップサポーター、テロップ、タスクリスト、エモートコンボ、注目メッセージ、Bits・Kicks目標、天気、チャット投票、配信カウントダウン、IRL HUDオーバーレイ、ルーレットは、ひとつのURLにTwitchとKickのチャンネルを両方指定できます。OBS Bridgeも両方のチャットを同時に聞き取れます。抽選は一度にひとつのプラットフォームで動きます。',
+      'はい。チャットボックス、エモートウォール、Sub Sprout、Subathon Timer、配信アラート、サブスク目標、フォロワー目標、カウンター、イベントリスト、エンドロール、参加待ちリスト、トップサポーター、テロップ、タスクリスト、目標リスト、エモートコンボ、BANハンマー、初チャット歓迎、ギフトメニュー、ハイプメーター、綱引き、パラシュートジャンプ、注目メッセージ、Bits・Kicks目標、応援目標、天気、雪景色、チャット投票、配信カウントダウン、ポモドーロタイマー、IRL HUDオーバーレイ、クリップリプレイ、ルーレットは、ひとつのURLにTwitchとKickのチャンネルを両方指定できます。OBS Bridgeも両方のチャットを同時に聞き取れます。抽選は一度にひとつのプラットフォームで動きます。',
     faq5Q: 'あとからウィジェットを変更するには？',
     faq5A:
-      '設定ページを開いて好きなように設定し、ブラウザソースのURLを差し替えてください。チャットボックス、エモートウォール、Sub Sprout、Subathon Timer、配信アラート、サブスク目標、カウンター、イベントリスト、エンドロール、参加待ちリスト、トップサポーター、テロップ、タスクリスト、エモートコンボ、注目メッセージ、Bits・Kicks目標、再生中の曲、チャット投票、配信フレーム、SNSリンク、配信カウントダウン、IRL HUDオーバーレイ、天気、ルーレットは既存のURLも開けます。設定ページに貼り付ければ設定が戻ってくるので、変えたいところだけ変更できます。',
+      '設定ページを開いて好きなように設定し、ブラウザソースのURLを差し替えてください。チャットボックス、エモートウォール、Sub Sprout、Subathon Timer、配信アラート、サブスク目標、フォロワー目標、カウンター、イベントリスト、エンドロール、参加待ちリスト、トップサポーター、テロップ、タスクリスト、目標リスト、エモートコンボ、BANハンマー、初チャット歓迎、ギフトメニュー、ハイプメーター、綱引き、パラシュートジャンプ、注目メッセージ、Bits・Kicks目標、応援目標、再生中の曲、チャット投票、配信フレーム、SNSリンク、コマンドローテーター、配信カウントダウン、ポモドーロタイマー、IRL HUDオーバーレイ、天気、雪景色、クリップリプレイ、ルーレットは既存のURLも開けます。設定ページに貼り付ければ設定が戻ってくるので、変えたいところだけ変更できます。',
     faq6Q: 'アップデート後もウィジェットURLは使えますか？',
     faq6A:
       'はい。アップデートしても既存のURLの設定項目と値はそのまま使えるので、シーンに置いてあるウィジェットのURLを新しくする必要はありません。',
@@ -2770,7 +2845,7 @@ export const ja: typeof en = {
     openSetup: '設定ページを開く',
     index: {
       title: 'ガイド',
-      lead: 'どのガイドも、ひとつの疑問にステップごとに答えます。OBSにウィジェットを追加する、TwitchとKickのチャットをまとめる、OBSのドックでチャットを読む、配信アラートを追加する、サブアソンタイマーを動かす、チャット投票を行う、カメラとチャットにフレームを付ける、配信開始までカウントダウンする、チャット抽選を行う、チャットからシーンを切り替える、といった内容です。どれもログイン不要の無料ツールを扱っています。',
+      lead: 'どのガイドも、ひとつの疑問にステップごとに答えます。OBSにウィジェットを追加する、TwitchとKickのチャットをまとめる、OBSのドックでチャットを読む、配信アラートを追加する、サブアソンタイマーを動かす、チャット投票を行う、カメラとチャットにフレームを付ける、配信開始までカウントダウンする、チャット抽選を行う、チャットからシーンを切り替える、TikTok LIVEをオーバーレイに表示する、無料でマルチストリーム環境を整える、といった内容です。Senchabot経由のTikTok LIVEを除き、どれもログイン不要の無料ツールを扱っています。',
       listLabel: 'すべてのガイド',
       moreText:
         '一般的な質問は[FAQ](/faq)をご覧ください。変更点は[更新履歴](/changelog)で確認できます。',
@@ -2876,7 +2951,7 @@ export const ja: typeof en = {
         title: 'あとからウィジェットを変更するには？',
         p1: '設定はウィジェットURLの中にあるので、設定を変えるとURLも新しくなります。設定ページで設定を変えて新しいURLをコピーしたら、OBSでソースをダブルクリックし、URL欄の古いURLに上書きして貼り付けてください。',
         p2:
-          '[チャットボックス](/setup/chat-widget)、[エモートウォール](/setup/emote-wall)、[Sub Sprout](/setup/sub-growing-plant)、[Subathon Timer](/setup/subathon-timer)、[配信アラート](/setup/stream-alerts)、[サブスク目標](/setup/sub-goal)、[カウンター](/setup/counter)、[イベントリスト](/setup/event-list)、[エンドロール](/setup/end-credits)、[参加待ちリスト](/setup/viewer-queue)、[トップサポーター](/setup/top-supporters)、[テロップ](/setup/lower-thirds)、[タスクリスト](/setup/task-list)、[エモートコンボ](/setup/emote-combo)、[注目メッセージ](/setup/featured-message)、[Bits・Kicks目標](/setup/bits-goal)、[再生中の曲](/setup/now-playing)、[チャット投票](/setup/chat-poll)、[配信フレーム](/setup/stream-frames)、[SNSリンク](/setup/socials)、[配信カウントダウン](/setup/stream-countdown)、[IRL HUDオーバーレイ](/setup/irl-hud)、[天気](/setup/weather)、[ルーレット](/setup/spin-wheel)なら、一からやり直す必要はありません。設定ページの「ウィジェットURL」欄に今のURLを貼り付ければ、チャンネルとすべての設定が戻ってきます。変えたいところを変えて、新しいURLをコピーしてください。',
+          '[チャットボックス](/setup/chat-widget)、[エモートウォール](/setup/emote-wall)、[Sub Sprout](/setup/sub-growing-plant)、[Subathon Timer](/setup/subathon-timer)、[配信アラート](/setup/stream-alerts)、[サブスク目標](/setup/sub-goal)、[フォロワー目標](/setup/follower-goal)、[カウンター](/setup/counter)、[イベントリスト](/setup/event-list)、[エンドロール](/setup/end-credits)、[参加待ちリスト](/setup/viewer-queue)、[トップサポーター](/setup/top-supporters)、[テロップ](/setup/lower-thirds)、[タスクリスト](/setup/task-list)、[エモートコンボ](/setup/emote-combo)、[注目メッセージ](/setup/featured-message)、[Bits・Kicks目標](/setup/bits-goal)、[再生中の曲](/setup/now-playing)、[チャット投票](/setup/chat-poll)、[配信フレーム](/setup/stream-frames)、[SNSリンク](/setup/socials)、[配信カウントダウン](/setup/stream-countdown)、[IRL HUDオーバーレイ](/setup/irl-hud)、[天気](/setup/weather)、[ルーレット](/setup/spin-wheel)なら、一からやり直す必要はありません。設定ページの「ウィジェットURL」欄に今のURLを貼り付ければ、チャンネルとすべての設定が戻ってきます。変えたいところを変えて、新しいURLをコピーしてください。',
         p3: 'OBS Bridgeには貼り付け欄がないので、設定ページで設定を入力し直して、新しいツールURLをコピーしてください。シーンの選択や許可ユーザーはツールページ上でも変更でき、「更新済みURLをコピー」ボタンで新しいURLを取得できます。古いURLもそのまま使えるので、更新は必須ではありません。',
       },
       troubleshoot: {
@@ -3658,29 +3733,39 @@ export const ja: typeof en = {
     title: 'よくある質問',
     lead: 'Senchabot Extensionsの料金、プライバシー、対応プラットフォーム、ウィジェットURLについての簡単な回答です。特定のウィジェットを設定するなら、[ガイド](/guides)をご覧ください。',
     groups: {
+      edition: 'Community Editionとクラウド版',
       basics: '料金とアカウント',
       platforms: 'ソフトとプラットフォーム',
       urls: 'ウィジェットURLとプライバシー',
       help: 'サポート',
     },
+    editionQ: 'Senchabot ExtensionsのCommunity Editionとは何ですか？',
+    editionA:
+      'Senchabot Extensionsのオープンソース版です。コードはGPL-3.0ライセンスで[GitHub](https://github.com/senchabot-opensource/monorepo)に公開していて、誰でもホストできます。クラウド版は、Senchabotチームが[extensions.senchabot.com](https://extensions.senchabot.com)で運営しているものです。',
+    cloudQ: 'Community Editionとクラウド版の違いは何ですか？',
+    cloudA:
+      'Community Editionではコードそのものが手に入り、読むことも、変更することも、自分でホストすることもできます。クラウド版はホスト不要で、ウィジェットを選んでURLをOBSに貼り付けるだけです。TikTok LIVEのチャットにも対応し、ウィジェット、プリセット、ガイドも多くそろっています。どちらも無料です。',
+    botsQ: 'チャットボットのSenchabotもCommunity Editionに含まれますか？',
+    botsA:
+      '一部だけ含まれます。リポジトリには、これらのウィジェットのほかにTwitchボット、Discordボット、Webダッシュボードが入っています。Kick、YouTube、TikTokでは、[senchabot.com](https://senchabot.com)のクラウド版を使えます。',
     freeQ: 'Senchabot Extensionsは無料ですか？',
     freeA:
-      'はい。13個のウィジェットとツールはすべて無料です。チャットボックス、エモートウォール、Sub Sprout、Subathon Timer、配信アラート、サブスク目標、配信フレーム、配信カウントダウン、チャット投票、SNSリンク、抽選、OBS Bridge、ルーレット。有料プランも透かしもプレミアムアカウントもありません。ソースコードはGPL-3.0ライセンスでGitHubに公開しています。',
+      'はい。すべてのウィジェットとツールが無料で、有料プランも透かしもプレミアムアカウントもありません。Community Editionのソースコードは、GPL-3.0ライセンスでGitHubに公開しています。',
     loginQ: '「ログイン不要」とはどういう意味ですか？',
     loginA:
-      'このサイトでアカウントを作ることも、TwitchやKickでログインすることも、何かをダウンロードすることもありません。チャンネル名を入力すれば、設定ページがURLを発行します。ウィジェットは公開チャットを匿名で読み取ります。Twitchでは匿名の視聴者として接続し、Kickでは公開チャットのフィードを受け取ります。そのため、チャットへの書き込み、モデレーション、アカウントの非公開情報へのアクセスはできません。',
+      'このサイトでアカウントを作ることも、TwitchやKickでログインすることも、何かをダウンロードすることもありません。チャンネル名を入力すれば、設定ページがURLを発行します。ウィジェットは公開チャットを匿名で読み取ります。Twitchでは匿名の視聴者として接続し、Kickでは公開チャットのフィードを受け取ります。そのため、チャットへの書き込み、モデレーション、アカウントの非公開情報へのアクセスはできません。一部の追加機能は公開チャットの範囲を超えるため、代わりにSenchabotとの連携を使います。フォローのアラートと目標、チャットボックスのYouTubeチャット、クリップリプレイのTwitchのクリップです。これらは設定ページをSenchabotダッシュボードから開きます。',
     affiliatedQ: 'Senchabot ExtensionsはTwitchやKickと提携していますか？',
     affiliatedA:
-      'いいえ。Senchabot Extensionsは、Twitch、Discord、Kick、YouTube向けのオープンソースのコミュニティボット、Senchabotが作っています。TwitchやKickとの公式なつながり、提携、公認はありません。',
+      'いいえ。Senchabot Extensionsは、Twitch、Kick、YouTube、TikTok、Discord向けのコミュニティボット、Senchabotが作っています。Twitch、Kick、YouTube、TikTokとの公式なつながり、提携、公認はありません。',
     appsQ: 'どの配信ソフトで使えますか？',
     appsA:
       'OBS Studioをはじめ、ブラウザソースに対応した配信ソフトならどれでも使えます。各ウィジェットはウェブのURLとして動き、そのURLをソースに貼り付けるだけです。ガイドはOBS Studio向けに書いています。',
     platformsQ: 'どのウィジェットがTwitchに、どれがKickに対応していますか？',
     platformsA:
-      '27個すべてが両方のプラットフォームに対応しています。チャットボックス、エモートウォール、Sub Sprout、Subathon Timer、配信アラート、サブスク目標、カウンター、イベントリスト、エンドロール、参加待ちリスト、トップサポーター、テロップ、タスクリスト、エモートコンボ、注目メッセージ、Bits・Kicks目標、天気、チャット投票、配信カウントダウン、IRL HUDオーバーレイ、ルーレットは、ひとつのURLでTwitchとKickのチャンネルを同時に聞き取ります。OBS Bridgeは両方のチャットからコマンドを受け取り、許可ユーザーはそれぞれのプラットフォームと一緒に追加します。抽選は一度にひとつのプラットフォーム（TwitchかKick）で動きます。配信フレーム、SNSリンク、再生中の曲はチャットを読まないので、どちらのプラットフォームでも同じように動きます。チャットボックスでは、7TVのエモートは両方のプラットフォームで、BTTVとFFZのエモートはTwitchでのみ表示されます。',
+      'すべてが両方のプラットフォームに対応しています。チャットボックス、エモートウォール、Sub Sprout、Subathon Timer、配信アラート、サブスク目標、フォロワー目標、カウンター、イベントリスト、エンドロール、参加待ちリスト、トップサポーター、テロップ、タスクリスト、目標リスト、エモートコンボ、BANハンマー、初チャット歓迎、ギフトメニュー、ハイプメーター、綱引き、パラシュートジャンプ、注目メッセージ、Bits・Kicks目標、応援目標、天気、雪景色、チャット投票、配信カウントダウン、ポモドーロタイマー、IRL HUDオーバーレイ、クリップリプレイ、ルーレットは、ひとつのURLでTwitchとKickのチャンネルを同時に聞き取ります。OBS Bridgeは両方のチャットからコマンドを受け取り、許可ユーザーはそれぞれのプラットフォームと一緒に追加します。抽選は一度にひとつのプラットフォーム（TwitchかKick）で動きます。配信フレーム、SNSリンク、コマンドローテーター、再生中の曲はチャットを読まないので、どちらのプラットフォームでも同じように動きます。チャットボックスでは、7TVのエモートは両方のプラットフォームで、BTTVとFFZのエモートはTwitchでのみ表示されます。',
     editQ: 'あとからウィジェットを変更するには？',
     editA:
-      '設定ページで設定を変えて新しいURLをコピーし、OBSのソースのURL欄にある古いURLに上書きして貼り付けます。チャットボックス、エモートウォール、Sub Sprout、Subathon Timer、配信アラート、サブスク目標、カウンター、イベントリスト、エンドロール、参加待ちリスト、トップサポーター、テロップ、タスクリスト、エモートコンボ、注目メッセージ、Bits・Kicks目標、再生中の曲、チャット投票、配信フレーム、SNSリンク、配信カウントダウン、IRL HUDオーバーレイ、天気、ルーレットなら、古いURLを設定ページの「ウィジェットURL」欄に貼り付けると設定がすべて戻ってくるので、一からやり直す必要はありません。',
+      '設定ページで設定を変えて新しいURLをコピーし、OBSのソースのURL欄にある古いURLに上書きして貼り付けます。チャットボックス、エモートウォール、Sub Sprout、Subathon Timer、配信アラート、サブスク目標、フォロワー目標、カウンター、イベントリスト、エンドロール、参加待ちリスト、トップサポーター、テロップ、タスクリスト、目標リスト、エモートコンボ、BANハンマー、初チャット歓迎、ギフトメニュー、ハイプメーター、綱引き、パラシュートジャンプ、注目メッセージ、Bits・Kicks目標、応援目標、再生中の曲、チャット投票、配信フレーム、SNSリンク、コマンドローテーター、配信カウントダウン、ポモドーロタイマー、IRL HUDオーバーレイ、天気、雪景色、クリップリプレイ、ルーレットなら、古いURLを設定ページの「ウィジェットURL」欄に貼り付けると設定がすべて戻ってくるので、一からやり直す必要はありません。',
     oldUrlsQ: '古いウィジェットURLは使い続けられますか？',
     oldUrlsA:
       'はい。アップデートは既存のURLが壊れないように行っています。パラメータ名、値、初期設定は変わりません。たとえば、チャットボックスの古い keep=true は今も「ずっと表示」を意味し、Sub Sproutも古い channel と platform のパラメータを読み取ります。',
@@ -3691,7 +3776,7 @@ export const ja: typeof en = {
     emptyA:
       'チャットボックスとエモートウォールは、チャットで何か起きるまで透明で空のままなので、まずチャットにメッセージを送ってみてください。それでも何も出ない場合は、チャンネル欄にリンクではなくチャンネル名だけを入力しているか、名前のつづりが正しいかを確認してください。確認項目の一覧はOBSガイドにあります。',
     bugQ: 'ウィジェットのリクエストやバグ報告はどうすればいいですか？',
-    bugA: 'GitHubのsenchabot-opensource/monorepoリポジトリで新しいIssueを作成してください。バグを報告するときは、ウィジェットURL（パスワードがあれば削除してください）、使っている配信ソフト、表示される内容を書いてください。アイデアはGitHub DiscussionsやSenchabotのDiscordサーバーでも受け付けています。',
+    bugA: 'GitHubのsenchabot-opensource/monorepoリポジトリで新しいIssueを作成してください。バグを報告するときは、ウィジェットURL（パスワードがあれば削除してください）、使っている配信ソフト、表示される内容を書いてください。アイデアはGitHub DiscussionsやSenchabotのDiscordサーバーでも受け付けています。extensions.senchabot.comのクラウド版については、[お問い合わせページ](https://senchabot.com/dashboard/contact)から送ってください。',
     ctaTitle: '答えが見つかりませんでしたか？',
     ctaText:
       'ガイドでは、設定とトラブルシューティングをステップごとに説明しています。それでも解決しないときは、GitHubでご連絡ください。',

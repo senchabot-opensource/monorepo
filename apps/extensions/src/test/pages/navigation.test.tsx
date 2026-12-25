@@ -1,17 +1,20 @@
 import { act, cleanup, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { crossLinkSpan } from '#/components/widget-cross-links';
+import { LISTED_OVERLAYS, LISTED_TOOLS, LISTED_WIDGETS } from '#/lib/cloud';
 import { isAppPath } from '#/lib/i18n/paths';
 import { THEME_INIT_SCRIPT } from '#/lib/theme';
-import { OVERLAYS, TOOLS, WIDGETS } from '#/lib/widgets';
+import { WIDGETS } from '#/lib/widgets';
 import { setPrefersDark } from '#/test/browser';
-import { button, en, headings, section, tr } from '#/test/queries';
+import { button, en, headings, section, setupHref, tr } from '#/test/queries';
 import { renderRoute, setupUser } from '#/test/render';
 
 vi.mock('obs-websocket-js', () => import('#/test/fake-obs-websocket'));
 
 // Testing Library counts every <header> as a banner; the site header comes first.
 const banner = () => screen.getAllByRole('banner')[0];
+/** Clip Replay, the one IRL widget that opens in the cloud version. */
+const CLIP_REPLAY = 'https://extensions.senchabot.com/setup/clip-replay';
 /** The language dropdown's links, found while it's closed too; open it before clicking one. */
 const languageLinks = () => {
   const names = [en('common.languageToggle'), tr('common.languageToggle')];
@@ -30,7 +33,7 @@ const pickLanguage = async (user: ReturnType<typeof setupUser>, lang: 'en' | 'tr
 };
 
 describe('full header', () => {
-  it('has the Widgets menu with every registry widget, Guides and FAQ', async () => {
+  it('has the Widgets menu with every widget, Guides and FAQ', async () => {
     const user = setupUser();
     await renderRoute('/');
     const nav = within(banner()).getAllByRole('navigation', { name: en('common.nav.label') })[0];
@@ -42,19 +45,19 @@ describe('full header', () => {
 
     const panel = document.getElementById(menu.getAttribute('aria-controls') ?? '') as HTMLElement;
     for (const [group, widgets] of [
-      ['widgets.overlays', OVERLAYS],
-      ['widgets.tools', TOOLS],
+      ['widgets.overlays', LISTED_OVERLAYS],
+      ['widgets.tools', LISTED_TOOLS],
     ] as const) {
       const list = within(panel).getByRole('list', { name: en(group) });
       const links = within(list).getAllByRole('link') as HTMLAnchorElement[];
       expect(links.map((link) => link.getAttribute('href'))).toEqual(
-        widgets.map((widget) => widget.setupPath),
+        widgets.map((widget) => setupHref(widget)),
       );
       links.forEach((link, index) => {
         expect(link.textContent).toContain(en(widgets[index].nameKey));
       });
     }
-    expect(within(panel).getAllByRole('link')).toHaveLength(WIDGETS.length);
+    expect(within(panel).getAllByRole('link')).toHaveLength(LISTED_WIDGETS.length);
 
     expect(
       within(nav)
@@ -86,11 +89,11 @@ describe('full header', () => {
       }),
     );
     expect(hrefs()).toEqual(
-      WIDGETS.filter((widget) => widget.categories.includes('goals')).map(
-        (widget) => widget.setupPath,
+      LISTED_WIDGETS.filter((widget) => widget.categories.includes('goals')).map((widget) =>
+        setupHref(widget),
       ),
     );
-    // The Subathon Timer is the one goal or timer among the tools.
+    // The Subathon Timer, the Pomodoro Timer and the Goal List.
     expect(within(panel).getByRole('list', { name: en('widgets.tools') })).toBeTruthy();
 
     await user.click(
@@ -98,8 +101,8 @@ describe('full header', () => {
         name: (name) => name.startsWith(`${en('widgets.categories.irl')} `),
       }),
     );
-    expect(hrefs()).toEqual(['/setup/irl-hud', '/setup/weather', '/setup/obs-bridge']);
-    // OBS Bridge is the one IRL tool.
+    expect(hrefs()).toEqual(['/setup/irl-hud', '/setup/weather', '/setup/obs-bridge', CLIP_REPLAY]);
+    // OBS Bridge and Clip Replay.
     expect(within(panel).getByRole('list', { name: en('widgets.tools') })).toBeTruthy();
     // Picking a category leaves the menu open.
     expect(menu.getAttribute('aria-expanded')).toBe('true');
@@ -140,7 +143,7 @@ describe('compact header on setup pages', () => {
     ) as HTMLElement;
     const links = within(panel).getAllByRole('link') as HTMLAnchorElement[];
     expect(links.map((link) => link.getAttribute('href'))).toEqual(
-      WIDGETS.map((widget) => widget.setupPath),
+      LISTED_WIDGETS.map((widget) => setupHref(widget)),
     );
     const current = links.filter((link) => link.getAttribute('aria-current') === 'page');
     expect(current.map((link) => link.textContent)).toEqual([en('widgets.emoteWall.name')]);
@@ -157,7 +160,7 @@ describe('compact header on setup pages', () => {
       .getAllByRole('link')
       .map((link) => link.getAttribute('href'));
     expect(hrefs).toEqual(
-      WIDGETS.filter((widget) => widget.id !== 'raffle').map((widget) => widget.setupPath),
+      LISTED_WIDGETS.filter((widget) => widget.id !== 'raffle').map((widget) => setupHref(widget)),
     );
   });
 
@@ -175,17 +178,17 @@ describe('compact header on setup pages', () => {
           name: (name) => name.startsWith(`${en(`widgets.categories.${key}`)} `),
         }),
       );
-    // The page's own widget is left out, so IRL is the IRL HUD and OBS Bridge.
+    // The page's own widget is left out.
     await pick('irl');
-    expect(hrefs()).toEqual(['/setup/irl-hud', '/setup/obs-bridge']);
+    expect(hrefs()).toEqual(['/setup/irl-hud', '/setup/obs-bridge', CLIP_REPLAY]);
     await pick('alerts');
     expect(hrefs()).toEqual(
-      WIDGETS.filter((widget) => widget.categories.includes('alerts')).map(
-        (widget) => widget.setupPath,
+      LISTED_WIDGETS.filter((widget) => widget.categories.includes('alerts')).map((widget) =>
+        setupHref(widget),
       ),
     );
     await pick('all');
-    expect(hrefs()).toHaveLength(WIDGETS.length - 1);
+    expect(hrefs()).toHaveLength(LISTED_WIDGETS.length - 1);
   });
 
   it('widens the cards of a short last row so the grid has no hole', () => {
@@ -458,8 +461,8 @@ describe('footer', () => {
     await renderRoute('/tr/faq');
     const footer = document.querySelector('footer') as HTMLElement;
     for (const [group, widgets] of [
-      ['widgets.overlays', OVERLAYS],
-      ['widgets.tools', TOOLS],
+      ['widgets.overlays', LISTED_OVERLAYS],
+      ['widgets.tools', LISTED_TOOLS],
     ] as const) {
       const column = within(footer).getByRole('heading', { name: tr(group) })
         .parentElement as HTMLElement;
@@ -467,7 +470,7 @@ describe('footer', () => {
         within(column)
           .getAllByRole('link')
           .map((link) => link.getAttribute('href')),
-      ).toEqual(widgets.map((widget) => `/tr${widget.setupPath}`));
+      ).toEqual(widgets.map((widget) => setupHref(widget, 'tr')));
     }
   });
 });
