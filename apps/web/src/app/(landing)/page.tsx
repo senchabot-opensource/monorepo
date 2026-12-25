@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import NextLink from 'next/link'
 
@@ -7,6 +8,7 @@ import {
   BotIcon,
   CheckCircle2Icon,
   ChevronRightIcon,
+  CloudIcon,
   CodeIcon,
   FileIcon,
   GithubIcon,
@@ -37,7 +39,15 @@ import {
 } from '@/components/ui/card'
 import { Link } from '@/components/ui/link'
 
+import { CLOUD_EXTENSIONS_URL, CLOUD_URL, EDITION } from '@/lib/edition'
+
 import { HeroChatDemo } from './hero-chat-demo'
+
+// Search results should lead to one Senchabot, the cloud version, and not to every
+// copy of this page.
+export const metadata: Metadata = {
+  alternates: { canonical: CLOUD_URL },
+}
 
 const navLinks = [
   { label: 'Commands', path: '#commands' },
@@ -127,7 +137,7 @@ const automationSteps = [
     title: 'Action Delivered',
     desc: 'Response is sent to the right platform and channel in milliseconds.',
     details: [
-      'Cross-platform routing',
+      'Twitch and Discord routing',
       'Announcement posting',
       'Command output delivery',
       'Overlay and tool hooks',
@@ -174,32 +184,26 @@ const platformCards = [
     name: 'Kick',
     icon: Tv2Icon,
     iconColor: 'text-[#53FC18]',
-    status: 'Beta',
-    statusDescription: 'Beta for selected streamers',
-    desc: 'Keep command behavior consistent with Twitch.',
+    status: 'Cloud version',
+    cloudHref: `${CLOUD_URL}/kick-bot`,
+    desc: 'Chat commands, timers and coins for your Kick channel.',
     points: [
-      'Command parity',
-      'Cross-platform sync',
-      'Shared moderation',
-      'Unified logic',
-      'Channel-level command scopes',
-      'Live status triggers',
+      'Chat commands and timers',
+      'Commands in sync with Twitch',
+      'Coin economy',
+      'Live announcements in Discord',
     ],
   },
   {
     name: 'YouTube',
     icon: YoutubeIcon,
     iconColor: 'text-[#FF0000]',
-    status: 'Beta',
-    statusDescription: 'Beta for selected streamers',
-    desc: 'Integrate live chat and video links in one command model.',
+    status: 'Cloud version',
+    cloudHref: CLOUD_URL,
+    desc: 'Announcements and live chat for your YouTube channel.',
     points: [
-      'Live chat commands',
-      'Video link sharing',
-      'Community sync',
-      'Dashboard control',
-      'Keyword-based responses',
-      'Live stream announcement hooks',
+      'Live, video and Shorts announcements in Discord',
+      'Live chat in the Stream Manager',
     ],
   },
 ]
@@ -214,6 +218,7 @@ const dashboardSidebarBottomLinks = [
   { label: 'Tools', icon: WrenchIcon },
   { label: 'Docs', icon: FileIcon },
   { label: 'Community', icon: MessagesSquareIcon },
+  { label: 'Cloud version', icon: CloudIcon },
 ]
 
 const dashboardPreviewEntities = [
@@ -229,18 +234,6 @@ const dashboardPreviewEntities = [
     avatar: '',
     fallback: 'H',
   },
-  {
-    platform: 'kick',
-    name: 'streamer',
-    avatar: '',
-    fallback: 'S',
-  },
-  {
-    platform: 'youtube',
-    name: 'streamer',
-    avatar: '',
-    fallback: 'S',
-  },
 ]
 
 const productLinks = [
@@ -248,6 +241,16 @@ const productLinks = [
   {
     label: 'Documentation',
     href: '/docs',
+    options: { target: '_blank', rel: 'noreferrer' },
+  },
+  {
+    label: 'Cloud version',
+    href: CLOUD_URL,
+    options: { target: '_blank', rel: 'noreferrer' },
+  },
+  {
+    label: 'Stream overlays',
+    href: CLOUD_EXTENSIONS_URL,
     options: { target: '_blank', rel: 'noreferrer' },
   },
 ]
@@ -273,6 +276,24 @@ export default function Page() {
       <div className="pointer-events-none absolute -left-40 top-56 -z-10 size-[28rem] rounded-full bg-[#20ab8c]/[0.03] blur-3xl" />
       <div className="pointer-events-none absolute -right-40 top-20 -z-10 size-[28rem] rounded-full bg-foreground/[0.015] blur-3xl" />
 
+      <aside
+        aria-label={EDITION}
+        className="border-b border-border/50 bg-[#20ab8c]/10"
+      >
+        <p className="mx-auto w-full max-w-screen-xl px-4 py-2 text-center text-sm lg:px-8">
+          This is the {EDITION} of Senchabot. The cloud version has more
+          platforms and tools.{' '}
+          <Link
+            className="underline"
+            href={CLOUD_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open the cloud version
+          </Link>
+        </p>
+      </aside>
+
       <header className="border-b border-border/50 bg-background/80 backdrop-blur-xl">
         <nav className="mx-auto grid h-16 w-full max-w-screen-xl grid-cols-2 items-center px-4 md:grid-cols-3 lg:px-8">
           <NextLink
@@ -288,7 +309,12 @@ export default function Page() {
                 unoptimized
               />
             </div>
-            <span>Senchabot</span>
+            <span className="flex flex-col leading-none">
+              Senchabot
+              <span className="mt-1 text-xs font-normal leading-none tracking-normal text-muted-foreground">
+                {EDITION}
+              </span>
+            </span>
           </NextLink>
 
           <div className="hidden justify-center gap-6 md:flex">
@@ -313,22 +339,23 @@ export default function Page() {
       </header>
 
       <section className="mx-auto w-full max-w-screen-xl px-4 pb-16 pt-16 lg:px-8 lg:pb-28 lg:pt-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div className="space-y-6">
             <Badge variant="outline" className="border-border/60 text-muted-foreground">
               <span className="mr-1.5 inline-block size-1.5 rounded-full bg-emerald-500" />
-              Open Source · Multi-Platform
+              {EDITION} · Open Source
             </Badge>
 
             <div className="space-y-4">
               <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl lg:leading-[1.08]">
-                One bot. <span className="text-[#20ab8c]">Every platform.</span>
+                Senchabot
                 <br />
-                <span className="text-muted-foreground">Zero friction.</span>
+                <span className="text-[#20ab8c]">{EDITION}</span>
               </h1>
               <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">
-                Senchabot brings Twitch, Discord, Kick, and YouTube under one
-                dashboard. Commands, automations, moderation: unified and instant.
+                The open-source community version of Senchabot: a Twitch bot, a
+                Discord bot and this dashboard, hosted by you. For Kick, YouTube
+                and TikTok, or to skip the hosting, use the cloud version.
               </p>
             </div>
 
@@ -343,6 +370,12 @@ export default function Page() {
                 <NextLink href="/github" target="_blank" rel="noreferrer">
                   <GithubIcon className="mr-1.5 size-4" />
                   <span>View on GitHub</span>
+                </NextLink>
+              </Button>
+              <Button variant="outline" size="lg" asChild>
+                <NextLink href={CLOUD_URL} target="_blank" rel="noreferrer">
+                  <CloudIcon className="mr-1.5 size-4" />
+                  <span>Use the cloud version</span>
                 </NextLink>
               </Button>
             </div>
@@ -462,7 +495,12 @@ export default function Page() {
                       unoptimized
                     />
                   </div>
-                  <span>Senchabot</span>
+                  <span className="flex flex-col">
+                    Senchabot
+                    <span className="text-xs font-normal leading-none tracking-normal text-muted-foreground">
+                      {EDITION}
+                    </span>
+                  </span>
                   <span className="absolute -top-3 right-0 inline-flex text-xs font-light uppercase text-muted-foreground">
                     Beta
                   </span>
@@ -621,12 +659,12 @@ export default function Page() {
           <div className="mt-8 flex flex-col items-center gap-2 rounded-xl border border-border/40 bg-card/60 px-6 py-5 text-center sm:flex-row sm:justify-center sm:gap-6 sm:text-left">
             <div className="flex items-center gap-2 text-sm font-medium text-foreground">
               <LinkIcon className="size-4 text-muted-foreground" />
-              Cross-platform sync: <span className="font-mono">real-time</span>
+              Twitch and Discord in one dashboard
             </div>
             <span className="hidden text-border sm:inline">|</span>
             <div className="flex items-center gap-2 text-sm font-medium text-foreground">
               <MousePointerClickIcon className="size-4 text-muted-foreground" />
-              Zero config required
+              Hosted on your own server
             </div>
           </div>
         </div>
@@ -638,7 +676,8 @@ export default function Page() {
             Platform Coverage
           </h2>
           <p className="text-[15px] leading-relaxed text-muted-foreground">
-            Write your commands once and run them everywhere with consistent behavior.
+            The {EDITION} has bots for Twitch and Discord. For Kick, YouTube and
+            TikTok, use the cloud version.
           </p>
         </div>
 
@@ -658,7 +697,7 @@ export default function Page() {
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                       <span
                         className={`inline-block size-1.5 rounded-full ${
-                          item.status === 'Beta' ? 'bg-amber-500' : 'bg-emerald-500'
+                          item.cloudHref ? 'bg-amber-500' : 'bg-emerald-500'
                         }`}
                       />
                       {item.status}
@@ -667,13 +706,18 @@ export default function Page() {
                   <CardDescription className="text-[13px] leading-relaxed">
                     {item.desc}
                   </CardDescription>
-                  {item.statusDescription && (
-                    <p className="text-[12px] font-medium text-amber-600 dark:text-amber-400">
-                      {item.statusDescription}
-                    </p>
+                  {item.cloudHref && (
+                    <Link
+                      className="w-fit text-[13px] underline"
+                      href={item.cloudHref}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {item.name} in the cloud version
+                    </Link>
                   )}
                 </CardHeader>
-                <CardContent className="mt-auto space-y-1.5 pt-2">
+                <CardContent className="space-y-1.5 pt-2">
                   {item.points.map((point) => (
                     <div key={point} className="flex items-center gap-2 text-[13px]">
                       <CheckCircle2Icon className="size-3.5 shrink-0 text-[#20ab8c]/50" />
@@ -700,7 +744,15 @@ export default function Page() {
                 built for creators who care about their community.
               </p>
               <p className="mx-auto text-sm font-medium text-muted-foreground/90">
-                Free. Open-source. Remove anytime.
+                Rather not host it yourself?{' '}
+                <Link
+                  className="underline"
+                  href={CLOUD_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Use the cloud version
+                </Link>
               </p>
             </div>
             <div className="relative flex flex-wrap justify-center gap-3">
@@ -736,7 +788,9 @@ export default function Page() {
               <span>Senchabot</span>
             </div>
             <p className="max-w-md text-sm text-muted-foreground">
-              Open-source, multi-platform community bot for modern creator teams.
+              Senchabot {EDITION} is the open-source community version of
+              Senchabot, for Twitch and Discord. The cloud version at
+              senchabot.com covers more platforms.
             </p>
           </div>
           <div className="grid auto-cols-max grid-flow-col justify-between gap-4">

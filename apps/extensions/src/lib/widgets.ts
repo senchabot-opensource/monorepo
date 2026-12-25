@@ -486,11 +486,11 @@ export type CategoryFilter = WidgetCategory | 'all';
 /** The landing page's search param for its filter, so a filtered gallery can be shared. */
 export const CATEGORY_PARAM = 'category';
 
-/** The widgets in `filter`, in their registry order. */
-export function inCategory(
-  widgets: readonly WidgetEntry[],
+/** The widgets in `filter`, in the order given. */
+export function inCategory<T extends Pick<WidgetEntry, 'categories'>>(
+  widgets: readonly T[],
   filter: CategoryFilter,
-): readonly WidgetEntry[] {
+): readonly T[] {
   return filter === 'all'
     ? widgets
     : widgets.filter((widget) => widget.categories.includes(filter));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isExternalHref, parseRichText } from './rich-text';
+import { isExternalHref, parseRichText, toPlainText } from './rich-text';
 
 describe('parseRichText', () => {
   it('returns plain copy as a single text token', () => {
@@ -36,5 +36,21 @@ describe('isExternalHref', () => {
   it('tells external URLs from site paths', () => {
     expect(isExternalHref('https://github.com')).toBe(true);
     expect(isExternalHref('/setup/raffle')).toBe(false);
+  });
+});
+
+describe('toPlainText', () => {
+  it('keeps code text and site link labels, and adds the URL of an outside link', () => {
+    expect(
+      toPlainText(
+        'Type `!join`, read the [guides](/guides) or use the [contact page](https://senchabot.com/dashboard/contact).',
+      ),
+    ).toBe(
+      'Type !join, read the guides or use the contact page (https://senchabot.com/dashboard/contact).',
+    );
+  });
+
+  it('returns copy without markup as it is', () => {
+    expect(toPlainText('Just text.')).toBe('Just text.');
   });
 });

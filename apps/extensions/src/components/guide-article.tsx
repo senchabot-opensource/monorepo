@@ -1,8 +1,12 @@
 import { type ReactNode, useId } from 'react';
 import { ContentPage, PROSE_CLASS, useLocaleDate } from '#/components/content-page';
+import { ExternalLink } from '#/components/external-link';
+import { ExternalIcon } from '#/components/icons';
 import { LocaleLink } from '#/components/locale-link';
+import { isOwnGuide, type ListedGuide } from '#/lib/cloud';
 import { GUIDES_PATH, type GuideEntry, getGuide } from '#/lib/guides';
 import { type TranslationKey, useI18n } from '#/lib/i18n';
+import { siteUrl } from '#/lib/i18n/seo';
 import { getWidget } from '#/lib/widgets';
 
 export interface GuideSection {
@@ -15,18 +19,21 @@ export interface GuideSection {
 const CARD_CLASS =
   'group flex h-full flex-col rounded-xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700';
 
-/** A guide as a card: its question, what it answers and the widgets it covers. */
+/**
+ * A guide as a card: its question, what it answers and the widgets it covers. One of the cloud
+ * version opens there, in a new tab.
+ */
 export function GuideCard({
   guide,
   headingLevel = 'h3',
 }: {
-  guide: GuideEntry;
+  guide: ListedGuide;
   headingLevel?: 'h2' | 'h3';
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const Heading = headingLevel;
-  return (
-    <LocaleLink to={guide.path} className={CARD_CLASS}>
+  const content = (
+    <>
       <span className="flex gap-1.5" aria-hidden="true">
         {guide.widgets.map((id) => {
           const widget = getWidget(id);
@@ -47,9 +54,23 @@ export function GuideCard({
         {t(guide.summaryKey)}
       </p>
       <span className="mt-4 text-sm font-semibold text-green-700 dark:text-green-400">
-        {t('guides.readGuide')} <span aria-hidden="true">→</span>
+        {t('guides.readGuide')}{' '}
+        {isOwnGuide(guide) ? (
+          <span aria-hidden="true">→</span>
+        ) : (
+          <ExternalIcon className="ml-0.5 inline size-3.5" />
+        )}
       </span>
+    </>
+  );
+  return isOwnGuide(guide) ? (
+    <LocaleLink to={guide.path} className={CARD_CLASS}>
+      {content}
     </LocaleLink>
+  ) : (
+    <ExternalLink href={siteUrl(guide.path, locale)} className={CARD_CLASS}>
+      {content}
+    </ExternalLink>
   );
 }
 

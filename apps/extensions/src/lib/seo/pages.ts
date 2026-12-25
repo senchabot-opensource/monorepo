@@ -17,37 +17,37 @@ export const PAGE_META = {
     en: {
       title: 'Free Twitch & Kick Overlays for OBS | Senchabot Extensions',
       description:
-        'Thirteen free overlays and tools for Twitch and Kick streamers: chat box, emote wall, alerts, sub goal, subathon, frames, countdown, poll, raffle and wheel.',
+        'Senchabot Community Edition: free, open source Twitch and Kick overlays for OBS with no login. The cloud version at extensions.senchabot.com has more widgets.',
     },
     de: {
       title: 'Kostenlose Twitch- und Kick-Overlays für OBS | Senchabot',
       description:
-        'Dreizehn Overlays und Tools für Twitch- und Kick-Streamer: Chat-Box, Emote-Wand, Alerts, Sub-Ziel, Subathon, Rahmen, Countdown, Umfrage, Verlosung, Glücksrad.',
+        'Senchabot Community Edition: kostenlose Open-Source-Overlays für Twitch und Kick in OBS, ohne Login. Mehr Widgets in der Cloud: extensions.senchabot.com',
     },
     tr: {
       title: "OBS için Ücretsiz Twitch ve Kick Overlay'leri | Senchabot",
       description:
-        'Twitch ve Kick yayıncıları için 13 ücretsiz overlay ve araç: sohbet, emote duvarı, uyarılar, abone hedefi, subathon, geri sayım, anket, çekiliş ve çark.',
+        "Senchabot Community Edition: OBS için ücretsiz, açık kaynak Twitch ve Kick overlay'leri, giriş yok. Daha fazla widget bulut sürümünde: extensions.senchabot.com",
     },
     es: {
       title: 'Overlays gratis de Twitch y Kick para OBS | Senchabot',
       description:
-        'Trece overlays y herramientas gratis para streamers de Twitch y Kick: chat, emotes, alertas, meta de subs, subathon, marcos, encuestas, sorteos y ruleta.',
+        'Senchabot Community Edition: overlays gratis y de código abierto de Twitch y Kick para OBS, sin login. Más widgets en la nube, en extensions.senchabot.com.',
     },
     fr: {
       title: 'Overlays Twitch et Kick gratuits pour OBS | Senchabot',
       description:
-        "Treize overlays et outils pour streamers Twitch et Kick : boîte de chat, mur d'emotes, alertes, objectif de subs, subathon, cadres, sondage, tirage et roue.",
+        'Senchabot Community Edition : overlays Twitch et Kick gratuits et open source pour OBS, sans connexion. Plus de widgets sur le cloud : extensions.senchabot.com',
     },
     ja: {
       title: 'OBS用の無料Twitch・Kickオーバーレイ | Senchabot Extensions',
       description:
-        'TwitchとKickの配信者向けの無料オーバーレイとツールが13種類。チャットボックス、エモートウォール、アラート、目標、サブアソン、フレーム、投票、抽選、ルーレット。',
+        'Senchabot Community Edition: OBS用の無料でオープンソースのTwitch・Kickオーバーレイ、ログイン不要。クラウド版（extensions.senchabot.com）にはさらに多くのウィジェット。',
     },
     pt: {
       title: 'Overlays grátis Twitch e Kick no OBS | Senchabot Extensions',
       description:
-        'Treze overlays e ferramentas grátis para streamers Twitch e Kick: chat, emotes, alertas, meta de subs, subathon, molduras, contagem, enquete, sorteio e roleta.',
+        'Senchabot Community Edition: overlays grátis e de código aberto da Twitch e da Kick no OBS, sem login. Mais widgets na nuvem, em extensions.senchabot.com.',
     },
   },
   'chat-box': {
@@ -276,37 +276,37 @@ export const PAGE_META = {
     en: {
       title: 'Free Follower Goal Overlay for Twitch & Kick | Senchabot',
       description:
-        'A free follower goal overlay for OBS with real-time updates. Every new follow on Twitch and Kick fills the bar live on stream, with a celebratory trophy when you hit the goal.',
+        'Free follower goal overlay for OBS with real-time updates. Every new Twitch and Kick follow fills the bar live on stream, and a trophy drops at the goal.',
     },
     de: {
-      title: 'Kostenloses Follower-Ziel-Overlay für Twitch und Kick | Senchabot',
+      title: 'Follower-Ziel für Twitch und Kick, kostenlos | Senchabot',
       description:
-        'Ein kostenloses Follower-Ziel für OBS mit Echtzeit-Updates. Jeder neue Follower auf Twitch und Kick füllt den Balken live im Stream, am Ziel gibt es einen Pokal.',
+        'Kostenloses Follower-Ziel für OBS mit Echtzeit-Updates. Jeder neue Follower auf Twitch und Kick füllt den Balken live im Stream, am Ziel gibt es einen Pokal.',
     },
     tr: {
-      title: 'Twitch ve Kick için Takipçi Hedefi Barı (Ücretsiz) | Senchabot',
+      title: 'Twitch ve Kick için Ücretsiz Takipçi Hedefi | Senchabot',
       description:
-        "OBS için gerçek zamanlı güncellemelerle çalışan ücretsiz takipçi hedefi barı. Twitch ve Kick'te her yeni takipçi yayında canlı olarak 1 ekler, hedefe ulaşınca kupa iner.",
+        "OBS için gerçek zamanlı, ücretsiz takipçi hedefi barı. Twitch ve Kick'te her yeni takipçi yayında barı canlı olarak doldurur, hedefe ulaşınca kupa iner.",
     },
     es: {
       title: 'Meta de seguidores gratis para Twitch y Kick | Senchabot',
       description:
-        'Una meta de seguidores gratis para OBS con actualizaciones en tiempo real. Cada nuevo seguidor de Twitch y Kick llena la barra en directo, con un trofeo al llegar a la meta.',
+        'Meta de seguidores gratis para OBS, en tiempo real. Cada nuevo seguidor de Twitch y Kick llena la barra en directo, con un trofeo al llegar a la meta.',
     },
     fr: {
-      title: 'Objectif de followers gratuit pour Twitch et Kick | Senchabot',
+      title: 'Objectif de followers gratuit, Twitch et Kick | Senchabot',
       description:
-        'Un objectif de followers gratuit pour OBS avec mises à jour en temps réel. Chaque nouveau follow sur Twitch et Kick remplit la barre en direct, avec un trophée au but.',
+        'Objectif de followers gratuit pour OBS, mis à jour en temps réel. Chaque nouveau follow sur Twitch et Kick remplit la barre en direct, avec un trophée au but.',
     },
     ja: {
       title: 'TwitchとKickの無料フォロワー目標オーバーレイ | Senchabot',
       description:
-        'OBS用のリアルタイム更新対応無料フォロワー目標オーバーレイ。TwitchとKickの新しいフォローでバーが埋まり、達成するとトロフィーが登場します。',
+        'OBS用のリアルタイム更新対応の無料フォロワー目標オーバーレイ。TwitchとKickで新しいフォローが入るたびに配信でバーが埋まり、目標を達成するとトロフィーが登場します。',
     },
     pt: {
       title: 'Meta de seguidores grátis para Twitch e Kick | Senchabot',
       description:
-        'Meta de seguidores grátis no OBS com atualizações em tempo real. Cada novo seguidor na Twitch e na Kick enche a barra ao vivo, com um troféu quando você bate a meta.',
+        'Meta de seguidores grátis para OBS, em tempo real. Cada novo seguidor na Twitch e na Kick enche a barra ao vivo, com um troféu quando você bate a meta.',
     },
   },
   frames: {

@@ -1,0 +1,9 @@
+# Issues here are for the Community Edition. The cloud version has its own contact page.
+blank_issues_enabled: true
+contact_links:
+  - name: Problem or idea about senchabot.com or extensions.senchabot.com
+    url: https://senchabot.com/dashboard/contact
+    about: Those are the cloud version of Senchabot. Send it from the contact page (sign-in required).
+  - name: Question or chat
+    url: https://discord.com/invite/qUxwcjRzND
+    about: Ask in the Senchabot Discord server.

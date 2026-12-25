@@ -1,15 +1,33 @@
-# Senchabot Extensions
+# Senchabot Extensions Community Edition
 
-Free, open-source customizable stream overlays, multi-chat widgets, and streaming tools for Twitch and Kick. Configure and embed overlays and tools into OBS Studio, Streamlabs Desktop, XSplit Broadcaster, vMix, Lightstream, PRISM Live Studio, Twitch Studio, Meld Studio, Wirecast, Ecamm Live, or any software that supports browser sources in seconds. No account or login required.
+The community version of Senchabot Extensions: free, open-source stream overlays, multi-chat widgets and streaming tools for Twitch and Kick, that you can read, change and host. They run as browser sources in OBS Studio, Streamlabs Desktop, XSplit Broadcaster, vMix, Lightstream, PRISM Live Studio, Twitch Studio, Meld Studio, Wirecast, Ecamm Live, or any software that supports browser sources.
+
+> [!IMPORTANT]
+> **This is the Community Edition, not the cloud version.** Just want an overlay on your stream? Use the cloud version at **[extensions.senchabot.com](https://extensions.senchabot.com/)**. The Senchabot team hosts it, it's free too, and it has more widgets, more presets and TikTok LIVE.
+
+| | Community Edition | Cloud version |
+| --- | --- | --- |
+| What it is | This code, under the GPL-3.0 license | The version the Senchabot team hosts |
+| Where | On your own address | [extensions.senchabot.com](https://extensions.senchabot.com/) |
+| Price | Free | Free |
+| Widgets and tools | The code | [All of them](#links-to-the-cloud-version), ready to set up |
+| Platforms | Twitch, Kick, and YouTube in Universal Chat through Senchabot | The same, and TikTok LIVE |
 
 ## What It Does
 
-Senchabot Extensions provides 100% free streaming widgets, customizable overlays, and interactive tools for Twitch and Kick streamers. Each tool and overlay runs as a browser source that you can add to OBS Studio, Streamlabs Desktop, XSplit, vMix, Lightstream, PRISM Live Studio, or any software supporting browser sources in seconds.
+Every widget and tool here is free and runs as a browser source, for Twitch and Kick streamers. They need no login, except for what comes through a channel connected in Senchabot's [cloud version](https://senchabot.com/): follows, YouTube chat, TikTok LIVE and the Twitch clips in Clip Replay.
 
 - **Sub Sprout** — A visual plant widget and subscriber goal overlay that grows with each subscription, resub, or gift sub. Resets after reaching full growth.
 - **Subathon Timer** — A subathon countdown that subs, gifted subs, Bits and Kicks add time to, shown as a game-style health bar, a clock or a ring. Mods control it from chat.
+- **Pomodoro Timer** — Focus rounds and breaks that take turns by themselves for study and co-working streams. Mods pause and skip with `!pomo`.
 - **Stream Alerts** — Animated alerts with their own sound for subs, gifted subs, Bits, Kicks and raids, in a Neon or a Celestial theme.
+- **Ban Hammer** — When a mod or a bot bans or times someone out, a hammer comes down on their name on stream.
+- **First-Chatter Welcome** — A welcome with the name and first message of each viewer who chats for the first time in a stream.
 - **Sub Goal** — A goal bar that every sub, resub and gifted sub on Twitch and Kick fills by one, with a trophy when the goal is reached. Mods fix the count from chat.
+- **Follower Goal** — A goal bar that every new follow on Twitch and Kick fills by one, with a trophy when the goal is reached. Follows come through a channel connected in Senchabot. Mods fix the count from chat.
+- **Support Goal** — One goal bar that subs, gifted subs, Bits and Kicks fill together. You set what counts and how much.
+- **Gift Menu** — Your menu of what gifted subs get, lit up with the gifter's name as gifts come in, with an owed list mods tick off with `!menu`.
+- **Hype Meter** — Subs, gifted subs, cheers and raids fill a bar that levels up while the hype lasts.
 - **Counter** — A count of wins, losses, jump scares or anything else, with up to four on screen. Mods change them from chat with commands like `!wins +1`.
 - **Event List** — Your latest subs, resubs, gifted subs, Bits, Kicks and raids from Twitch and Kick in one list, newest on top or at the bottom, each row marked with its platform.
 - **End Credits** — Movie-style end credits: everyone who subbed, gifted subs, cheered Bits or Kicks, raided, moderated or chatted on Twitch and Kick, rolling when the ending scene goes live.
@@ -17,28 +35,44 @@ Senchabot Extensions provides 100% free streaming widgets, customizable overlays
 - **Top Supporters** — A leaderboard of your top gifters or top Bits and Kicks givers from Twitch and Kick, or labels for the latest sub, gift, cheer and raid.
 - **Lower Thirds** — An animated name and topic bar for a corner of the scene, with lines that take turns, always up or on a timer. Mods change it with !lt.
 - **Task List** — A co-working task list: you and your viewers add tasks from Twitch or Kick chat with !task and tick them off with !done.
+- **Goal List** — A checklist of sub, Bits, Kicks and follower goals, like 1,000 followers to go outside, that mods tick off with `!goals done`.
 - **Featured Message** — Mods put a viewer's last message on screen with `!feature @name`, and viewers ask questions with `!q` that mods bring up one at a time.
 - **Emote Combo** — When chatters on Twitch and Kick post the same emote, a big combo counter shows how many joined in.
+- **Tug-of-War** — Two chats, the subs and everyone else, or two teams of viewers pull a rope against each other.
+- **Parachute Jump** — A chat game: viewers type `!jump` (or `!atla`) to drop in on a parachute and try to land on a moving platform.
 - **Bits & Kicks Goal** — A goal bar that every Bits cheer and Kicks gift fills, with its own `!bitsgoal` command and count.
-- **Now Playing** — The song you're listening to, with its cover art, from ListenBrainz (Spotify works through it) or Last.fm.
+- **Now Playing** — The song you're listening to, with its cover art, from Last.fm (Spotify and most music players connect to it).
+- **Socials** — Your social media names, shown one at a time in a bubble that slides in and out, in the picked preset's look.
+- **Command Rotator** — Your chat commands, like `!discord`, shown one at a time with a few words on what each does.
 - **Stream Frames** — Ready-made webcam, chat and screen frames drawn in the picked preset's look, transparent in the middle.
 - **Stream Countdown** — A countdown for the starting soon, back soon and stream ending scenes, counting down a length or aiming at a time of day, in the picked preset's look.
 - **IRL HUD Overlay** — A game-style HUD for IRL streams: subs, gifted subs, Bits, Kicks and raids add cash to a Retro, Modern, Medieval or MMORPG cash counter, under a clock in your time zone, next to a mini-map where an arrow walks a made-up city or park, or the real streets around a place you pick.
 - **Weather** — Live weather for any place you pick, with an icon, the temperature, wind, humidity and a forecast for the coming hours or days. The data comes free from MET Norway, with no account or API key.
+- **Snowfall** — Snow that piles up, melts and turns to ice, with a Christmas tree. No channel needed; with one, stream events bring wind, snow and presents.
 - **Chat Poll** — A poll that Twitch and Kick chat vote in by typing a number, with live bars, a timer and the winner at the end. Mods run it from chat.
 - **Universal Chat** — A multi-chat widget and stream chat box overlay that combines Twitch and Kick chat into a single on-screen feed with 7TV emotes, badges, and platform indicators.
 - **Raffle Picker** — A chat-based giveaway and raffle tool. Viewers type a keyword to enter; winners are drawn and announced on a live confetti celebration overlay.
 - **OBS Bridge** — A chat-controlled scene switching and stream control tool connecting over local OBS WebSocket.
+- **Clip Replay** — Your Twitch and Kick clips on a loop: chat votes for the next one out of three, or one plays at random.
 - **Spin Wheel** — A chat-driven spinning wheel. Viewers type !spin in Twitch or Kick chat and the wheel spins live in the OBS overlay, behind one global cooldown shown on screen.
 - **Emote Wall** — A floating emote overlay that turns emote-only Twitch, Kick, and 7TV chat messages into floating on-screen emotes with Calm, Chaos, Bounce, Glide, Spin, Burst or Random animations.
 
-## Live URLs
+## Links to the Cloud Version
 
-- [extensions.senchabot.com](https://extensions.senchabot.com/) — Widget and tool hub
+These links open each widget in the cloud version, ready to set up. A copy you host has its setup pages on its own address.
+
+- [extensions.senchabot.com](https://extensions.senchabot.com/) — Widget and tool hub of the cloud version
 - [Sub Sprout](https://extensions.senchabot.com/setup/sub-growing-plant)
 - [Subathon Timer](https://extensions.senchabot.com/setup/subathon-timer)
+- [Pomodoro Timer](https://extensions.senchabot.com/setup/pomodoro)
 - [Stream Alerts](https://extensions.senchabot.com/setup/stream-alerts)
+- [Ban Hammer](https://extensions.senchabot.com/setup/ban-hammer)
+- [First-Chatter Welcome](https://extensions.senchabot.com/setup/first-chatter)
 - [Sub Goal](https://extensions.senchabot.com/setup/sub-goal)
+- [Follower Goal](https://extensions.senchabot.com/setup/follower-goal)
+- [Support Goal](https://extensions.senchabot.com/setup/support-goal)
+- [Gift Menu](https://extensions.senchabot.com/setup/gift-menu)
+- [Hype Meter](https://extensions.senchabot.com/setup/hype-meter)
 - [Counter](https://extensions.senchabot.com/setup/counter)
 - [Event List](https://extensions.senchabot.com/setup/event-list)
 - [End Credits](https://extensions.senchabot.com/setup/end-credits)
@@ -46,20 +80,29 @@ Senchabot Extensions provides 100% free streaming widgets, customizable overlays
 - [Top Supporters](https://extensions.senchabot.com/setup/top-supporters)
 - [Lower Thirds](https://extensions.senchabot.com/setup/lower-thirds)
 - [Task List](https://extensions.senchabot.com/setup/task-list)
+- [Goal List](https://extensions.senchabot.com/setup/goal-list)
 - [Featured Message](https://extensions.senchabot.com/setup/featured-message)
 - [Emote Combo](https://extensions.senchabot.com/setup/emote-combo)
+- [Tug-of-War](https://extensions.senchabot.com/setup/tug-of-war)
+- [Parachute Jump](https://extensions.senchabot.com/setup/parachute-jump)
 - [Bits & Kicks Goal](https://extensions.senchabot.com/setup/bits-goal)
 - [Now Playing](https://extensions.senchabot.com/setup/now-playing)
+- [Socials](https://extensions.senchabot.com/setup/socials)
+- [Command Rotator](https://extensions.senchabot.com/setup/command-rotator)
 - [Stream Frames](https://extensions.senchabot.com/setup/stream-frames)
 - [Stream Countdown](https://extensions.senchabot.com/setup/stream-countdown)
 - [IRL HUD Overlay](https://extensions.senchabot.com/setup/irl-hud)
 - [Weather](https://extensions.senchabot.com/setup/weather)
+- [Snowfall](https://extensions.senchabot.com/setup/snowfall)
 - [Chat Poll](https://extensions.senchabot.com/setup/chat-poll)
 - [Universal Chat](https://extensions.senchabot.com/setup/chat-widget)
 - [Raffle Picker](https://extensions.senchabot.com/setup/raffle)
 - [OBS Bridge](https://extensions.senchabot.com/setup/obs-bridge)
+- [Clip Replay](https://extensions.senchabot.com/setup/clip-replay)
 - [Spin Wheel](https://extensions.senchabot.com/setup/spin-wheel)
 - [Emote Wall](https://extensions.senchabot.com/setup/emote-wall)
+- [Presets](https://extensions.senchabot.com/presets)
+- [Guides](https://extensions.senchabot.com/guides), with [multistream tools](https://extensions.senchabot.com/guides/multistream-tools) and [TikTok LIVE overlays](https://extensions.senchabot.com/guides/tiktok-live-overlays)
 
 ## Widget & Tool Usage
 
@@ -148,6 +191,24 @@ https://extensions.senchabot.com/widgets/goal?twitch=YOUR_TWITCH_CHANNEL&kick=YO
 ```
 
 **URL parameters:** `twitch`, `kick`, `style` (`bar` | `thin`), `color` (`purple` | `green` | `red` | `gold` | `cyan` | `pink`), `title` (empty hides it), `icon` (an emoji instead of the star), `iconUrl` (a channel emote image instead of the star, picked on the setup page; it flies to the bar on every sub), `start` (starting count), `target` (the goal, 1 or more), `end` (`stay` | `hide`: what stays on screen once the goal is reached), `endHold` (seconds the completed goal stays up, 0 hides it right away), `pops` (`0` hides the rising +1s), `simulate` (`1` plays simulated subs), `simplatform` (`twitch` | `kick`).
+
+---
+
+### Follower Goal (`/setup/follower-goal`)
+
+A follower goal bar. Every new follow on Twitch and Kick adds 1 to one count, and a trophy lands on the bar when the goal is reached. The count keeps going past it.
+
+**How it works:**
+- Neither platform shows follows to a page that isn't logged in, so they come through a channel connected in Senchabot's cloud version. The Tools page of the [Senchabot Dashboard](https://senchabot.com/dashboard/tools) opens the setup page with the channel and its `token` filled in. The widget URL holds that token, so keep the URL to yourself.
+- The count starts at the number in the URL and is saved in the browser source's `localStorage`, apart from the Sub Goal's. Follows that come in while OBS is closed aren't counted.
+- The broadcaster and mods fix it from chat: `!fgoal add 3`, `remove 1` (the number defaults to 1), `set 250`, `reset`.
+- When the goal is reached it stays up by default; `end` (`hide`) hides it after `endHold` seconds (0 hides it right away).
+
+```
+https://extensions.senchabot.com/widgets/follower-goal?twitch=YOUR_TWITCH_CHANNEL&kick=YOUR_KICK_CHANNEL&token=YOUR_TOKEN&start=200&target=250
+```
+
+**URL parameters:** `twitch`, `kick`, `token` (the Senchabot connection that brings follows), `style` (`bar` | `thin`), `preset`, `color` (`purple` | `green` | `red` | `gold` | `cyan` | `pink`, classic only), `title` (empty hides it), `icon` (an emoji instead of the star), `iconUrl` (a channel emote image instead of the star, picked on the setup page), `start` (starting count), `target` (the goal, 1 or more), `end` (`stay` | `hide`), `endHold` (seconds the completed goal stays up, 0 hides it right away), `pops` (`0` hides the rising +1s), `simulate` (`1` plays simulated follows), `simplatform` (`twitch` | `kick`).
 
 ---
 
@@ -326,15 +387,32 @@ https://extensions.senchabot.com/widgets/goal?twitch=YOUR_TWITCH_CHANNEL&kick=YO
 The song you're listening to right now, with its cover art, title and artist. It reads no chat, so it works the same for Twitch and Kick streamers.
 
 **How it works:**
-- `source=listenbrainz` (the default) asks ListenBrainz's public playing-now API, which needs no key. Connect Spotify in ListenBrainz, or use any scrobbler that sends playing-now. Covers come from the Cover Art Archive when the song has a release ID.
-- `source=lastfm` asks Last.fm for the recent tracks, which update almost at once. It needs a Last.fm API key on the site's server (the `LASTFM_API_KEY` secret), which asks Last.fm for the overlay, so the key never reaches the page; without one, the setup page offers ListenBrainz only.
+- Last.fm tells it the recent tracks, so any player that scrobbles there works. Spotify connects in Last.fm's settings. The profile's recent listening has to be public.
+- Last.fm needs an API key, kept on the site's server (the `LASTFM_API_KEY` secret). The server asks Last.fm for the overlay, so the key never reaches the page. A copy you host needs a key of its own: without one, the overlay finds no songs.
 - The overlay asks every 12 seconds and backs off while a service is busy. When the music stops, the card dims, then slides out after `hide` seconds.
 
 ```
-https://extensions.senchabot.com/widgets/now-playing?user=YOUR_LISTENBRAINZ_USERNAME&lang=en
+https://extensions.senchabot.com/widgets/now-playing?user=YOUR_LASTFM_USERNAME&lang=en
 ```
 
-**URL parameters:** `source` (`listenbrainz` | `lastfm`), `user`, `layout` (`card` | `pill`), `art` (`0` hides the cover), `album` (`0` hides the album line), `hide` (seconds before it slides out when nothing plays, 0 keeps it up dimmed, up to 60), `preset`, `color` (`green` | `purple` | `red` | `gold` | `cyan` | `pink`, classic only), `lang`, `demo`.
+**URL parameters:** `user` (your Last.fm username), `layout` (`card` | `pill`), `art` (`0` hides the cover), `album` (`0` hides the album line), `hide` (seconds before it slides out when nothing plays, 0 keeps it up dimmed, up to 60), `preset`, `color` (`green` | `purple` | `red` | `gold` | `cyan` | `pink`, classic only), `lang`, `demo`.
+
+---
+
+### Socials (`/setup/socials`)
+
+Your social media names, one at a time, each with its platform's icon in a bubble that slides in and out. It reads no chat, so it needs no channel.
+
+**How it works:**
+- Only the platforms with a name in the URL show up, and they take turns every `interval` seconds. One name on its own stays up.
+- `align` floats the bubble in the middle or sticks it to the left or right edge of the source, with square corners on that side.
+- A preset brings its own colors, fonts and frame; `textColor` and `pillColor` are for the classic look.
+
+```
+https://extensions.senchabot.com/widgets/socials?twitter=YOUR_NAME&instagram=YOUR_NAME&youtube=YOUR_NAME
+```
+
+**URL parameters:** `twitter`, `youtube`, `instagram`, `tiktok`, `twitch`, `kick`, `discord`, `github`, `reddit`, `bluesky`, `threads`, `linkedin` (the name to show for each), `interval` (seconds each one stays, 10 by default), `animation` (`slideUp` | `slideLeft` | `scale` | `fade`), `align` (`center` | `left` | `right`), `preset`, `textColor`, `pillColor` (classic only), `demo` (`1` shows a sample name for every platform).
 
 ---
 
@@ -578,7 +656,7 @@ npm run check
 
 ## Deployment
 
-Deploy to Cloudflare Workers:
+Deploy your copy to Cloudflare Workers:
 
 ```bash
 npm run deploy
@@ -595,6 +673,7 @@ npm run deploy
 │   │   ├── subathon-timer.tsx      # Subathon Timer configuration
 │   │   ├── stream-alerts.tsx       # Stream Alerts configuration
 │   │   ├── sub-goal.tsx            # Sub Goal configuration
+│   │   ├── follower-goal.tsx       # Follower Goal configuration
 │   │   ├── counter.tsx             # Counter configuration
 │   │   ├── event-list.tsx          # Event List configuration
 │   │   ├── end-credits.tsx         # End Credits configuration
@@ -606,6 +685,7 @@ npm run deploy
 │   │   ├── emote-combo.tsx         # Emote Combo configuration
 │   │   ├── bits-goal.tsx           # Bits & Kicks Goal configuration
 │   │   ├── now-playing.tsx         # Now Playing configuration
+│   │   ├── socials.tsx             # Socials configuration
 │   │   ├── stream-frames.tsx       # Stream Frames configuration
 │   │   ├── stream-countdown.tsx    # Stream Countdown configuration
 │   │   ├── irl-hud.tsx             # IRL HUD Overlay configuration
@@ -618,7 +698,8 @@ npm run deploy
 │       ├── sub-sprout-widget.tsx   # Sub Sprout overlay
 │       ├── subathon.tsx            # Subathon Timer overlay
 │       ├── stream-alerts.tsx       # Stream Alerts overlay
-│       ├── goal.tsx                # Sub Goal overlay
+│       ├── goal.tsx                # Sub Goal and Bits & Kicks Goal overlay
+│       ├── follower-goal.tsx       # Follower Goal overlay
 │       ├── counter.tsx             # Counter overlay
 │       ├── event-list.tsx          # Event List overlay
 │       ├── credits.tsx             # End Credits overlay
@@ -629,6 +710,7 @@ npm run deploy
 │       ├── featured.tsx            # Featured Message overlay
 │       ├── emote-combo.tsx         # Emote Combo overlay
 │       ├── now-playing.tsx         # Now Playing overlay
+│       ├── socials.tsx             # Socials overlay
 │       ├── frame.tsx               # Stream Frames overlay
 │       ├── countdown.tsx           # Stream Countdown overlay
 │       ├── irl-hud.tsx             # IRL HUD Overlay
@@ -647,6 +729,14 @@ npm run deploy
 
 This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are auto-generated from files in `src/routes/`.
 
+## Community Edition and Cloud Version in the Code
+
+The site says on every page that it is the Community Edition, and links to the same page in the cloud version:
+
+- `src/lib/edition.ts` — the edition's name and how it goes into page titles.
+- `src/lib/cloud.ts` — the widgets and guides that open in the cloud version. The site and the documents list them among the rest. Take one off the list there when its code comes to this repository.
+- Canonical and `hreflang` addresses point to the cloud version, so search engines list one site and not two.
+
 ## Contributing
 
-See [CONTRIBUTING.md](../../CONTRIBUTING.md).
+See [CONTRIBUTING.md](../../CONTRIBUTING.md). Issues here are for the Community Edition. For the cloud version, use the [contact page](https://senchabot.com/dashboard/contact) (sign-in required).

@@ -34,5 +34,11 @@ If your change adds a completely new widget, check these files:
 - `vite.config.ts` (Add the English path and the `/tr` path to the prerender list)
 - `public/sitemap.xml`
 
-## 6. Run Tests
+## 6. Community Edition
+- This repository is Senchabot Community Edition, not the cloud version at senchabot.com and extensions.senchabot.com. Titles, READMEs, metadata and `llms.txt` files say so and link to the cloud version.
+- The site, the READMEs and the llms files list the widgets and guides of both versions together. Don't give the cloud version's a section of their own.
+- **Action**: If your change brings a widget or guide here that opened in the cloud version until now, take it off the list in `src/lib/cloud.ts`, with its `cloud.*` keys.
+- **Reason**: `src/lib/cloud.test.ts` fails while it's on both lists, or when a README or llms file doesn't link it.
+
+## 7. Run Tests
 - Always run `npm test` inside `apps/extensions` after updating these files to ensure SEO and sitemap tests pass!

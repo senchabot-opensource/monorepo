@@ -2,6 +2,13 @@
   "name": "web",
   "version": "0.1.0",
   "private": true,
+  "description": "Web dashboard of Senchabot Community Edition. The cloud version is at https://senchabot.com.",
+  "homepage": "https://github.com/senchabot-opensource/monorepo/tree/dev/apps/web",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/senchabot-opensource/monorepo.git",
+    "directory": "apps/web"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

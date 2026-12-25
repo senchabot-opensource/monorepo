@@ -7,22 +7,10 @@ import {
   BotIcon,
   CrownIcon,
   ShieldIcon,
+  StarIcon,
   SwordIcon,
-  Tv2Icon,
   TwitchIcon,
-  WrenchIcon,
-  YoutubeIcon,
 } from 'lucide-react'
-
-import {
-  KickBroadcasterBadge,
-  KickModeratorBadge,
-  KickSidekickBadge,
-  KickSubscriberBadge,
-  KickVerifiedBadge,
-  KickVipBadge,
-  TWITCH_BADGES,
-} from '@/components/badges/kick-badges'
 
 type BadgeKey =
   | 'tw-broadcaster'
@@ -34,16 +22,6 @@ type BadgeKey =
   | 'dc-admin'
   | 'dc-mod'
   | 'dc-bot'
-  | 'kick-host'
-  | 'kick-mod'
-  | 'kick-vip'
-  | 'kick-sub'
-  | 'kick-bot'
-  | 'yt-owner'
-  | 'yt-mod'
-  | 'yt-member'
-  | 'yt-verified'
-  | 'yt-bot'
 
 type ChatLine = {
   name: string
@@ -52,7 +30,8 @@ type ChatLine = {
   badges: BadgeKey[]
 }
 
-export type PlatformId = 'twitch' | 'discord' | 'kick' | 'youtube'
+// The Community Edition's bots. Kick and YouTube are only in the cloud version.
+export type PlatformId = 'twitch' | 'discord'
 
 type Platform = {
   id: PlatformId
@@ -68,41 +47,39 @@ const badgeConfig: Record<
   BadgeKey,
   {
     label: string
-    imageUrl?: string
-    svgIcon?: React.ComponentType<{ className?: string }>
-    icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>
+    icon: React.ComponentType<React.SVGProps<SVGSVGElement>>
     className: string
     short: string
   }
 > = {
   'tw-broadcaster': {
     label: 'Broadcaster',
-    imageUrl: TWITCH_BADGES.broadcaster,
-    className: '',
+    icon: CrownIcon,
+    className: 'border-[#ff4f8b]/40 bg-[#ff4f8b]/10 text-[#ff4f8b]',
     short: 'BC',
   },
   'tw-mod': {
     label: 'Moderator',
-    imageUrl: TWITCH_BADGES.moderator,
-    className: '',
+    icon: SwordIcon,
+    className: 'border-[#22c55e]/40 bg-[#22c55e]/10 text-[#22c55e]',
     short: 'MOD',
   },
   'tw-vip': {
     label: 'VIP',
-    imageUrl: TWITCH_BADGES.vip,
-    className: '',
+    icon: StarIcon,
+    className: 'border-[#a855f7]/40 bg-[#a855f7]/10 text-[#a855f7]',
     short: 'VIP',
   },
   'tw-sub': {
     label: 'Subscriber',
-    imageUrl: TWITCH_BADGES.subscriber,
-    className: '',
+    icon: BadgeCheckIcon,
+    className: 'border-[#3b82f6]/40 bg-[#3b82f6]/10 text-[#3b82f6]',
     short: 'SUB',
   },
   'tw-bot': {
     label: 'Bot',
-    imageUrl: TWITCH_BADGES.bot,
-    className: '',
+    icon: BotIcon,
+    className: 'border-[#20ab8c]/40 bg-[#20ab8c]/10 text-[#20ab8c]',
     short: 'BOT',
   },
   'dc-owner': {
@@ -128,66 +105,6 @@ const badgeConfig: Record<
     icon: BotIcon,
     className: 'border-[#5865f2]/40 bg-[#5865f2]/10 text-[#5865f2]',
     short: 'APP',
-  },
-  'kick-host': {
-    label: 'Host',
-    svgIcon: KickBroadcasterBadge,
-    className: '',
-    short: 'HOST',
-  },
-  'kick-mod': {
-    label: 'Moderator',
-    svgIcon: KickModeratorBadge,
-    className: '',
-    short: 'MOD',
-  },
-  'kick-vip': {
-    label: 'VIP',
-    svgIcon: KickVipBadge,
-    className: '',
-    short: 'VIP',
-  },
-  'kick-sub': {
-    label: 'Subscriber',
-    svgIcon: KickSubscriberBadge,
-    className: '',
-    short: 'SUB',
-  },
-  'kick-bot': {
-    label: 'Bot',
-    svgIcon: KickSidekickBadge,
-    className: '',
-    short: 'BOT',
-  },
-  'yt-owner': {
-    label: 'Channel Owner',
-    icon: BotIcon,
-    className: 'border-[#ef4444]/40 bg-[#ef4444]/10 text-[#ef4444]',
-    short: 'OWNER',
-  },
-  'yt-mod': {
-    label: 'Moderator',
-    icon: WrenchIcon,
-    className: 'border-[#3b82f6]/40 bg-[#3b82f6]/10 text-[#3b82f6]',
-    short: 'MOD',
-  },
-  'yt-member': {
-    label: 'Member',
-    icon: WrenchIcon,
-    className: 'border-[#a855f7]/40 bg-[#a855f7]/10 text-[#a855f7]',
-    short: 'MEM',
-  },
-  'yt-verified': {
-    label: 'Verified',
-    icon: BadgeCheckIcon,
-    className: 'border-[#2563eb]/40 bg-[#2563eb]/10 text-[#2563eb]',
-    short: 'VER',
-  },
-  'yt-bot': {
-    label: 'Bot',
-    icon: BotIcon,
-    className: 'border-[#20ab8c]/40 bg-[#20ab8c]/10 text-[#20ab8c]',
-    short: 'BOT',
   },
 }
 
@@ -311,154 +228,11 @@ const platforms: Platform[] = [
       },
     ],
   },
-  {
-    id: 'kick',
-    label: 'Kick',
-    icon: Tv2Icon,
-    iconColor: 'text-[#53FC18]',
-    tabAccent: 'bg-[#53FC18]',
-    channel: 'streamer1',
-    lines: [
-      {
-        name: 'streamer1',
-        badges: ['kick-host'],
-        text: '!so @streamer2',
-      },
-      {
-        name: 'Senchabot',
-        badges: ['kick-bot'],
-        isBot: true,
-        text: 'Check @streamer2, last seen on Just Chatting.',
-      },
-      {
-        name: 'user1',
-        badges: ['kick-mod'],
-        text: '!rules',
-      },
-      {
-        name: 'Senchabot',
-        badges: ['kick-bot'],
-        isBot: true,
-        text: 'Rules: be respectful, no spam, no ads.',
-      },
-      {
-        name: 'user2',
-        badges: ['kick-vip'],
-        text: '!schedule',
-      },
-      {
-        name: 'Senchabot',
-        badges: ['kick-bot'],
-        isBot: true,
-        text: 'Next stream: Tomorrow 20:00 CET - Ranked Grind',
-      },
-      {
-        name: 'user1',
-        badges: ['kick-mod'],
-        text: '!cmds',
-      },
-      {
-        name: 'Senchabot',
-        badges: ['kick-bot'],
-        isBot: true,
-        text: 'Command list: senchabot.com/commands/',
-      },
-      {
-        name: 'user3',
-        badges: ['kick-vip'],
-        text: '!discord',
-      },
-      {
-        name: 'Senchabot',
-        badges: ['kick-bot'],
-        isBot: true,
-        text: 'Join the community: discord.gg/streamer1',
-      },
-      {
-        name: 'user4',
-        badges: ['kick-sub'],
-        text: '!uptime',
-      },
-      {
-        name: 'Senchabot',
-        badges: ['kick-bot'],
-        isBot: true,
-        text: 'Stream has been live for 2h 13m - Ranked Grind',
-      },
-    ],
-  },
-  {
-    id: 'youtube',
-    label: 'YouTube',
-    icon: YoutubeIcon,
-    iconColor: 'text-[#FF0000]',
-    tabAccent: 'bg-[#FF0000]',
-    channel: 'streamer1 live',
-    lines: [
-      {
-        name: 'streamer1',
-        badges: ['yt-owner', 'yt-verified'],
-        text: '!social',
-      },
-      {
-        name: '@senchabot',
-        badges: ['yt-bot'],
-        isBot: true,
-        text: 'Twitter, Instagram, TikTok: @streamer1',
-      },
-      {
-        name: 'user1',
-        badges: ['yt-mod'],
-        text: '!discord',
-      },
-      {
-        name: '@senchabot',
-        badges: ['yt-bot'],
-        isBot: true,
-        text: 'Join the community: discord.gg/streamer1',
-      },
-      {
-        name: 'user2',
-        badges: ['yt-member'],
-        text: '!latest',
-      },
-      {
-        name: '@senchabot',
-        badges: ['yt-bot'],
-        isBot: true,
-        text: 'Latest upload: youtube.com/watch?v=stream-update',
-      },
-      {
-        name: 'user1',
-        badges: ['yt-mod'],
-        text: '!cmds',
-      },
-      {
-        name: '@senchabot',
-        badges: ['yt-bot'],
-        isBot: true,
-        text: 'Command list: senchabot.com/commands/',
-      },
-      {
-        name: 'user3',
-        badges: ['yt-member'],
-        text: '!rules',
-      },
-      {
-        name: '@senchabot',
-        badges: ['yt-bot'],
-        isBot: true,
-        text: 'Rules: be respectful, no spam, no self-promo.',
-      },
-    ],
-  },
 ]
 
 const platformTimeSeed: Record<PlatformId, { hour: number; minute: number }> = {
   twitch: { hour: 0, minute: 41 },
   discord: { hour: 3, minute: 12 },
-  kick: { hour: 19, minute: 27 },
-  youtube: { hour: 21, minute: 5 },
 }
 
 function getLineTimestamp(platformId: PlatformId, lineIndex: number) {
@@ -473,25 +247,8 @@ function getLineTimestamp(platformId: PlatformId, lineIndex: number) {
 
 function RoleBadge({ badge }: { badge: BadgeKey }) {
   const config = badgeConfig[badge]
-
-  if (config.imageUrl) {
-    return (
-      <img
-        src={config.imageUrl}
-        alt={config.label}
-        title={config.label}
-        className="size-4 shrink-0 rounded-[2px]"
-      />
-    )
-  }
-
-  if (config.svgIcon) {
-    const SvgIcon = config.svgIcon
-    return <SvgIcon className="size-4 shrink-0" />
-  }
-
   const Icon = config.icon
-  if (!Icon) return null
+
   return (
     <span
       className={`inline-flex items-center justify-center rounded-sm border p-0.5 ${config.className}`}
@@ -546,23 +303,14 @@ export function HeroChatDemo() {
 
       <div className="h-[340px] space-y-0.5 overflow-hidden p-3">
         {active.lines.map((line, index) => {
-          const isYouTubeBotLine = active.id === 'youtube' && line.badges.includes('yt-bot')
           const isTwitchBotLine = active.id === 'twitch' && line.badges.includes('tw-bot')
           const isDiscordBotLine = active.id === 'discord' && line.badges.includes('dc-bot')
-          const isKickBotLine = active.id === 'kick' && line.badges.includes('kick-bot')
           const rowPaddingYClass = active.id === 'discord' ? 'py-1.5' : 'py-1'
 
           return (
             <div
               key={`${activeTab}-${index}`}
-              className={`flex items-center gap-2 rounded-md px-2 ${rowPaddingYClass} ${line.isBot &&
-                  !isYouTubeBotLine &&
-                  !isTwitchBotLine &&
-                  !isDiscordBotLine &&
-                  !isKickBotLine
-                  ? 'bg-[#20ab8c]/[0.04]'
-                  : ''
-                }`}
+              className={`flex items-center gap-2 rounded-md px-2 ${rowPaddingYClass}`}
             >
               {isDiscordBotLine ? (
                 <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-[#f23f62]">
@@ -580,10 +328,8 @@ export function HeroChatDemo() {
 
               <div className="min-w-0 flex-1">
                 <div className="flex w-full min-w-0 items-center gap-1.5">
-                  {!isYouTubeBotLine &&
-                    !isTwitchBotLine &&
+                  {!isTwitchBotLine &&
                     !isDiscordBotLine &&
-                    !isKickBotLine &&
                     line.badges.map((badge) => (
                       <RoleBadge key={`${line.name}-${badge}-${index}`} badge={badge} />
                     ))}
@@ -612,25 +358,6 @@ export function HeroChatDemo() {
                         {line.name}:
                       </span>
                     </>
-                  ) : isKickBotLine ? (
-                    <>
-                      <span title="Kick tool badge">
-                        <KickSidekickBadge className="size-4 shrink-0" />
-                      </span>
-                      <span title="Verified bot">
-                        <KickVerifiedBadge className="size-4 shrink-0" />
-                      </span>
-                      <span className="shrink-0 text-sm font-semibold text-[#53fc18]">
-                        {line.name}:
-                      </span>
-                    </>
-                  ) : isYouTubeBotLine ? (
-                    <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[#3ea6ff]">
-                      {line.name}
-                      <span title="Verified bot">
-                        <BadgeCheckIcon className="size-4 fill-[#3ea6ff] text-white" />
-                      </span>
-                    </span>
                   ) : (
                     <span
                       className={`shrink-0 text-sm font-semibold ${line.isBot ? 'text-[#20ab8c]' : 'text-foreground/85'
@@ -641,7 +368,7 @@ export function HeroChatDemo() {
                   )}
 
                   <p
-                    className={`min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-sm ${isDiscordBotLine || isKickBotLine ? 'text-foreground/90' : 'text-muted-foreground'
+                    className={`min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-sm ${isDiscordBotLine ? 'text-foreground/90' : 'text-muted-foreground'
                       }`}
                   >
                     {line.text}

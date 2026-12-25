@@ -5,6 +5,8 @@ import Link from 'next/link'
 
 import { ThemeToggle } from '@/components/theme-toggle'
 
+import { EDITION } from '@/lib/edition'
+
 import { BottomNav } from './bottom-nav'
 import { EntitiesDropdownPlaceholder } from './entities-dropdown'
 import { EntitiesDropdownWrapper } from './entities-dropdown-wrapper'
@@ -41,7 +43,12 @@ function Brand() {
             unoptimized
           />
         </div>
-        <span>Senchabot</span>
+        <span className="flex flex-col">
+          Senchabot
+          <span className="text-xs font-normal leading-none tracking-normal text-muted-foreground">
+            {EDITION}
+          </span>
+        </span>
         <span className="absolute -top-3 right-0 inline-flex text-xs font-light uppercase text-muted-foreground">
           Beta
         </span>

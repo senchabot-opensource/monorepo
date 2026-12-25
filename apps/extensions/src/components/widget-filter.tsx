@@ -9,7 +9,7 @@ import {
 
 interface WidgetFilterProps {
   /** The widgets being filtered; categories none of them has get no pill. */
-  widgets: readonly WidgetEntry[];
+  widgets: readonly Pick<WidgetEntry, 'categories'>[];
   value: CategoryFilter;
   onChange: (value: CategoryFilter) => void;
   /** Smaller pills, for a menu. */

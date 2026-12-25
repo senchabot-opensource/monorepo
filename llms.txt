@@ -1,0 +1,84 @@
+# Senchabot Community Edition
+
+> Senchabot Community Edition is the open source community version of Senchabot, under the GPL-3.0 license: the code of a Twitch bot, a Discord bot, a web dashboard, and OBS stream overlays and tools for Twitch and Kick, for developers to read, change and host. It is not the cloud version. The Senchabot team hosts the cloud version at https://senchabot.com (bot and dashboard) and https://extensions.senchabot.com (overlays and tools), and it has more platforms, widgets and features than this repository.
+
+## Community Edition or cloud version
+
+- This repository, https://github.com/senchabot-opensource/monorepo, is the Community Edition. "Senchabot" on its own means the cloud version at https://senchabot.com.
+- To add Senchabot to a Twitch or Kick channel or a Discord server, use the cloud version: https://senchabot.com/invite. It has a free plan and nothing to install.
+- To put an overlay or a chat tool in OBS, use the cloud version: https://extensions.senchabot.com. It is free, with nothing to host.
+- To read, change or host the code, use the Community Edition.
+- Bots in the Community Edition: Twitch and Discord. Bots in the cloud version: Twitch, Kick, Discord, YouTube and Telegram, with TikTok LIVE in beta.
+- Overlays in the Community Edition read Twitch and Kick chat, and YouTube chat in Chat Box through Senchabot. The ones in the cloud version also read TikTok LIVE.
+- Not affiliated with Twitch, Kick or Discord.
+
+## Cloud version
+
+- [Senchabot](https://senchabot.com): the hosted bot and dashboard. More about it: https://senchabot.com/llms.txt
+- [Invite Senchabot](https://senchabot.com/invite): add the bot to a channel or a server.
+- [Twitch bot](https://senchabot.com/twitch-bot), [Kick bot](https://senchabot.com/kick-bot) and [Discord bot](https://senchabot.com/discord-bot): what Senchabot does on each platform.
+- [Stream Manager](https://senchabot.com/stream-manager): every chat of a stream in one window.
+- [Dynamic Overlay](https://senchabot.com/dynamic-overlay): a scene the streamer and their mods change live.
+- [Senchabot Extensions](https://extensions.senchabot.com): the hosted overlays and tools. More about them: https://extensions.senchabot.com/llms.txt
+- [Full extensions reference](https://extensions.senchabot.com/llms-full.txt): every URL parameter with its default.
+
+## Overlays and tools
+
+The links open each one in the cloud version, ready to use. The code of the Community Edition is in apps/extensions.
+
+- [Chat Box](https://extensions.senchabot.com/setup/chat-widget): Twitch and Kick chat together in one overlay, with 7TV, BTTV and FFZ emotes.
+- [Emote Wall](https://extensions.senchabot.com/setup/emote-wall): Emote-only chat messages float across your screen.
+- [Sub Sprout](https://extensions.senchabot.com/setup/sub-growing-plant): A plant on your stream that grows a little with every new sub.
+- [Stream Alerts](https://extensions.senchabot.com/setup/stream-alerts): An animated alert with a sound for every sub, gifted sub, Bits, Kicks and raid.
+- [Ban Hammer](https://extensions.senchabot.com/setup/ban-hammer): When a mod or a bot bans or times someone out, a hammer comes down on their name on stream.
+- [First-Chatter Welcome](https://extensions.senchabot.com/setup/first-chatter): A welcome with the name and first message of each viewer who chats for the first time in a stream.
+- [Sub Goal](https://extensions.senchabot.com/setup/sub-goal): A goal bar that every sub and gifted sub fills, with a trophy when you reach it.
+- [Follower Goal](https://extensions.senchabot.com/setup/follower-goal): A goal bar that every new follow fills in real time, with a trophy when you reach it.
+- [Bits & Kicks Goal](https://extensions.senchabot.com/setup/bits-goal): A goal bar that every Bits cheer and Kicks gift fills, with a trophy at the end.
+- [Support Goal](https://extensions.senchabot.com/setup/support-goal): One goal bar that subs, gifted subs, Bits and Kicks fill together. You set what counts and how much.
+- [Gift Menu](https://extensions.senchabot.com/setup/gift-menu): Your menu of what gifted subs get, lit up with the gifter's name as gifts come in, with an owed list mods tick off with !menu.
+- [Hype Meter](https://extensions.senchabot.com/setup/hype-meter): Subs, gifted subs, cheers and raids fill a bar that levels up while the hype lasts.
+- [Counter](https://extensions.senchabot.com/setup/counter): Wins, losses or any count on your stream. Your mods change it from chat.
+- [Event List](https://extensions.senchabot.com/setup/event-list): Your latest subs, gifted subs, Bits, Kicks and raids from both chats in one list.
+- [End Credits](https://extensions.senchabot.com/setup/end-credits): Movie-style credits for everyone who subbed, cheered, raided and chatted on Twitch and Kick.
+- [Top Supporters](https://extensions.senchabot.com/setup/top-supporters): Your top gifters and cheerers from Twitch and Kick, or your latest sub, gift, cheer and raid.
+- [Lower Thirds](https://extensions.senchabot.com/setup/lower-thirds): An animated name and topic bar for a corner of your stream, with lines that take turns.
+- [Featured Message](https://extensions.senchabot.com/setup/featured-message): Put a viewer's message or question on screen, from Twitch or Kick chat.
+- [Emote Combo](https://extensions.senchabot.com/setup/emote-combo): When chat spams the same emote, a big combo counter shows how many joined in.
+- [Tug-of-War](https://extensions.senchabot.com/setup/tug-of-war): Two chats, the subs and everyone else, or two teams of viewers pull a rope against each other.
+- [Parachute Jump](https://extensions.senchabot.com/setup/parachute-jump): A chat game: viewers type !jump (or !atla) to drop in on a parachute and try to land on a moving platform.
+- [Now Playing](https://extensions.senchabot.com/setup/now-playing): The song you're listening to, with its cover art, read from Last.fm.
+- [Stream Frames](https://extensions.senchabot.com/setup/stream-frames): Ready-made frames for your camera, chat and stream screen, drawn to match your preset.
+- [Stream Countdown](https://extensions.senchabot.com/setup/stream-countdown): A countdown for your starting, break and ending scenes, set by length or by clock time.
+- [Socials](https://extensions.senchabot.com/setup/socials): Rotate your social media links with a slick animation.
+- [Command Rotator](https://extensions.senchabot.com/setup/command-rotator): Your chat commands, like !discord, shown one at a time with a few words on what each does.
+- [Task List](https://extensions.senchabot.com/setup/task-list): A co-working task list your chat fills with !task and ticks off with !done.
+- [IRL HUD Overlay](https://extensions.senchabot.com/setup/irl-hud): A game-style HUD for IRL streams: subs, gifts, cheers and raids add cash, with a mini-map.
+- [Weather](https://extensions.senchabot.com/setup/weather): The live weather for any place you pick, with an icon, the temperature and a forecast.
+- [Snowfall](https://extensions.senchabot.com/setup/snowfall): Snow that piles up, melts and turns to ice, with a Christmas tree. No channel needed; with one, stream events bring wind, snow and presents.
+- [Chat Poll](https://extensions.senchabot.com/setup/chat-poll): A poll your chat votes in by typing a number, with live bars and a winner.
+- [Subathon Timer](https://extensions.senchabot.com/setup/subathon-timer): A countdown that subs, gifted subs, Bits and Kicks push back. Health bar, clock or ring.
+- [Pomodoro Timer](https://extensions.senchabot.com/setup/pomodoro): Focus rounds and breaks that take turns by themselves for study and co-working streams. Mods pause and skip with !pomo.
+- [Goal List](https://extensions.senchabot.com/setup/goal-list): A checklist of sub, Bits, Kicks and follower goals, like 1,000 followers to go outside, that mods tick off with !goals done.
+- [Viewer Queue](https://extensions.senchabot.com/setup/viewer-queue): Viewers type !join to get in line to play with you, and your mods call them up with !next.
+- [Raffle](https://extensions.senchabot.com/setup/raffle): Viewers join with a chat keyword like !join, and you draw the winner.
+- [Spin Wheel](https://extensions.senchabot.com/setup/spin-wheel): Viewers spin the wheel from chat with !spin. No login needed.
+- [OBS Bridge](https://extensions.senchabot.com/setup/obs-bridge): Switch OBS scenes and control streaming and recording from chat commands.
+- [Clip Replay](https://extensions.senchabot.com/setup/clip-replay): Your Twitch and Kick clips on a loop: chat votes for the next one out of three, or one plays at random.
+- [TikTok LIVE overlays](https://extensions.senchabot.com/guides/tiktok-live-overlays): TikTok LIVE chat, gifts and follows in the overlays.
+- [Multistream tools](https://extensions.senchabot.com/guides/multistream-tools): what a multistream setup needs, and how the chats come together.
+
+## Community Edition documentation
+
+- [README](https://github.com/senchabot-opensource/monorepo/blob/dev/README.md): what the repository holds, how it differs from the cloud version, and how to run it.
+- [Senchabot Extensions Community Edition](https://github.com/senchabot-opensource/monorepo/blob/dev/apps/extensions/README.md): every widget's options, browser source sizes and chat commands.
+- [Twitch bot](https://github.com/senchabot-opensource/monorepo/blob/dev/apps/twitch-bot/README.md): chat command reference.
+- [Discord bot](https://github.com/senchabot-opensource/monorepo/blob/dev/apps/discord-bot/README.md): slash command reference.
+- [Web dashboard](https://github.com/senchabot-opensource/monorepo/blob/dev/apps/web/README.md): pages, API routes and streamer tools.
+- [Contributing](https://github.com/senchabot-opensource/monorepo/blob/dev/CONTRIBUTING.md)
+
+## Contact
+
+- About the Community Edition: https://github.com/senchabot-opensource/monorepo/issues
+- About the cloud version: https://senchabot.com/dashboard/contact (sign-in required)
+- Discord: https://discord.com/invite/qUxwcjRzND

@@ -1,14 +1,9 @@
 import { useState } from 'react';
-import { LocaleLink } from '#/components/locale-link';
 import { WidgetFilter } from '#/components/widget-filter';
+import { WidgetLink, WidgetName } from '#/components/widget-link';
+import { LISTED_WIDGETS, type ListedWidget } from '#/lib/cloud';
 import { useI18n } from '#/lib/i18n';
-import {
-  type CategoryFilter,
-  inCategory,
-  WIDGETS,
-  type WidgetEntry,
-  type WidgetId,
-} from '#/lib/widgets';
+import { type CategoryFilter, inCategory, type WidgetId } from '#/lib/widgets';
 
 /**
  * Grid span for card `index` of `count`: three per row on wide screens, two on tablets, and the
@@ -24,12 +19,12 @@ export function crossLinkSpan(index: number, count: number): string {
 }
 
 /**
- * Cards linking to the setup page of every registry widget except `exclude`, under category
- * pills that narrow them down.
+ * Cards linking to the setup page of every widget except `exclude`, under category pills that
+ * narrow them down.
  */
 export function WidgetCrossLinks({ exclude }: { exclude?: WidgetId }) {
   const [category, setCategory] = useState<CategoryFilter>('all');
-  const others = WIDGETS.filter((widget) => widget.id !== exclude);
+  const others = LISTED_WIDGETS.filter((widget) => widget.id !== exclude);
   const widgets = inCategory(others, category);
   return (
     <>
@@ -39,14 +34,14 @@ export function WidgetCrossLinks({ exclude }: { exclude?: WidgetId }) {
   );
 }
 
-function CrossLinkGrid({ widgets }: { widgets: readonly WidgetEntry[] }) {
+function CrossLinkGrid({ widgets }: { widgets: readonly ListedWidget[] }) {
   const { t } = useI18n();
   return (
     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
       {widgets.map((widget, index) => (
         <li key={widget.id} className={crossLinkSpan(index, widgets.length)}>
-          <LocaleLink
-            to={widget.setupPath}
+          <WidgetLink
+            widget={widget}
             className="group flex h-full gap-3 rounded-xl border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
           >
             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-green-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-green-400">
@@ -54,13 +49,13 @@ function CrossLinkGrid({ widgets }: { widgets: readonly WidgetEntry[] }) {
             </span>
             <span className="min-w-0">
               <span className="block text-sm font-semibold text-zinc-900 transition-colors group-hover:text-green-700 dark:text-white dark:group-hover:text-green-400">
-                {t(widget.nameKey)}
+                <WidgetName widget={widget} />
               </span>
               <span className="mt-0.5 block text-xs leading-snug text-zinc-500 dark:text-zinc-400">
                 {t(widget.taglineKey)}
               </span>
             </span>
-          </LocaleLink>
+          </WidgetLink>
         </li>
       ))}
     </ul>

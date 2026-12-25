@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { ContentPage, Rich } from '#/components/content-page';
 import { GuideCard } from '#/components/guide-article';
-import { CONTENT_META, GUIDES, GUIDES_PATH } from '#/lib/guides';
+import { LISTED_GUIDES } from '#/lib/cloud';
+import { CONTENT_META, GUIDES_PATH } from '#/lib/guides';
 import { translate, useT } from '#/lib/i18n';
 import { getParamsLocale } from '#/lib/i18n/paths';
 import { pageUrl } from '#/lib/seo/head';
@@ -19,7 +20,7 @@ export const Route = createFileRoute('/{-$locale}/guides/')({
           id: `${pageUrl(GUIDES_PATH, locale)}#guides`,
           locale,
           name: translate(locale, 'guides.index.title'),
-          items: GUIDES.map((guide) => ({
+          items: LISTED_GUIDES.map((guide) => ({
             name: translate(locale, guide.titleKey),
             path: guide.path,
           })),
@@ -39,8 +40,8 @@ function GuidesIndex() {
       lead={t('guides.index.lead')}
     >
       <ul aria-label={t('guides.index.listLabel')} className="mt-10 grid gap-4 sm:grid-cols-2">
-        {GUIDES.map((guide) => (
-          <li key={guide.id}>
+        {LISTED_GUIDES.map((guide) => (
+          <li key={guide.path}>
             <GuideCard guide={guide} headingLevel="h2" />
           </li>
         ))}

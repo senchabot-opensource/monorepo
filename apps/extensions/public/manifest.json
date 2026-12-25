@@ -1,7 +1,7 @@
 {
-  "name": "Senchabot Extensions",
+  "name": "Senchabot Extensions Community Edition",
   "short_name": "Senchabot Extensions",
-  "description": "Free Twitch and Kick overlays and stream tools for OBS. No login.",
+  "description": "The Community Edition of Senchabot Extensions: free Twitch and Kick overlays and stream tools for OBS. The cloud version is at extensions.senchabot.com.",
   "icons": [
     {
       "src": "/icon-192.png",

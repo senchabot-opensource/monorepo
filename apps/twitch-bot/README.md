@@ -1,6 +1,9 @@
-# Senchabot Twitch Bot
+# Senchabot Twitch Bot (Community Edition)
 
-A Twitch chat bot for custom commands, aliases, timers, shoutouts, clip creation, and moderation. Written in Go.
+The Twitch chat bot of [Senchabot Community Edition](../../README.md), the open-source community version of Senchabot: custom commands, aliases, timers, shoutouts, clip creation, and moderation. Written in Go.
+
+> [!IMPORTANT]
+> **This is the Community Edition, for running the bot yourself.** To add Senchabot to your channel without hosting anything, use the cloud version: **[senchabot.com/twitch-bot](https://senchabot.com/twitch-bot)**. It also has a [Kick bot](https://senchabot.com/kick-bot), and both have more commands than this one.
 
 ## What It Does
 

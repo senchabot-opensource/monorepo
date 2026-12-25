@@ -84,7 +84,7 @@ export const en = {
     },
     footer: {
       about:
-        'Free overlays and stream tools for Twitch and Kick. No login, nothing to download, and the code is open.',
+        'The open source Community Edition of Senchabot Extensions: free overlays and stream tools for Twitch and Kick, with no login and nothing to download.',
       license: 'GPL-3.0, source code on GitHub',
       social: 'Senchabot on social media',
       guides: 'Guides',
@@ -97,6 +97,79 @@ export const en = {
       discussions: 'GitHub Discussions',
       reportBug: 'Report a bug or request a widget',
       notAffiliated: 'Not affiliated with Twitch or Kick.',
+    },
+  },
+  cloud: {
+    name: 'Cloud version',
+    notice: 'This is the Community Edition of Senchabot Extensions.',
+    openPage: 'Open this page in the cloud version',
+    openHome: 'Open the cloud version',
+    widgets: {
+      banHammer: {
+        name: 'Ban Hammer',
+        tagline: 'A hammer comes down on stream whenever a mod bans or times someone out.',
+      },
+      firstChatter: {
+        name: 'First-Chatter Welcome',
+        tagline: 'Welcomes each viewer on stream the first time they chat, with their name.',
+      },
+      giftMenu: {
+        name: 'Gift Menu',
+        tagline:
+          "Your menu of what gifted subs get, lit up with the gifter's name as gifts come in.",
+      },
+      hypeMeter: {
+        name: 'Hype Meter',
+        tagline: 'Subs, gifts, cheers and raids fill a bar that levels up while the hype lasts.',
+      },
+      tugOfWar: {
+        name: 'Tug-of-War',
+        tagline:
+          'Two chats, your subs and the rest, or two teams of viewers pull a rope against each other.',
+      },
+      parachuteJump: {
+        name: 'Parachute Jump',
+        tagline:
+          'Viewers type !jump or !atla to drop in on a parachute and try to land on a moving platform.',
+      },
+      supportGoal: {
+        name: 'Support Goal',
+        tagline:
+          'One goal bar that subs, Bits and Kicks fill together. You pick what counts and how much.',
+      },
+      commandRotator: {
+        name: 'Command Rotator',
+        tagline: 'Rotate your chat commands on stream, like !discord, with a slick animation.',
+      },
+      snowfall: {
+        name: 'Snowfall',
+        tagline: 'Falling snow that piles up, melts and turns to ice, with a Christmas tree.',
+      },
+      goalList: {
+        name: 'Goal List',
+        tagline: 'Sub, Bits, Kicks and follower goals your mods tick off from chat.',
+      },
+      pomodoro: {
+        name: 'Pomodoro Timer',
+        tagline:
+          'Focus rounds and breaks that take turns by themselves, for study and co-working streams.',
+      },
+      clipReplay: {
+        name: 'Clip Replay',
+        tagline: 'Your best clips on a loop: chat votes for the next one out of three.',
+      },
+    },
+    guides: {
+      multistream: {
+        title: 'Free multistream tools for OBS, Streamlabs and more',
+        summary:
+          'What a multistream setup needs, which streaming apps the overlays work in, how Twitch, Kick and TikTok LIVE chat come together, and every tool with its platforms.',
+      },
+      tiktok: {
+        title: 'How to show TikTok LIVE chat, gifts and follows on your OBS overlays',
+        summary:
+          'Linking your TikTok channel with a code in your bio, which overlays and tools take TikTok LIVE, how gifts and coins count, and what to check when nothing shows up.',
+      },
     },
   },
   widgets: {
@@ -317,9 +390,9 @@ export const en = {
     urlSettingsTitle: 'Your settings live in the URL',
     urlSettingsText:
       "Widget settings are written into the URL itself, so there's no account needed to keep them. Save the URL and you always have your widget.",
-    senchabotTitle: 'Need a chat bot too? Try Senchabot',
+    senchabotTitle: 'Meet Senchabot, your co-pilot on every platform',
     senchabotText:
-      'The team behind these widgets also makes Senchabot: custom chat commands, timers and shoutouts on Twitch, plus a go-live announcement in your Discord server.',
+      'The team behind these widgets also makes Senchabot, one dashboard for Twitch, Kick, YouTube, TikTok and Discord: chat commands, timers and a coin economy, go-live announcements in your Discord server, and all your chats together in the Stream Manager. That is the cloud version; the Community Edition has the Twitch and Discord bots only.',
     senchabotCta: 'Visit senchabot.com',
     communityTitle: 'Get involved',
     communityLead: "It's open source, and there are a few easy ways to help.",
@@ -336,16 +409,16 @@ export const en = {
       'Yes. Every widget and tool is free, with no paid plan and no watermark on your overlays. The project is open source and made by the Senchabot team.',
     faq2Q: 'What does "no login" actually mean?',
     faq2A:
-      "You never sign in or connect your Twitch or Kick account. You type your channel name, and the widget reads that channel's public chat anonymously, like a viewer who isn't logged in. So it sees what anyone can see in chat, and nothing more.",
+      "You never sign in or connect your Twitch or Kick account. You type your channel name, and the widget reads that channel's public chat anonymously, like a viewer who isn't logged in. So it sees what anyone can see in chat, and nothing more. The exceptions are a few extras: follower alerts and goals, YouTube chat and Twitch clips use your Senchabot connection, and you open those setup pages from the Senchabot Dashboard.",
     faq3Q: 'Which streaming apps does it work with?',
     faq3A:
       'OBS Studio and other apps that support browser sources. Add the widget URL as a Browser Source and use the size shown on the setup page.',
     faq4Q: 'Can I use Twitch and Kick together?',
     faq4A:
-      'Yes. Chat Box, Emote Wall, Sub Sprout, Subathon Timer, Stream Alerts, Sub Goal, Counter, Event List, End Credits, Viewer Queue, Top Supporters, Lower Thirds, Task List, Emote Combo, Featured Message, Bits & Kicks Goal, Weather, Chat Poll, Stream Countdown, IRL HUD Overlay and Spin Wheel take a Twitch and a Kick channel in the same URL. OBS Bridge can listen to both chats at once too. Raffle runs on one platform at a time.',
+      'Yes. Chat Box, Emote Wall, Sub Sprout, Subathon Timer, Stream Alerts, Sub Goal, Follower Goal, Counter, Event List, End Credits, Viewer Queue, Top Supporters, Lower Thirds, Task List, Goal List, Emote Combo, Ban Hammer, First-Chatter Welcome, Gift Menu, Hype Meter, Tug-of-War, Parachute Jump, Featured Message, Bits & Kicks Goal, Support Goal, Weather, Snowfall, Chat Poll, Stream Countdown, Pomodoro Timer, IRL HUD Overlay, Clip Replay and Spin Wheel take a Twitch and a Kick channel in the same URL. OBS Bridge can listen to both chats at once too. Raffle runs on one platform at a time.',
     faq5Q: 'How do I change a widget later?',
     faq5A:
-      'Open its setup page, set it up the way you want and replace the URL in your Browser Source. Chat Box, Emote Wall, Sub Sprout, Subathon Timer, Stream Alerts, Sub Goal, Counter, Event List, End Credits, Viewer Queue, Top Supporters, Lower Thirds, Task List, Emote Combo, Featured Message, Bits & Kicks Goal, Now Playing, Chat Poll, Stream Frames, Socials, Stream Countdown, IRL HUD Overlay, Weather and Spin Wheel can also open an existing URL: paste it on the setup page, your settings come back, and you change only what you need.',
+      'Open its setup page, set it up the way you want and replace the URL in your Browser Source. Chat Box, Emote Wall, Sub Sprout, Subathon Timer, Stream Alerts, Sub Goal, Follower Goal, Counter, Event List, End Credits, Viewer Queue, Top Supporters, Lower Thirds, Task List, Goal List, Emote Combo, Ban Hammer, First-Chatter Welcome, Gift Menu, Hype Meter, Tug-of-War, Parachute Jump, Featured Message, Bits & Kicks Goal, Support Goal, Now Playing, Chat Poll, Stream Frames, Socials, Command Rotator, Stream Countdown, Pomodoro Timer, IRL HUD Overlay, Weather, Snowfall, Clip Replay and Spin Wheel can also open an existing URL: paste it on the setup page, your settings come back, and you change only what you need.',
     faq6Q: 'Will my widget URL keep working after updates?',
     faq6A:
       "Yes. Updates keep existing URL settings and their values working, so a widget that's already in your scene doesn't need a new URL.",
@@ -2805,7 +2878,7 @@ export const en = {
     openSetup: 'Open the setup page',
     index: {
       title: 'Guides',
-      lead: "Each guide answers one question step by step: adding a widget to OBS, combining Twitch and Kick chat, reading chat in an OBS dock, adding stream alerts, running a subathon timer, running a chat poll, framing your camera and chat, counting down to your stream, running a chat raffle and switching scenes from chat. They all cover free tools that don't need a login.",
+      lead: "Each guide answers one question step by step: adding a widget to OBS, combining Twitch and Kick chat, reading chat in an OBS dock, adding stream alerts, running a subathon timer, running a chat poll, framing your camera and chat, counting down to your stream, running a chat raffle, switching scenes from chat, bringing TikTok LIVE to your overlays and putting together a free multistream setup. Apart from TikTok LIVE, which comes through Senchabot, they all cover free tools that don't need a login.",
       listLabel: 'All guides',
       moreText:
         "For general questions, check the [FAQ](/faq). To see what's changed, head to the [changelog](/changelog).",
@@ -2915,7 +2988,7 @@ export const en = {
         title: 'How do I change a widget later?',
         p1: 'Your settings live inside the widget URL, so changing a setting means a new URL. Change the setting on the setup page, copy the new URL, then double-click the source in OBS and paste it over the old URL in the URL field.',
         p2:
-          "You don't have to start over with [Chat Box](/setup/chat-widget), [Emote Wall](/setup/emote-wall), [Sub Sprout](/setup/sub-growing-plant), [Subathon Timer](/setup/subathon-timer), [Stream Alerts](/setup/stream-alerts), [Sub Goal](/setup/sub-goal), [Counter](/setup/counter), [Event List](/setup/event-list), [End Credits](/setup/end-credits), [Viewer Queue](/setup/viewer-queue), [Top Supporters](/setup/top-supporters), [Lower Thirds](/setup/lower-thirds), [Task List](/setup/task-list), [Emote Combo](/setup/emote-combo), [Featured Message](/setup/featured-message), [Bits & Kicks Goal](/setup/bits-goal), [Now Playing](/setup/now-playing), [Chat Poll](/setup/chat-poll), [Stream Frames](/setup/stream-frames), [Socials](/setup/socials), [Stream Countdown](/setup/stream-countdown), [IRL HUD Overlay](/setup/irl-hud), [Weather](/setup/weather) or [Spin Wheel](/setup/spin-wheel). Paste your current URL into the Widget URL field on the setup page and your channels and all your settings come back. Change what you want and copy the new URL.",
+          "You don't have to start over with [Chat Box](/setup/chat-widget), [Emote Wall](/setup/emote-wall), [Sub Sprout](/setup/sub-growing-plant), [Subathon Timer](/setup/subathon-timer), [Stream Alerts](/setup/stream-alerts), [Sub Goal](/setup/sub-goal), [Follower Goal](/setup/follower-goal), [Counter](/setup/counter), [Event List](/setup/event-list), [End Credits](/setup/end-credits), [Viewer Queue](/setup/viewer-queue), [Top Supporters](/setup/top-supporters), [Lower Thirds](/setup/lower-thirds), [Task List](/setup/task-list), [Emote Combo](/setup/emote-combo), [Featured Message](/setup/featured-message), [Bits & Kicks Goal](/setup/bits-goal), [Now Playing](/setup/now-playing), [Chat Poll](/setup/chat-poll), [Stream Frames](/setup/stream-frames), [Socials](/setup/socials), [Stream Countdown](/setup/stream-countdown), [IRL HUD Overlay](/setup/irl-hud), [Weather](/setup/weather) or [Spin Wheel](/setup/spin-wheel). Paste your current URL into the Widget URL field on the setup page and your channels and all your settings come back. Change what you want and copy the new URL.",
         p3: "OBS Bridge has no paste field, so enter your settings again on its setup page and copy the new tool URL. You can also change scene picks and authorized users on the tool page itself and grab the new URL with its Copy Updated URL button. Old URLs keep working, so you don't have to update them.",
       },
       troubleshoot: {
@@ -3712,29 +3785,39 @@ export const en = {
     title: 'Frequently asked questions',
     lead: 'Quick answers about pricing, privacy, supported platforms and widget URLs for Senchabot Extensions. To set up a specific widget, check the [guides](/guides).',
     groups: {
+      edition: 'Community Edition and cloud version',
       basics: 'Pricing and account',
       platforms: 'Software and platforms',
       urls: 'Your widget URL and privacy',
       help: 'Support',
     },
+    editionQ: 'What is the Community Edition of Senchabot Extensions?',
+    editionA:
+      'The open source version of Senchabot Extensions. Its code is [on GitHub](https://github.com/senchabot-opensource/monorepo) under the GPL-3.0 license, and anyone can host it. The cloud version is the one the Senchabot team hosts at [extensions.senchabot.com](https://extensions.senchabot.com).',
+    cloudQ: "What's the difference between the Community Edition and the cloud version?",
+    cloudA:
+      "With the Community Edition you get the code, to read, change and host yourself. With the cloud version there's nothing to host: you pick a widget and paste its URL into OBS. It also reads TikTok LIVE chat and has more widgets, presets and guides. Both are free.",
+    botsQ: 'Is the Senchabot chat bot part of the Community Edition?',
+    botsA:
+      'Partly. Its repository has the Twitch bot, the Discord bot and the web dashboard next to these widgets. For Kick, YouTube and TikTok, use the cloud version at [senchabot.com](https://senchabot.com).',
     freeQ: 'Is Senchabot Extensions free?',
     freeA:
-      "Yes. All thirteen widgets and tools are free: Chat Box, Emote Wall, Sub Sprout, Subathon Timer, Stream Alerts, Sub Goal, Stream Frames, Stream Countdown, Chat Poll, Socials, Raffle, OBS Bridge and Spin Wheel. There's no paid plan, watermark or premium account. The source code is open on GitHub under the GPL-3.0 license.",
+      "Yes. Every widget and tool is free, with no paid plan, no watermark and no premium account. The Community Edition's source code is open on GitHub under the GPL-3.0 license.",
     loginQ: 'What does "no login required" mean?',
     loginA:
-      "You don't create an account on this site, you don't log in with Twitch or Kick, and you don't download anything. You type your channel name and the setup page gives you a URL. The widgets read public chat anonymously: on Twitch they connect like an anonymous viewer, and on Kick they listen to the public chat feed. That's why they can't post in chat, moderate, or access private info on your account.",
+      "You don't create an account on this site, you don't log in with Twitch or Kick, and you don't download anything. You type your channel name and the setup page gives you a URL. The widgets read public chat anonymously: on Twitch they connect like an anonymous viewer, and on Kick they listen to the public chat feed. That's why they can't post in chat, moderate, or access private info on your account. A few extras go further than public chat and use your Senchabot connection instead: follower alerts and goals, YouTube chat in Chat Box and Twitch clips in Clip Replay. For those you open the setup page from the Senchabot Dashboard.",
     affiliatedQ: 'Is Senchabot Extensions affiliated with Twitch or Kick?',
     affiliatedA:
-      'No. Senchabot Extensions is made by Senchabot, an open source community bot for Twitch, Discord, Kick and YouTube. It has no official connection to, partnership with or endorsement from Twitch or Kick.',
+      'No. Senchabot Extensions is made by Senchabot, a community bot for Twitch, Kick, YouTube, TikTok and Discord. It has no official connection to, partnership with or endorsement from Twitch, Kick, YouTube or TikTok.',
     appsQ: 'Which streaming software does it work with?',
     appsA:
       'OBS Studio and any other streaming software that supports a browser source. Each widget runs as a web URL, and you paste that URL into the source. Our guides are written for OBS Studio.',
     platformsQ: 'Which widgets support Twitch and which support Kick?',
     platformsA:
-      'All 27 support both platforms. Chat Box, Emote Wall, Sub Sprout, Subathon Timer, Stream Alerts, Sub Goal, Counter, Event List, End Credits, Viewer Queue, Top Supporters, Lower Thirds, Task List, Emote Combo, Featured Message, Bits & Kicks Goal, Weather, Chat Poll, Stream Countdown, IRL HUD Overlay and Spin Wheel listen to a Twitch and a Kick channel together in one URL. OBS Bridge listens for commands from both chats, and each authorized user is added with their own platform. Raffle runs on one platform at a time, Twitch or Kick. Stream Frames, Socials and Now Playing read no chat, so they work the same on either one. In Chat Box, 7TV emotes show on both platforms, while BTTV and FFZ emotes show on Twitch only.',
+      'They all support both platforms. Chat Box, Emote Wall, Sub Sprout, Subathon Timer, Stream Alerts, Sub Goal, Follower Goal, Counter, Event List, End Credits, Viewer Queue, Top Supporters, Lower Thirds, Task List, Goal List, Emote Combo, Ban Hammer, First-Chatter Welcome, Gift Menu, Hype Meter, Tug-of-War, Parachute Jump, Featured Message, Bits & Kicks Goal, Support Goal, Weather, Snowfall, Chat Poll, Stream Countdown, Pomodoro Timer, IRL HUD Overlay, Clip Replay and Spin Wheel listen to a Twitch and a Kick channel together in one URL. OBS Bridge listens for commands from both chats, and each authorized user is added with their own platform. Raffle runs on one platform at a time, Twitch or Kick. Stream Frames, Socials, Command Rotator and Now Playing read no chat, so they work the same on either one. In Chat Box, 7TV emotes show on both platforms, while BTTV and FFZ emotes show on Twitch only.',
     editQ: 'How do I change a widget later?',
     editA:
-      "Change the settings on the setup page, copy the new URL, and paste it over the old one in the source's URL field in OBS. With Chat Box, Emote Wall, Sub Sprout, Subathon Timer, Stream Alerts, Sub Goal, Counter, Event List, End Credits, Viewer Queue, Top Supporters, Lower Thirds, Task List, Emote Combo, Featured Message, Bits & Kicks Goal, Now Playing, Chat Poll, Stream Frames, Socials, Stream Countdown, IRL HUD Overlay, Weather and Spin Wheel, if you paste your old URL into the Widget URL field on the setup page, all your settings come back and you don't have to start over.",
+      "Change the settings on the setup page, copy the new URL, and paste it over the old one in the source's URL field in OBS. With Chat Box, Emote Wall, Sub Sprout, Subathon Timer, Stream Alerts, Sub Goal, Follower Goal, Counter, Event List, End Credits, Viewer Queue, Top Supporters, Lower Thirds, Task List, Goal List, Emote Combo, Ban Hammer, First-Chatter Welcome, Gift Menu, Hype Meter, Tug-of-War, Parachute Jump, Featured Message, Bits & Kicks Goal, Support Goal, Now Playing, Chat Poll, Stream Frames, Socials, Command Rotator, Stream Countdown, Pomodoro Timer, IRL HUD Overlay, Weather, Snowfall, Clip Replay and Spin Wheel, if you paste your old URL into the Widget URL field on the setup page, all your settings come back and you don't have to start over.",
     oldUrlsQ: 'Will my old widget URLs keep working?',
     oldUrlsA:
       "Yes. Updates are made so existing URLs don't break: parameter names, values and defaults stay the same. For example, the old keep=true in Chat Box still means Forever, and Sub Sprout still reads the old channel and platform parameters.",
@@ -3745,7 +3828,7 @@ export const en = {
     emptyA:
       "Chat Box and Emote Wall stay transparent and empty until something happens in chat, so send a message in chat first. If there's still nothing, make sure you typed just the channel name, not a link, in the channel field, and that the name is spelled right. The full checklist is in the OBS guide.",
     bugQ: 'How do I request a widget or report a bug?',
-    bugA: 'Open a new issue in the senchabot-opensource/monorepo repository on GitHub. When reporting a bug, include the widget URL (remove the password if it has one), the streaming software you use, and what you see. For ideas, you can also use GitHub Discussions or the Senchabot Discord server.',
+    bugA: 'Open a new issue in the senchabot-opensource/monorepo repository on GitHub. When reporting a bug, include the widget URL (remove the password if it has one), the streaming software you use, and what you see. For ideas, you can also use GitHub Discussions or the Senchabot Discord server. Is it about the cloud version at extensions.senchabot.com? Send it from the [contact page](https://senchabot.com/dashboard/contact) instead.',
     ctaTitle: "Didn't find your answer?",
     ctaText:
       'The guides cover step-by-step setup and troubleshooting. Still stuck? Reach out to us on GitHub.',

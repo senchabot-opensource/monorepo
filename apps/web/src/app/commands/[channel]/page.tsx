@@ -6,6 +6,8 @@ import { ArrowLeftIcon, ExternalLinkIcon } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
 
+import { CLOUD_URL, EDITION } from '@/lib/edition'
+
 import { getPublicCommands } from '@/services/queries/commands'
 
 import { CommandsList } from './commands-list'
@@ -48,7 +50,7 @@ export default async function PublicCommandsPage(props: Props) {
         <div className="container flex h-14 max-w-screen-lg items-center">
           <Link href="/" className="flex items-center space-x-2">
             <ArrowLeftIcon className="size-4" />
-            <span className="font-bold">Senchabot</span>
+            <span className="font-bold">Senchabot {EDITION}</span>
           </Link>
           <div className="flex flex-1 items-center justify-end space-x-2">
             <ThemeToggle />
@@ -103,6 +105,18 @@ export default async function PublicCommandsPage(props: Props) {
             <Button className="mt-4" asChild>
               <Link href="/dashboard">Get Started</Link>
             </Button>
+            <p className="mt-3 text-sm text-muted-foreground">
+              This site runs Senchabot {EDITION}. There is also a{' '}
+              <a
+                className="font-medium underline underline-offset-4"
+                href={CLOUD_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                cloud version
+              </a>{' '}
+              with more platforms.
+            </p>
           </div>
         </div>
       </main>

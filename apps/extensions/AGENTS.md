@@ -1,6 +1,7 @@
 # AGENTS.md — apps/extensions
 
-Free OBS browser-source widgets and tools ([extensions.senchabot.com](https://extensions.senchabot.com/)).
+**Senchabot Extensions Community Edition**: free OBS browser-source widgets and tools, the community
+version of [extensions.senchabot.com](https://extensions.senchabot.com/), which is the cloud version.
 TanStack Start + Vite, React, Tailwind, Biome, Vitest. There is no account and no backend for the
 widgets: each one is configured through URL search params and talks to Twitch and Kick straight
 from the browser.
@@ -28,6 +29,16 @@ files change, which dirties the working tree.
 
 ## House rules
 
+- **Say which edition it is.** This app is the Community Edition. Every page but the live tools and
+  overlays shows that, and links to the same page in the cloud version (`EditionNotice`). Page titles
+  end in "Senchabot Community Edition" (`src/lib/edition.ts`).
+- **One list of widgets.** The widgets and guides in `src/lib/cloud.ts` have no code here: they open
+  in the cloud version. The site, the READMEs and the llms files list them among the rest, with no
+  section of their own and no note that they're missing. When the code of one comes here, take it
+  off that list, with its `cloud.*` keys.
+- **Canonical URLs, `hreflang` and the JSON-LD `@id`s belong to the cloud version.** Don't point them
+  at another host, and don't describe those JSON-LD nodes as the Community Edition: it has a node of
+  its own (`SoftwareSourceCode`).
 - **Twitch and Kick get the same features.** If a capability exists officially on only one
   platform, ship it on neither. No unofficial or third-party sources to close the gap.
 - **Don't change behavior unless the old behavior is a verified bug.** Overlay output, OBS

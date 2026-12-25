@@ -1,10 +1,13 @@
 import type { JSX } from 'react';
+import { EDITION, editionTitle } from '#/lib/edition';
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '#/lib/i18n/locales';
 import { getLocaleLinks, SITE_URL, siteUrl } from '#/lib/i18n/seo';
 
 type MetaTag = JSX.IntrinsicElements['meta'];
 
 export const SITE_NAME = 'Senchabot Extensions';
+/** This app's own name: og:site_name, and the title of pages that don't set one (overlays). */
+export const APP_NAME = `${SITE_NAME} ${EDITION}`;
 /** The X account the site footer links to. */
 export const X_HANDLE = '@senchabot';
 
@@ -397,7 +400,7 @@ export const ogImageUrl = (image: OgImage) => `${SITE_URL}${OG_IMAGES[image].pat
 
 /** Tags every page shares; the root route sets them once. Pages replace og:locale with theirs. */
 export const SITE_META: MetaTag[] = [
-  { property: 'og:site_name', content: SITE_NAME },
+  { property: 'og:site_name', content: APP_NAME },
   { property: 'og:locale', content: OG_LOCALES[DEFAULT_LOCALE] },
   { name: 'twitter:card', content: 'summary_large_image' },
   { name: 'twitter:site', content: X_HANDLE },
@@ -420,6 +423,9 @@ export interface PageHeadOptions {
  * links for one page. TanStack keeps the deepest route's tag per name/property, so these replace
  * the root route's fallbacks instead of adding a second copy. That also means one
  * og:locale:alternate per page, which is all two languages need.
+ *
+ * The canonical and hreflang links are the cloud version's: a copy of this app hosted somewhere
+ * else shouldn't compete with it in search. The title names the edition instead of just the brand.
  */
 export function getPageHead({
   path,
@@ -432,12 +438,13 @@ export function getPageHead({
 }: PageHeadOptions) {
   const imageUrl = ogImageUrl(image);
   const alt = OG_IMAGES[image].alt[locale];
+  const title = editionTitle(meta.title);
   const tags: MetaTag[] = [
-    { title: meta.title },
+    { title },
     { name: 'description', content: meta.description },
     { name: 'robots', content: noindex ? ROBOTS_NOINDEX : ROBOTS_INDEX },
     { property: 'og:type', content: ogType },
-    { property: 'og:title', content: meta.title },
+    { property: 'og:title', content: title },
     { property: 'og:description', content: meta.description },
     ...(path === undefined ? [] : [{ property: 'og:url', content: pageUrl(path, locale) }]),
     { property: 'og:locale', content: OG_LOCALES[locale] },
@@ -449,7 +456,7 @@ export function getPageHead({
     { property: 'og:image:width', content: String(OG_IMAGE_SIZE.width) },
     { property: 'og:image:height', content: String(OG_IMAGE_SIZE.height) },
     { property: 'og:image:alt', content: alt },
-    { name: 'twitter:title', content: meta.title },
+    { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: meta.description },
     { name: 'twitter:image', content: imageUrl },
     { name: 'twitter:image:alt', content: alt },

@@ -9,9 +9,12 @@ import {
   YoutubeIcon,
 } from '#/components/icons';
 import { LocaleLink } from '#/components/locale-link';
+import { WidgetLink } from '#/components/widget-link';
+import { LISTED_OVERLAYS, LISTED_TOOLS } from '#/lib/cloud';
+import { EDITION } from '#/lib/edition';
 import { useI18n } from '#/lib/i18n';
+import { siteUrl } from '#/lib/i18n/seo';
 import { CONTENT_PATHS, LINKS } from '#/lib/links';
-import { OVERLAYS, TOOLS } from '#/lib/widgets';
 
 const LINK_CLASS =
   'rounded text-sm text-zinc-600 transition-colors hover:text-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 dark:text-zinc-400 dark:hover:text-green-400';
@@ -36,7 +39,7 @@ function FooterColumn({ title, children }: { title: string; children: ReactNode 
 }
 
 export function SiteFooter() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const guideLinks = [
     { path: CONTENT_PATHS.guides, label: t('common.footer.setupGuides') },
     { path: CONTENT_PATHS.presets, label: t('common.footer.presets') },
@@ -54,7 +57,12 @@ export function SiteFooter() {
               className="inline-flex items-center gap-2 rounded-md text-sm font-semibold text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 dark:text-white"
             >
               <img src="/senchabot-logo.svg" alt="" width={28} height={28} className="size-7" />
-              {t('common.siteName')}
+              <span className="leading-tight">
+                {t('common.siteName')}{' '}
+                <span className="block text-[11px] leading-tight font-medium text-zinc-500 dark:text-zinc-400">
+                  {EDITION}
+                </span>
+              </span>
             </LocaleLink>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
               {t('common.footer.about')}
@@ -81,21 +89,21 @@ export function SiteFooter() {
           </div>
 
           <FooterColumn title={t('widgets.overlays')}>
-            {OVERLAYS.map((widget) => (
+            {LISTED_OVERLAYS.map((widget) => (
               <li key={widget.id}>
-                <LocaleLink to={widget.setupPath} className={LINK_CLASS}>
+                <WidgetLink widget={widget} className={LINK_CLASS}>
                   {t(widget.nameKey)}
-                </LocaleLink>
+                </WidgetLink>
               </li>
             ))}
           </FooterColumn>
 
           <FooterColumn title={t('widgets.tools')}>
-            {TOOLS.map((widget) => (
+            {LISTED_TOOLS.map((widget) => (
               <li key={widget.id}>
-                <LocaleLink to={widget.setupPath} className={LINK_CLASS}>
+                <WidgetLink widget={widget} className={LINK_CLASS}>
                   {t(widget.nameKey)}
-                </LocaleLink>
+                </WidgetLink>
               </li>
             ))}
           </FooterColumn>
@@ -113,6 +121,7 @@ export function SiteFooter() {
           <FooterColumn title={t('common.nav.senchabot')}>
             {(
               [
+                [siteUrl('/', locale), t('cloud.name')],
                 [LINKS.senchabot, t('common.footer.senchabotBot')],
                 [LINKS.docs, t('common.footer.docs')],
                 [LINKS.discord, 'Discord'],

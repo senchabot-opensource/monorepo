@@ -8,7 +8,7 @@ import { LocaleProvider, useI18n } from '#/lib/i18n';
 import { LANDING_SCRIPT } from '#/lib/i18n/landing';
 import { DEFAULT_LOCALE } from '#/lib/i18n/locales';
 import { getPathLocale, isAppPath } from '#/lib/i18n/paths';
-import { getPageHead, ROBOTS_INDEX, ROBOTS_NOINDEX, SITE_META, SITE_NAME } from '#/lib/seo/head';
+import { APP_NAME, getPageHead, ROBOTS_INDEX, ROBOTS_NOINDEX, SITE_META } from '#/lib/seo/head';
 import { PAGE_META } from '#/lib/seo/pages';
 import { isOverlayPath, THEME_INIT_SCRIPT, ThemeProvider } from '#/lib/theme';
 
@@ -39,7 +39,7 @@ export const Route = createRootRoute({
       ? getPageHead({ locale, meta: PAGE_META.notFound[locale], image: 'guides', noindex: true })
           .meta
       : [
-          { title: SITE_NAME },
+          { title: APP_NAME },
           { name: 'robots', content: isAppPage ? ROBOTS_NOINDEX : ROBOTS_INDEX },
         ];
     return {

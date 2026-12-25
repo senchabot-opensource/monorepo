@@ -1,10 +1,12 @@
+import { Rich } from '#/components/content-page';
 import { ChevronDownIcon } from '#/components/icons';
 import { useT } from '#/lib/i18n';
 import type { FaqEntry } from '#/lib/i18n/seo';
 
 /**
  * Collapsible Q&A list. Pass the same `FaqEntry[]` as the `faq` of the route's page graph so
- * the FAQPage markup always matches what's on screen.
+ * the FAQPage markup always matches what's on screen. Answers may hold [label](href) links and
+ * `code`, like guide copy; the FAQPage markup gets them as plain text.
  */
 export function FaqList({ entries }: { entries: readonly FaqEntry[] }) {
   const t = useT();
@@ -20,7 +22,7 @@ export function FaqList({ entries }: { entries: readonly FaqEntry[] }) {
             <ChevronDownIcon className="size-4 shrink-0 text-zinc-500 transition-transform group-open:rotate-180" />
           </summary>
           <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            {t(answer)}
+            <Rich text={t(answer)} />
           </p>
         </details>
       ))}

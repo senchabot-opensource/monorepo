@@ -1,6 +1,13 @@
 {
   "name": "extensions",
   "private": true,
+  "description": "Senchabot Extensions Community Edition: open source OBS stream overlays and tools for Twitch and Kick. The cloud version is at https://extensions.senchabot.com.",
+  "homepage": "https://github.com/senchabot-opensource/monorepo/tree/dev/apps/extensions",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/senchabot-opensource/monorepo.git",
+    "directory": "apps/extensions"
+  },
   "type": "module",
   "imports": {
     "#/*": "./src/*"

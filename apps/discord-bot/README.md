@@ -1,6 +1,9 @@
-# Senchabot Discord Bot
+# Senchabot Discord Bot (Community Edition)
 
-A Discord bot for Twitch livestream announcements, custom slash commands, moderation, and privacy controls. Written in Go.
+The Discord bot of [Senchabot Community Edition](../../README.md), the open-source community version of Senchabot: Twitch livestream announcements, custom slash commands, moderation, and privacy controls. Written in Go.
+
+> [!IMPORTANT]
+> **This is the Community Edition, for running the bot yourself.** To add Senchabot to your server without hosting anything, use the cloud version: **[senchabot.com/discord-bot](https://senchabot.com/discord-bot)**. It also announces Kick, YouTube and TikTok streams.
 
 ## What It Does
 

@@ -2,9 +2,10 @@ import { act, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LANDING_PICKS, LANDING_REST } from '#/components/landing/demo-presets';
 import { inGalleryOrder } from '#/components/landing/widget-card';
+import { CLOUD_WIDGETS, isCloudWidget, LISTED_WIDGETS } from '#/lib/cloud';
 import { LOCALES, type Locale, translate } from '#/lib/i18n';
 import { getWidget, inCategory, OVERLAYS, TOOLS, WIDGETS } from '#/lib/widgets';
-import { en, headings, inLocale, section } from '#/test/queries';
+import { en, headings, inLocale, section, setupHref } from '#/test/queries';
 import { renderRoute, setupUser } from '#/test/render';
 
 interface JsonLdNode {
@@ -21,6 +22,9 @@ function faqJsonLd() {
   return nodes.filter((node) => node['@type'] === 'FAQPage');
 }
 
+const CLOUD_OVERLAYS = CLOUD_WIDGETS.filter((widget) => widget.kind === 'overlay');
+const CLOUD_TOOLS = CLOUD_WIDGETS.filter((widget) => widget.kind === 'tool');
+
 /** A link's path and query. */
 const linkOf = (link: Element) => new URL(link.getAttribute('href') ?? '', 'https://x.test');
 
@@ -30,13 +34,18 @@ const presetOf = (element: Element) =>
     ? new URL(element.src).searchParams.get('preset')
     : linkOf(element).searchParams.get('preset');
 
+/** An answer as its JSON-LD should have it: the text on the page, plus where its links lead. */
+function answerText(details: Element) {
+  const answer = details.querySelector('p')?.cloneNode(true) as HTMLElement;
+  for (const note of answer.querySelectorAll('a .sr-only')) note.remove();
+  for (const link of answer.querySelectorAll('a')) link.append(` (${link.getAttribute('href')})`);
+  return answer.textContent;
+}
+
 /** The visible FAQ as [question, answer] pairs, in page order. */
 function visibleFaq(locale: Locale) {
   return [...section(translate(locale, 'common.faqTitle')).querySelectorAll('details')].map(
-    (details) => [
-      details.querySelector('summary')?.textContent,
-      details.querySelector('p')?.textContent,
-    ],
+    (details) => [details.querySelector('summary')?.textContent, answerText(details)],
   );
 }
 
@@ -58,16 +67,19 @@ describe.each(LOCALES)('landing page in %s', (locale) => {
     const gallery = section(t('home.galleryTitle'));
     expect(gallery.id).toBe('widgets');
     const cards = [...gallery.querySelectorAll('article')];
-    // The overlays in the gallery's own rows, then the tools.
-    const shown = [...inGalleryOrder(OVERLAYS), ...TOOLS];
-    expect(cards).toHaveLength(WIDGETS.length);
-    expect(shown).toHaveLength(WIDGETS.length);
+    // The overlays in the gallery's own rows, then the tools, each with the cloud version's.
+    const shown = [...inGalleryOrder(OVERLAYS), ...CLOUD_OVERLAYS, ...TOOLS, ...CLOUD_TOOLS];
+    expect(cards).toHaveLength(LISTED_WIDGETS.length);
+    expect(shown).toHaveLength(LISTED_WIDGETS.length);
     cards.forEach((card, index) => {
       const widget = shown[index];
       const heading = within(card).getByRole('heading', { level: 4 });
-      expect(heading.textContent).toBe(t(widget.nameKey));
-      // Plus the preset its demo is shown in, for the cards that have one.
-      expect(linkOf(within(heading).getByRole('link')).pathname).toBe(localized(widget.setupPath));
+      const note = isCloudWidget(widget) ? ` ${t('common.newTab')}` : '';
+      expect(heading.textContent).toBe(`${t(widget.nameKey)}${note}`);
+      expect(card.textContent).toContain(t(widget.taglineKey));
+      // Without the preset its demo is shown in, which some links carry.
+      const [href] = (within(heading).getByRole('link').getAttribute('href') ?? '').split('?');
+      expect(href).toBe(setupHref(widget, locale));
     });
 
     const how = section(t('home.howTitle'));
@@ -92,7 +104,10 @@ describe.each(LOCALES)('landing page in %s', (locale) => {
     );
 
     const questions = visibleFaq(locale).map(([question]) => question);
-    expect(questions).toEqual([1, 2, 3, 4, 5, 6].map((n) => t(`home.faq${n}Q` as 'home.faq1Q')));
+    expect(questions).toEqual([
+      t('faqPage.editionQ'),
+      ...[1, 2, 3, 4, 5, 6].map((n) => t(`home.faq${n}Q` as 'home.faq1Q')),
+    ]);
   });
 
   it('runs the overlay demos in the page language', async () => {
@@ -227,8 +242,11 @@ describe('landing page presets', () => {
 
 describe('landing page widget filter', () => {
   const gallery = () => section(en('home.galleryTitle'));
+  // Without the note that a link opens in a new tab.
   const names = () =>
-    [...gallery().querySelectorAll('article h4')].map((heading) => heading.textContent);
+    [...gallery().querySelectorAll('article h4')].map((heading) =>
+      heading.textContent?.replace(` ${en('common.newTab')}`, ''),
+    );
   const pick = (user: ReturnType<typeof setupUser>, key: 'all' | 'irl' | 'chat') =>
     user.click(
       within(gallery()).getByRole('radio', {
@@ -244,6 +262,7 @@ describe('landing page widget filter', () => {
       en('widgets.irlHud.name'),
       en('widgets.weather.name'),
       en('widgets.obsBridge.name'),
+      en('cloud.widgets.clipReplay.name'),
     ]);
     // OBS Bridge, a tool, keeps the Tools heading.
     expect(within(gallery()).getByRole('heading', { name: en('widgets.tools') })).toBeTruthy();
@@ -254,19 +273,23 @@ describe('landing page widget filter', () => {
     expect(within(gallery()).queryByRole('heading', { name: en('widgets.tools') })).toBeNull();
 
     await pick(user, 'all');
-    expect(names()).toHaveLength(WIDGETS.length);
+    expect(names()).toHaveLength(LISTED_WIDGETS.length);
     expect(window.location.search).toBe('');
   });
 
   it('opens on the category of a shared link, and ignores one it does not know', async () => {
     await renderRoute('/?category=chat');
     await vi.waitFor(() =>
-      expect(names()).toEqual(inCategory(WIDGETS, 'chat').map((widget) => en(widget.nameKey))),
+      expect(names()).toEqual(
+        [...inCategory(WIDGETS, 'chat'), ...inCategory(CLOUD_WIDGETS, 'chat')].map((widget) =>
+          en(widget.nameKey),
+        ),
+      ),
     );
   });
 
   it('shows everything for an unknown category', async () => {
     await renderRoute('/?category=nope');
-    expect(names()).toHaveLength(WIDGETS.length);
+    expect(names()).toHaveLength(LISTED_WIDGETS.length);
   });
 });

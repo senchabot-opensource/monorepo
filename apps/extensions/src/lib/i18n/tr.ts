@@ -87,7 +87,7 @@ export const tr: typeof en = {
     },
     footer: {
       about:
-        "Twitch ve Kick için ücretsiz overlay'ler ve yayın araçları. Giriş yok, indirme yok, kaynak kodu herkese açık.",
+        "Senchabot Extensions'ın açık kaynak Community Edition sürümü: Twitch ve Kick için ücretsiz overlay'ler ve yayın araçları. Giriş yok, indirme yok.",
       license: "GPL-3.0 lisanslı, kaynak kodu GitHub'da",
       social: 'Sosyal medyada Senchabot',
       guides: 'Rehberler',
@@ -100,6 +100,81 @@ export const tr: typeof en = {
       discussions: 'GitHub Tartışmaları',
       reportBug: 'Hata bildir ya da widget iste',
       notAffiliated: 'Twitch veya Kick ile resmi bir bağlantımız yok.',
+    },
+  },
+  cloud: {
+    name: 'Bulut sürümü',
+    notice: "Bu, Senchabot Extensions'ın Community Edition sürümü.",
+    openPage: 'Bu sayfayı bulut sürümünde aç',
+    openHome: 'Bulut sürümünü aç',
+    widgets: {
+      banHammer: {
+        name: 'Ban Çekici',
+        tagline: 'Bir mod birini banladığında ya da susturduğunda yayında bir çekiç iner.',
+      },
+      firstChatter: {
+        name: 'İlk Mesaj Karşılama',
+        tagline: 'Sohbete ilk kez yazan her izleyiciyi yayında adıyla karşılar.',
+      },
+      giftMenu: {
+        name: 'Hediye Menüsü',
+        tagline:
+          'Hediye aboneliklerin karşılığında ne yapacağını gösteren menün; hediye geldikçe hediye edenin adıyla yanar.',
+      },
+      hypeMeter: {
+        name: 'Hype Ölçer',
+        tagline:
+          "Abonelikler, hediyeler, cheer'lar ve raid'ler, hype sürdükçe seviye atlayan bir barı doldurur.",
+      },
+      tugOfWar: {
+        name: 'Halat Çekme',
+        tagline:
+          'İki sohbet, abonelerin ve diğerleri ya da iki izleyici takımı birbirine karşı halat çeker.',
+      },
+      parachuteJump: {
+        name: 'Paraşüt Atlayışı',
+        tagline:
+          'İzleyiciler !atla ya da !jump komutuyla paraşütle sahneye iner, hareketli platforma konmaya çalışır.',
+      },
+      supportGoal: {
+        name: 'Destek Hedefi',
+        tagline:
+          "Aboneliklerin, Bits'in ve Kicks'in birlikte doldurduğu tek bir hedef barı. Neyin ne kadar sayılacağını sen belirlersin.",
+      },
+      commandRotator: {
+        name: 'Komut Döngüsü',
+        tagline: 'Sohbet komutlarını (!discord gibi) şık bir animasyonla ekranda sırayla göster.',
+      },
+      snowfall: {
+        name: 'Kar Yağışı',
+        tagline: 'Yağan, biriken, eriyen ve buza dönüşen kar, yanında bir yılbaşı ağacıyla.',
+      },
+      goalList: {
+        name: 'Hedef Listesi',
+        tagline:
+          'Modlarının sohbetten tamamlandı diye işaretlediği abone, Bits, Kicks ve takipçi hedefleri.',
+      },
+      pomodoro: {
+        name: 'Pomodoro Sayacı',
+        tagline:
+          'Ders ve co-working yayınları için kendiliğinden sırayla gelen odak turları ve molalar.',
+      },
+      clipReplay: {
+        name: 'Klip Tekrarı',
+        tagline: 'En iyi kliplerin döngüde: sohbet üç klipten sıradakini seçer.',
+      },
+    },
+    guides: {
+      multistream: {
+        title: 'OBS, Streamlabs ve fazlası için ücretsiz multistream araçları',
+        summary:
+          "Çoklu yayın kurulumunda neler gerektiği, overlay'lerin hangi yayın programlarında çalıştığı, Twitch, Kick ve TikTok LIVE sohbetinin nasıl bir araya geldiği ve her aracın platformları.",
+      },
+      tiktok: {
+        title: "TikTok LIVE chati, hediyeler ve takipler OBS overlay'lerinde nasıl gösterilir?",
+        summary:
+          "TikTok kanalını biyografine eklediğin bir kodla bağlamak, TikTok LIVE'ı okuyan overlay ve araçlar, hediye ve coin'lerin nasıl sayıldığı ve hiçbir şey görünmezse nelere bakacağın.",
+      },
     },
   },
   widgets: {
@@ -324,9 +399,9 @@ export const tr: typeof en = {
     urlSettingsTitle: "Ayarların URL'de saklı",
     urlSettingsText:
       "Widget ayarları doğrudan URL'nin içine yazılır, bu yüzden onları tutacak bir hesaba gerek yok. URL'yi sakla, widget'ın hep elinde olsun.",
-    senchabotTitle: "Bir sohbet botu mu lazım? Senchabot'u dene",
+    senchabotTitle: "Senchabot'la tanış: her platformda yanında",
     senchabotText:
-      "Bu widget'ları yapan ekip Senchabot'u da geliştiriyor: Twitch'te özel sohbet komutları, zamanlayıcılar ve shoutout'lar, yayına başladığında da Discord sunucunda duyuru.",
+      "Bu widget'ları yapan ekip Senchabot'u da geliştiriyor. Twitch, Kick, YouTube, TikTok ve Discord'u tek bir Dashboard'dan yönetirsin: chat komutları, zamanlayıcılar ve coin ekonomisi, Discord sunucunda yayın duyuruları ve bütün chat'lerini bir araya getiren Yayın Yöneticisi. Bu anlattığımız bulut sürümü; Community Edition'da yalnızca Twitch ve Discord botları var.",
     senchabotCta: "senchabot.com'a git",
     communityTitle: 'Sen de dahil ol',
     communityLead: 'Proje açık kaynak ve destek olmanın birkaç kolay yolu var.',
@@ -343,16 +418,16 @@ export const tr: typeof en = {
       "Evet. Tüm widget'lar ve araçlar ücretsiz. Ücretli bir paket yok, overlay'lerine filigran da eklenmez. Proje açık kaynak ve Senchabot ekibi tarafından geliştiriliyor.",
     faq2Q: '"Giriş yok" tam olarak ne demek?',
     faq2A:
-      'Hiçbir yere giriş yapmaz, Twitch ya da Kick hesabını bağlamazsın. Sadece kanal adını yazarsın, widget da o kanalın herkese açık sohbetini giriş yapmamış bir izleyici gibi anonim olarak okur. Yani sohbette herkesin görebildiğini görür, fazlasını değil.',
+      "Hiçbir yere giriş yapmaz, Twitch ya da Kick hesabını bağlamazsın. Sadece kanal adını yazarsın, widget da o kanalın herkese açık sohbetini giriş yapmamış bir izleyici gibi anonim olarak okur. Yani sohbette herkesin görebildiğini görür, fazlasını değil. İstisna birkaç ekstra: takip uyarıları ve hedefleri, YouTube sohbeti ve Twitch klipleri Senchabot bağlantınla çalışır; o kurulum sayfalarını Senchabot Dashboard'dan açarsın.",
     faq3Q: 'Hangi yayın programlarıyla çalışır?',
     faq3A:
       "OBS Studio ve tarayıcı kaynağı destekleyen diğer programlarla. Widget URL'sini Tarayıcı Kaynağı olarak ekle ve kurulum sayfasında yazan boyutu kullan.",
     faq4Q: "Twitch ve Kick'i birlikte kullanabilir miyim?",
     faq4A:
-      "Evet. Sohbet Kutusu, Emote Duvarı, Sub Sprout, Subathon Timer, Yayın Uyarıları, Abone Hedefi, Sayaç, Etkinlik Listesi, Kapanış Jeneriği, İzleyici Sırası, Destekçi Sıralaması, Alt Bant, Görev Listesi, Emote Kombosu, Öne Çıkan Mesaj, Bits & Kicks Hedefi, Hava Durumu, Sohbet Anketi, Yayın Geri Sayımı, IRL HUD Overlay ve Çark tek bir URL'de hem Twitch hem Kick kanalını alır. OBS Bridge da iki sohbeti aynı anda dinleyebilir. Çekiliş ise her seferinde tek bir platformda çalışır.",
+      "Evet. Sohbet Kutusu, Emote Duvarı, Sub Sprout, Subathon Timer, Yayın Uyarıları, Abone Hedefi, Takipçi Hedefi, Sayaç, Etkinlik Listesi, Kapanış Jeneriği, İzleyici Sırası, Destekçi Sıralaması, Alt Bant, Görev Listesi, Hedef Listesi, Emote Kombosu, Ban Çekici, İlk Mesaj Karşılama, Hediye Menüsü, Hype Ölçer, Halat Çekme, Paraşüt Atlayışı, Öne Çıkan Mesaj, Bits & Kicks Hedefi, Destek Hedefi, Hava Durumu, Kar Yağışı, Sohbet Anketi, Yayın Geri Sayımı, Pomodoro Sayacı, IRL HUD Overlay, Klip Tekrarı ve Çark tek bir URL'de hem Twitch hem Kick kanalını alır. OBS Bridge da iki sohbeti aynı anda dinleyebilir. Çekiliş ise her seferinde tek bir platformda çalışır.",
     faq5Q: "Bir widget'ı sonradan nasıl değiştiririm?",
     faq5A:
-      "Kurulum sayfasını aç, widget'ı istediğin gibi ayarla ve Tarayıcı Kaynağı'ndaki URL'yi yenisiyle değiştir. Sohbet Kutusu, Emote Duvarı, Sub Sprout, Subathon Timer, Yayın Uyarıları, Abone Hedefi, Sayaç, Etkinlik Listesi, Kapanış Jeneriği, İzleyici Sırası, Destekçi Sıralaması, Alt Bant, Görev Listesi, Emote Kombosu, Öne Çıkan Mesaj, Bits & Kicks Hedefi, Şimdi Çalıyor, Sohbet Anketi, Yayın Çerçeveleri, Sosyal Medya, Yayın Geri Sayımı, IRL HUD Overlay, Hava Durumu ve Çark mevcut bir URL'yi de açabilir: URL'yi kurulum sayfasına yapıştır, eski ayarların geri gelsin, sadece istediğini değiştir.",
+      "Kurulum sayfasını aç, widget'ı istediğin gibi ayarla ve Tarayıcı Kaynağı'ndaki URL'yi yenisiyle değiştir. Sohbet Kutusu, Emote Duvarı, Sub Sprout, Subathon Timer, Yayın Uyarıları, Abone Hedefi, Takipçi Hedefi, Sayaç, Etkinlik Listesi, Kapanış Jeneriği, İzleyici Sırası, Destekçi Sıralaması, Alt Bant, Görev Listesi, Hedef Listesi, Emote Kombosu, Ban Çekici, İlk Mesaj Karşılama, Hediye Menüsü, Hype Ölçer, Halat Çekme, Paraşüt Atlayışı, Öne Çıkan Mesaj, Bits & Kicks Hedefi, Destek Hedefi, Şimdi Çalıyor, Sohbet Anketi, Yayın Çerçeveleri, Sosyal Medya, Komut Döngüsü, Yayın Geri Sayımı, Pomodoro Sayacı, IRL HUD Overlay, Hava Durumu, Kar Yağışı, Klip Tekrarı ve Çark mevcut bir URL'yi de açabilir: URL'yi kurulum sayfasına yapıştır, eski ayarların geri gelsin, sadece istediğini değiştir.",
     faq6Q: "Güncellemelerden sonra widget URL'm çalışmaya devam eder mi?",
     faq6A:
       'Evet. Güncellemelerde mevcut URL ayarları ve değerleri korunur, yani sahnendeki widget için yeni bir URL almana gerek kalmaz.',
@@ -2822,7 +2897,7 @@ export const tr: typeof en = {
     openSetup: 'Kurulum sayfasını aç',
     index: {
       title: 'Rehberler',
-      lead: "Her rehber tek bir soruyu adım adım cevaplıyor: OBS'e widget eklemek, Twitch ve Kick sohbetini birleştirmek, sohbeti OBS dock'unda okumak, yayın uyarıları eklemek, subathon sayacı kurmak, sohbet anketi yapmak, kameraya ve sohbete çerçeve eklemek, yayın için geri sayım koymak, sohbet çekilişi yapmak ve sohbetten sahne değiştirmek. Hepsi ücretsiz ve giriş istemeyen araçlar için.",
+      lead: "Her rehber tek bir soruyu adım adım cevaplıyor: OBS'e widget eklemek, Twitch ve Kick sohbetini birleştirmek, sohbeti OBS dock'unda okumak, yayın uyarıları eklemek, subathon sayacı kurmak, sohbet anketi yapmak, kameraya ve sohbete çerçeve eklemek, yayın için geri sayım koymak, sohbet çekilişi yapmak, sohbetten sahne değiştirmek, TikTok LIVE'ı overlay'lerine taşımak ve ücretsiz bir çoklu yayın kurulumu hazırlamak. Senchabot üzerinden gelen TikTok LIVE dışında hepsi ücretsiz ve giriş istemeyen araçlar için.",
       listLabel: 'Tüm rehberler',
       moreText:
         'Genel sorular için [sık sorulan sorulara](/faq) bak. Nelerin değiştiğini [yenilikler](/changelog) sayfasında bulabilirsin.',
@@ -2934,7 +3009,7 @@ export const tr: typeof en = {
         title: "Widget'ı sonradan nasıl değiştiririm?",
         p1: "Ayarlar widget adresinin içinde durur, yani bir ayarı değiştirmek yeni bir adres demek. Kurulum sayfasında ayarı değiştir, yeni adresi kopyala, sonra OBS'te kaynağa çift tıklayıp URL alanındaki eski adresin yerine yapıştır.",
         p2:
-          '[Sohbet Kutusu](/setup/chat-widget), [Emote Duvarı](/setup/emote-wall), [Sub Sprout](/setup/sub-growing-plant), [Subathon Timer](/setup/subathon-timer), [Yayın Uyarıları](/setup/stream-alerts), [Abone Hedefi](/setup/sub-goal), [Sayaç](/setup/counter), [Etkinlik Listesi](/setup/event-list), [Kapanış Jeneriği](/setup/end-credits), [İzleyici Sırası](/setup/viewer-queue), [Destekçi Sıralaması](/setup/top-supporters), [Alt Bant](/setup/lower-thirds), [Görev Listesi](/setup/task-list), [Emote Kombosu](/setup/emote-combo), [Öne Çıkan Mesaj](/setup/featured-message), [Bits & Kicks Hedefi](/setup/bits-goal), [Şimdi Çalıyor](/setup/now-playing), [Sohbet Anketi](/setup/chat-poll), [Yayın Çerçeveleri](/setup/stream-frames), [Sosyal Medya](/setup/socials), [Yayın Geri Sayımı](/setup/stream-countdown), [IRL HUD Overlay](/setup/irl-hud), [Hava Durumu](/setup/weather) ya da [Çark](/setup/spin-wheel) için baştan başlaman gerekmez. Mevcut adresini kurulum sayfasındaki Widget URL alanına yapıştır, kanalların ve bütün ayarların geri yüklenir. Değiştirmek istediğini değiştir ve yeni adresi kopyala.',
+          '[Sohbet Kutusu](/setup/chat-widget), [Emote Duvarı](/setup/emote-wall), [Sub Sprout](/setup/sub-growing-plant), [Subathon Timer](/setup/subathon-timer), [Yayın Uyarıları](/setup/stream-alerts), [Abone Hedefi](/setup/sub-goal), [Takipçi Hedefi](/setup/follower-goal), [Sayaç](/setup/counter), [Etkinlik Listesi](/setup/event-list), [Kapanış Jeneriği](/setup/end-credits), [İzleyici Sırası](/setup/viewer-queue), [Destekçi Sıralaması](/setup/top-supporters), [Alt Bant](/setup/lower-thirds), [Görev Listesi](/setup/task-list), [Emote Kombosu](/setup/emote-combo), [Öne Çıkan Mesaj](/setup/featured-message), [Bits & Kicks Hedefi](/setup/bits-goal), [Şimdi Çalıyor](/setup/now-playing), [Sohbet Anketi](/setup/chat-poll), [Yayın Çerçeveleri](/setup/stream-frames), [Sosyal Medya](/setup/socials), [Yayın Geri Sayımı](/setup/stream-countdown), [IRL HUD Overlay](/setup/irl-hud), [Hava Durumu](/setup/weather) ya da [Çark](/setup/spin-wheel) için baştan başlaman gerekmez. Mevcut adresini kurulum sayfasındaki Widget URL alanına yapıştır, kanalların ve bütün ayarların geri yüklenir. Değiştirmek istediğini değiştir ve yeni adresi kopyala.',
         p3: "OBS Bridge'de yapıştırma alanı yok, ayarları kurulum sayfasında yeniden girip yeni araç adresini kopyalarsın. Sahne seçimlerini ve yetkili kullanıcıları araç sayfasında da değiştirebilir, yeni adresi oradaki Güncel URL'yi Kopyala düğmesiyle alabilirsin. Eski adresler çalışmaya devam eder, güncellemek zorunda değilsin.",
       },
       troubleshoot: {
@@ -3713,29 +3788,39 @@ export const tr: typeof en = {
     title: 'Sık sorulan sorular',
     lead: "Senchabot Extensions'ın ücreti, gizliliği, desteklenen platformlar ve widget adresleri hakkında kısa cevaplar. Belirli bir widget'ın kurulumu için [rehberlere](/guides) bak.",
     groups: {
+      edition: 'Community Edition ve bulut sürümü',
       basics: 'Ücret ve hesap',
       platforms: 'Programlar ve platformlar',
       urls: 'Widget adresin ve gizlilik',
       help: 'Destek',
     },
+    editionQ: 'Senchabot Extensions Community Edition nedir?',
+    editionA:
+      "Senchabot Extensions'ın açık kaynak sürümü. Kodu GPL-3.0 lisansıyla [GitHub'da](https://github.com/senchabot-opensource/monorepo) duruyor, isteyen herkes kendi sunucusunda barındırabilir. Bulut sürümü ise Senchabot ekibinin [extensions.senchabot.com](https://extensions.senchabot.com) adresinde sunduğu sürüm.",
+    cloudQ: 'Community Edition ile bulut sürümü arasındaki fark ne?',
+    cloudA:
+      "Community Edition sana kodun kendisini veriyor: inceleyebilir, değiştirebilir, kendi sunucunda barındırabilirsin. Bulut sürümünde kuracak bir şey yok: widget'ını seçip URL'sini OBS'e yapıştırıyorsun, o kadar. TikTok LIVE sohbetini de okuyor; widget'ı, preset'i ve rehberi daha fazla. İkisi de ücretsiz.",
+    botsQ: "Senchabot sohbet botu da Community Edition'a dahil mi?",
+    botsA:
+      "Bir kısmı dahil. Depoda bu widget'ların yanında Twitch botu, Discord botu ve Dashboard var. Kick, YouTube ve TikTok için [senchabot.com](https://senchabot.com) adresindeki bulut sürümünü kullanabilirsin.",
     freeQ: 'Senchabot Extensions ücretsiz mi?',
     freeA:
-      "Evet. On üç widget'ın ve aracın hepsi ücretsiz: Sohbet Kutusu, Emote Duvarı, Sub Sprout, Subathon Timer, Yayın Uyarıları, Abone Hedefi, Yayın Çerçeveleri, Yayın Geri Sayımı, Sohbet Anketi, Sosyal Medya, Çekiliş, OBS Bridge ve Çark. Ücretli paket, filigran ya da premium hesap yok. Kaynak kodu GPL-3.0 lisansıyla GitHub'da açık.",
+      "Evet. Tüm widget'lar ve araçlar ücretsiz; ücretli paket, filigran ya da premium hesap yok. Community Edition'ın kaynak kodu GPL-3.0 lisansıyla GitHub'da açık.",
     loginQ: '"Giriş gerektirmez" ne demek?',
     loginA:
-      "Bu sitede hesap açmazsın, Twitch ya da Kick ile giriş yapmazsın ve bir şey indirmezsin. Kanal adını yazarsın, kurulum sayfası sana bir adres verir. Widget'lar herkese açık sohbeti anonim olarak okur: Twitch'e isimsiz bir izleyici gibi bağlanır, Kick'te herkese açık sohbet akışını dinler. Bu yüzden sohbete yazamaz, moderasyon yapamaz ve hesabındaki özel bilgilere erişemez.",
+      "Bu sitede hesap açmazsın, Twitch ya da Kick ile giriş yapmazsın ve bir şey indirmezsin. Kanal adını yazarsın, kurulum sayfası sana bir adres verir. Widget'lar herkese açık sohbeti anonim olarak okur: Twitch'e isimsiz bir izleyici gibi bağlanır, Kick'te herkese açık sohbet akışını dinler. Bu yüzden sohbete yazamaz, moderasyon yapamaz ve hesabındaki özel bilgilere erişemez. Birkaç ekstra herkese açık sohbetin ötesine geçer ve bunun yerine Senchabot bağlantını kullanır: takip uyarıları ve hedefleri, Sohbet Kutusu'ndaki YouTube sohbeti ve Klip Tekrarı'ndaki Twitch klipleri. Bunlar için kurulum sayfasını Senchabot Dashboard'dan açarsın.",
     affiliatedQ: "Senchabot Extensions'ın Twitch ya da Kick ile bir bağı var mı?",
     affiliatedA:
-      "Hayır. Senchabot Extensions'ı, Twitch, Discord, Kick ve YouTube için açık kaynak bir topluluk botu olan Senchabot geliştiriyor. Twitch ya da Kick ile resmi bir bağlantısı, ortaklığı ya da onayı yok.",
+      "Hayır. Senchabot Extensions'ı, Twitch, Kick, YouTube, TikTok ve Discord için bir topluluk botu olan Senchabot geliştiriyor. Twitch, Kick, YouTube ya da TikTok ile resmi bir bağlantısı, ortaklığı ya da onayı yok.",
     appsQ: 'Hangi yayın programlarıyla çalışır?',
     appsA:
       'OBS Studio ve tarayıcı kaynağı (browser source) destekleyen diğer yayın programlarıyla. Her widget bir web adresi olarak çalışır, kaynağa bu adresi yapıştırırsın. Rehberlerimiz OBS Studio için yazıldı.',
     platformsQ: "Hangi widget'lar Twitch'i, hangileri Kick'i destekliyor?",
     platformsA:
-      "27'si de iki platformu destekliyor. Sohbet Kutusu, Emote Duvarı, Sub Sprout, Subathon Timer, Yayın Uyarıları, Abone Hedefi, Sayaç, Etkinlik Listesi, Kapanış Jeneriği, İzleyici Sırası, Destekçi Sıralaması, Alt Bant, Görev Listesi, Emote Kombosu, Öne Çıkan Mesaj, Bits & Kicks Hedefi, Hava Durumu, Sohbet Anketi, Yayın Geri Sayımı, IRL HUD Overlay ve Çark tek adreste Twitch ve Kick kanalını birlikte dinler. OBS Bridge iki sohbetten gelen komutları dinler ve her yetkili kullanıcı kendi platformuyla eklenir. Çekiliş her seferinde tek platformda çalışır, Twitch ya da Kick. Yayın Çerçeveleri, Sosyal Medya ve Şimdi Çalıyor sohbeti okumaz, bu yüzden iki platformda da aynı şekilde çalışır. Sohbet Kutusu'nda 7TV emote'ları iki platformda, BTTV ve FFZ emote'ları sadece Twitch'te görünür.",
+      "Hepsi iki platformu da destekliyor. Sohbet Kutusu, Emote Duvarı, Sub Sprout, Subathon Timer, Yayın Uyarıları, Abone Hedefi, Takipçi Hedefi, Sayaç, Etkinlik Listesi, Kapanış Jeneriği, İzleyici Sırası, Destekçi Sıralaması, Alt Bant, Görev Listesi, Hedef Listesi, Emote Kombosu, Ban Çekici, İlk Mesaj Karşılama, Hediye Menüsü, Hype Ölçer, Halat Çekme, Paraşüt Atlayışı, Öne Çıkan Mesaj, Bits & Kicks Hedefi, Destek Hedefi, Hava Durumu, Kar Yağışı, Sohbet Anketi, Yayın Geri Sayımı, Pomodoro Sayacı, IRL HUD Overlay, Klip Tekrarı ve Çark tek adreste Twitch ve Kick kanalını birlikte dinler. OBS Bridge iki sohbetten gelen komutları dinler ve her yetkili kullanıcı kendi platformuyla eklenir. Çekiliş her seferinde tek platformda çalışır, Twitch ya da Kick. Yayın Çerçeveleri, Sosyal Medya, Komut Döngüsü ve Şimdi Çalıyor sohbeti okumaz, bu yüzden iki platformda da aynı şekilde çalışır. Sohbet Kutusu'nda 7TV emote'ları iki platformda, BTTV ve FFZ emote'ları sadece Twitch'te görünür.",
     editQ: "Widget'ı sonradan nasıl değiştiririm?",
     editA:
-      "Kurulum sayfasında ayarları değiştir, yeni adresi kopyala ve OBS'te kaynağın URL alanındaki eski adresin yerine yapıştır. Sohbet Kutusu, Emote Duvarı, Sub Sprout, Subathon Timer, Yayın Uyarıları, Abone Hedefi, Sayaç, Etkinlik Listesi, Kapanış Jeneriği, İzleyici Sırası, Destekçi Sıralaması, Alt Bant, Görev Listesi, Emote Kombosu, Öne Çıkan Mesaj, Bits & Kicks Hedefi, Şimdi Çalıyor, Sohbet Anketi, Yayın Çerçeveleri, Sosyal Medya, Yayın Geri Sayımı, IRL HUD Overlay, Hava Durumu ve Çark'ta eski adresini kurulum sayfasındaki Widget URL alanına yapıştırırsan bütün ayarların geri yüklenir, baştan başlaman gerekmez.",
+      "Kurulum sayfasında ayarları değiştir, yeni adresi kopyala ve OBS'te kaynağın URL alanındaki eski adresin yerine yapıştır. Sohbet Kutusu, Emote Duvarı, Sub Sprout, Subathon Timer, Yayın Uyarıları, Abone Hedefi, Takipçi Hedefi, Sayaç, Etkinlik Listesi, Kapanış Jeneriği, İzleyici Sırası, Destekçi Sıralaması, Alt Bant, Görev Listesi, Hedef Listesi, Emote Kombosu, Ban Çekici, İlk Mesaj Karşılama, Hediye Menüsü, Hype Ölçer, Halat Çekme, Paraşüt Atlayışı, Öne Çıkan Mesaj, Bits & Kicks Hedefi, Destek Hedefi, Şimdi Çalıyor, Sohbet Anketi, Yayın Çerçeveleri, Sosyal Medya, Komut Döngüsü, Yayın Geri Sayımı, Pomodoro Sayacı, IRL HUD Overlay, Hava Durumu, Kar Yağışı, Klip Tekrarı ve Çark'ta eski adresini kurulum sayfasındaki Widget URL alanına yapıştırırsan bütün ayarların geri yüklenir, baştan başlaman gerekmez.",
     oldUrlsQ: 'Eski widget adreslerim çalışmaya devam eder mi?',
     oldUrlsA:
       "Evet. Güncellemeler mevcut adresleri bozmayacak şekilde yapılır: parametre adları, değerleri ve varsayılanları değişmez. Örneğin Sohbet Kutusu'ndaki eski keep=true hâlâ Süresiz anlamına gelir ve Sub Sprout eski channel ve platform parametrelerini hâlâ okur.",
@@ -3746,7 +3831,7 @@ export const tr: typeof en = {
     emptyA:
       'Sohbet Kutusu ve Emote Duvarı sohbette bir şey olana kadar şeffaf ve boştur, önce sohbete bir mesaj yaz. Hâlâ bir şey yoksa kanal alanına link değil sadece kanal adını yazdığından ve adın doğru olduğundan emin ol. Ayrıntılı kontrol listesi OBS rehberinde.',
     bugQ: 'Widget istemek ya da hata bildirmek için ne yapmalıyım?',
-    bugA: "GitHub'daki senchabot-opensource/monorepo deposunda yeni bir issue aç. Hata bildirirken widget adresini (şifre içeriyorsa şifreyi silerek), kullandığın yayın programını ve ne gördüğünü yaz. Fikirler için GitHub Discussions'ı ya da Senchabot Discord sunucusunu da kullanabilirsin.",
+    bugA: "GitHub'daki senchabot-opensource/monorepo deposunda yeni bir issue aç. Hata bildirirken widget adresini (şifre içeriyorsa şifreyi silerek), kullandığın yayın programını ve ne gördüğünü yaz. Fikirler için GitHub Discussions'ı ya da Senchabot Discord sunucusunu da kullanabilirsin. Konu extensions.senchabot.com'daki bulut sürümüyse [iletişim sayfasından](https://senchabot.com/dashboard/contact) yaz.",
     ctaTitle: 'Cevabını bulamadın mı?',
     ctaText:
       "Rehberlerde adım adım kurulum ve sorun giderme var. Hâlâ takıldıysan GitHub'da bize yaz.",

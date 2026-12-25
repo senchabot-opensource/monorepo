@@ -526,7 +526,8 @@ export async function runHeaderMenu({ chrome, base, path, setupPaths, check, noi
     return {
       expanded: button.getAttribute('aria-expanded') === 'true',
       open: !panel.hidden && panel.getBoundingClientRect().height > 0,
-      links: links.map((a) => new URL(a.href).pathname),
+      // A widget that opens in the cloud version keeps its full address.
+      links: links.map((a) => (a.origin === location.origin ? a.pathname : a.href)),
       focus: document.activeElement === button ? 'trigger' : links.indexOf(document.activeElement),
     };
   };
@@ -555,9 +556,10 @@ export async function runHeaderMenu({ chrome, base, path, setupPaths, check, noi
       { timeout: 3000, what: 'the menu to open on click' },
     );
     const missing = setupPaths.filter((p) => !opened.links.includes(p));
+    const own = opened.links.filter((link) => link.startsWith('/'));
     check(
-      `click opens it with every widget (${setupPaths.length})`,
-      opened.expanded && missing.length === 0 && opened.links.length === setupPaths.length,
+      `click opens it with every widget of this site (${setupPaths.length})`,
+      opened.expanded && missing.length === 0 && own.length === setupPaths.length,
       `links ${JSON.stringify(opened.links)}, missing ${JSON.stringify(missing)}`,
     );
     await page.click(WIDGETS_MENU);

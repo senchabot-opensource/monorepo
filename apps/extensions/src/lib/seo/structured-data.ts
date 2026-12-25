@@ -1,35 +1,50 @@
+import { EDITION } from '#/lib/edition';
 import { type Locale, translate } from '#/lib/i18n';
 import { type FaqEntry, SITE_URL } from '#/lib/i18n/seo';
 import { LINKS } from '#/lib/links';
+import { toPlainText } from '#/lib/rich-text';
 import { OG_IMAGE_SIZE, type OgImage, ogImageUrl, type PageMeta, pageUrl, SITE_NAME } from './head';
 
 type JsonLdNode = Record<string, unknown>;
 
 export const ORGANIZATION_ID = 'https://senchabot.com/#organization';
 export const WEBSITE_ID = `${SITE_URL}/#website`;
+/** This edition: the public repository these pages are built from. */
+export const SOURCE_ID = `${LINKS.repository}#community-edition`;
 
 /** Each language's home page is its own WebSite; the English one keeps the original @id. */
 export const getWebsiteId = (locale: Locale) =>
   locale === 'en' ? WEBSITE_ID : `${pageUrl('/', locale)}#website`;
 
+// The Organization, WebSite, WebPage and app nodes use the cloud version's @ids, so what they say
+// is about the cloud version; what is about this edition goes in `source`.
 const COPY = {
   organization: {
-    en: 'Senchabot is an open source, multi-platform community bot for Twitch, Discord, Kick and YouTube.',
-    de: 'Senchabot ist ein Open-Source-Community-Bot für mehrere Plattformen: Twitch, Discord, Kick und YouTube.',
-    tr: 'Senchabot, Twitch, Discord, Kick ve YouTube için açık kaynaklı, çok platformlu bir topluluk botu.',
-    es: 'Senchabot es un bot comunitario de código abierto y multiplataforma para Twitch, Discord, Kick y YouTube.',
-    fr: 'Senchabot est un bot communautaire open source et multiplateforme pour Twitch, Discord, Kick et YouTube.',
-    ja: 'Senchabotは、Twitch、Discord、Kick、YouTube向けの、オープンソースでマルチプラットフォームのコミュニティボットです。',
-    pt: 'Senchabot é um bot de comunidade de código aberto e multiplataforma para Twitch, Discord, Kick e YouTube.',
+    en: 'Senchabot is a multi-platform community bot for Twitch, Kick, YouTube, TikTok and Discord.',
+    de: 'Senchabot ist ein Community-Bot für mehrere Plattformen: Twitch, Kick, YouTube, TikTok und Discord.',
+    tr: 'Senchabot, Twitch, Kick, YouTube, TikTok ve Discord için çok platformlu bir topluluk botu.',
+    es: 'Senchabot es un bot comunitario multiplataforma para Twitch, Kick, YouTube, TikTok y Discord.',
+    fr: 'Senchabot est un bot communautaire multiplateforme pour Twitch, Kick, YouTube, TikTok et Discord.',
+    ja: 'Senchabotは、Twitch、Kick、YouTube、TikTok、Discord向けのマルチプラットフォームのコミュニティボットです。',
+    pt: 'Senchabot é um bot de comunidade multiplataforma para Twitch, Kick, YouTube, TikTok e Discord.',
   },
   website: {
-    en: 'Free, open source overlays and stream tools for Twitch and Kick, made by Senchabot. No login.',
-    de: 'Kostenlose Open-Source-Overlays und Stream-Tools für Twitch und Kick, gemacht von Senchabot. Ohne Login.',
-    tr: "Senchabot'tan Twitch ve Kick için ücretsiz, açık kaynaklı overlay'ler ve yayın araçları. Giriş yok.",
-    es: 'Overlays y herramientas de stream gratis y de código abierto para Twitch y Kick, hechos por Senchabot. Sin iniciar sesión.',
-    fr: 'Des overlays et outils de stream gratuits et open source pour Twitch et Kick, faits par Senchabot. Sans connexion.',
-    ja: 'Senchabotが作る、TwitchとKick向けの無料でオープンソースのオーバーレイと配信ツール。ログイン不要。',
-    pt: 'Overlays e ferramentas de live grátis e de código aberto para Twitch e Kick, feitos pelo Senchabot. Sem login.',
+    en: 'Free overlays and stream tools for Twitch and Kick, made by Senchabot. No login.',
+    de: 'Kostenlose Overlays und Stream-Tools für Twitch und Kick, gemacht von Senchabot. Ohne Login.',
+    tr: "Senchabot'tan Twitch ve Kick için ücretsiz overlay'ler ve yayın araçları. Giriş yok.",
+    es: 'Overlays y herramientas de stream gratis para Twitch y Kick, hechos por Senchabot. Sin iniciar sesión.',
+    fr: 'Des overlays et outils de stream gratuits pour Twitch et Kick, faits par Senchabot. Sans connexion.',
+    ja: 'Senchabotが作る、TwitchとKick向けの無料のオーバーレイと配信ツール。ログイン不要。',
+    pt: 'Overlays e ferramentas de live grátis para Twitch e Kick, feitos pelo Senchabot. Sem login.',
+  },
+  source: {
+    en: 'The open source Community Edition of Senchabot: the Twitch and Discord bots, the web dashboard and Senchabot Extensions. The Senchabot team hosts the cloud version, which has more platforms and widgets, at {bot} and {extensions}.',
+    de: 'Die quelloffene Community Edition von Senchabot: die Bots für Twitch und Discord, das Web-Dashboard und Senchabot Extensions. Die Cloud-Version mit mehr Plattformen und Widgets betreibt das Senchabot-Team auf {bot} und {extensions}.',
+    tr: "Senchabot'un açık kaynak Community Edition sürümü: Twitch ve Discord botları, Dashboard ve Senchabot Extensions. Daha fazla platform ve widget içeren bulut sürümünü Senchabot ekibi {bot} ve {extensions} adreslerinde sunuyor.",
+    es: 'La Community Edition de código abierto de Senchabot: los bots de Twitch y Discord, el panel web y Senchabot Extensions. El equipo de Senchabot aloja la versión en la nube, con más plataformas y widgets, en {bot} y {extensions}.',
+    fr: "La Community Edition open source de Senchabot : les bots Twitch et Discord, le tableau de bord web et Senchabot Extensions. L'équipe Senchabot héberge la version cloud, avec plus de plateformes et de widgets, sur {bot} et {extensions}.",
+    ja: 'Senchabotのオープンソース版、Community Editionです。TwitchとDiscordのボット、Webダッシュボード、Senchabot Extensionsが入っています。より多くのプラットフォームとウィジェットに対応するクラウド版は、Senchabotチームが{bot}と{extensions}で運営しています。',
+    pt: 'A Community Edition de código aberto do Senchabot: os bots da Twitch e do Discord, o painel web e o Senchabot Extensions. O time do Senchabot hospeda a versão na nuvem, com mais plataformas e widgets, em {bot} e {extensions}.',
   },
 } as const satisfies Record<string, Record<Locale, string>>;
 
@@ -56,6 +71,21 @@ const getWebsite = (locale: Locale): JsonLdNode => ({
   name: SITE_NAME,
   description: COPY.website[locale],
   inLanguage: locale,
+  publisher: { '@id': ORGANIZATION_ID },
+});
+
+const getSource = (locale: Locale): JsonLdNode => ({
+  '@type': 'SoftwareSourceCode',
+  '@id': SOURCE_ID,
+  name: `Senchabot ${EDITION}`,
+  description: COPY.source[locale]
+    .replace('{bot}', LINKS.senchabot)
+    .replace('{extensions}', SITE_URL),
+  url: LINKS.repository,
+  codeRepository: LINKS.repository,
+  programmingLanguage: ['TypeScript', 'Go'],
+  license: LINKS.license,
+  isAccessibleForFree: true,
   publisher: { '@id': ORGANIZATION_ID },
 });
 
@@ -101,14 +131,15 @@ export function getFaqNode(path: string, entries: readonly FaqEntry[], locale: L
     mainEntity: entries.map(([question, answer]) => ({
       '@type': 'Question',
       name: translate(locale, question),
-      acceptedAnswer: { '@type': 'Answer', text: translate(locale, answer) },
+      acceptedAnswer: { '@type': 'Answer', text: toPlainText(translate(locale, answer)) },
     })),
   };
 }
 
 /**
  * One JSON-LD `@graph` per page: Senchabot as the Organization every node's publisher points to,
- * the WebSite, the WebPage, and the page's breadcrumb, main entity and FAQ when it has them.
+ * the WebSite, the Community Edition's source code, the WebPage, and the page's breadcrumb, main
+ * entity and FAQ when it has them.
  */
 export function getPageGraph(page: GraphPage, options: PageGraphOptions = {}) {
   const { breadcrumbs, faq, mainEntity } = options;
@@ -119,13 +150,20 @@ export function getPageGraph(page: GraphPage, options: PageGraphOptions = {}) {
     '@id': `${url}#webpage`,
     url,
     name: page.meta.title,
-    description: page.meta.description,
+    // The home page's meta description names this edition; this node is the cloud version's page.
+    description: page.path === '/' ? COPY.website[locale] : page.meta.description,
     inLanguage: locale,
     isPartOf: ref(getWebsiteId(locale)),
     publisher: ref(ORGANIZATION_ID),
     primaryImageOfPage: imageObject(page.image),
+    mentions: ref(SOURCE_ID),
   };
-  const nodes: JsonLdNode[] = [getOrganization(locale), getWebsite(locale), webPage];
+  const nodes: JsonLdNode[] = [
+    getOrganization(locale),
+    getWebsite(locale),
+    getSource(locale),
+    webPage,
+  ];
 
   if (breadcrumbs?.length) {
     const trail: Crumb[] = [{ name: translate(locale, 'common.home'), path: '/' }, ...breadcrumbs];
@@ -185,7 +223,6 @@ export function getAppNode({
     featureList: features,
     image: ogImageUrl(image),
     screenshot: ogImageUrl(image),
-    license: LINKS.license,
     publisher: ref(ORGANIZATION_ID),
   };
 }

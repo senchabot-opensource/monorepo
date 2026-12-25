@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { type ComponentType, useEffect, useMemo, useState } from 'react';
+import { CloudCards } from '#/components/cloud-cards';
 import { CtaBand } from '#/components/cta-band';
 import { ExternalLink } from '#/components/external-link';
 import { FaqList } from '#/components/faq-list';
@@ -29,6 +30,7 @@ import { SiteLayout } from '#/components/site-layout';
 import { StepsList } from '#/components/steps-list';
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from '#/components/ui/button-styles';
 import { WidgetFilter } from '#/components/widget-filter';
+import { CLOUD_WIDGETS, LISTED_WIDGETS } from '#/lib/cloud';
 import { type Locale, type TranslationKey, translate, useI18n } from '#/lib/i18n';
 import { getParamsLocale } from '#/lib/i18n/paths';
 import type { FaqEntry } from '#/lib/i18n/seo';
@@ -43,7 +45,6 @@ import {
   OVERLAYS,
   readCategory,
   TOOLS,
-  WIDGETS,
   type WidgetPlatform,
 } from '#/lib/widgets';
 
@@ -58,7 +59,7 @@ export const Route = createFileRoute('/{-$locale}/')({
           id: `${pageUrl('/', locale)}#widgets`,
           locale,
           name: WIDGET_LIST_NAME[locale],
-          items: WIDGETS.map((widget) => ({
+          items: LISTED_WIDGETS.map((widget) => ({
             name: translate(locale, widget.nameKey),
             path: widget.setupPath,
             description: translate(locale, widget.taglineKey),
@@ -81,6 +82,7 @@ const WIDGET_LIST_NAME: Record<Locale, string> = {
 };
 
 const FAQ: FaqEntry[] = [
+  ['faqPage.editionQ', 'faqPage.editionA'],
   ['home.faq1Q', 'home.faq1A'],
   ['home.faq2Q', 'home.faq2A'],
   ['home.faq3Q', 'home.faq3A'],
@@ -243,10 +245,12 @@ function WorksWith() {
 // (portrait) stays a single column two rows tall and the other overlays fill in beside and under
 // it, the goal strips run two columns wide, and the tools are flat cards, two to a row. Dense flow
 // backfills a span that can't fit. A category filter leaves fewer cards, so they're solved again.
+// The cloud version's widgets have no demo to size a card by, so they follow in rows of their own.
 const GALLERY_GROUPS = [
   {
     key: 'overlays',
     widgets: inGalleryOrder(OVERLAYS),
+    cloud: CLOUD_WIDGETS.filter((widget) => widget.kind === 'overlay'),
     lgColumns: 3,
     lead: 'home.overlaysLead',
     columns: 'sm:grid-cols-2 lg:grid-cols-3',
@@ -254,6 +258,7 @@ const GALLERY_GROUPS = [
   {
     key: 'tools',
     widgets: TOOLS,
+    cloud: CLOUD_WIDGETS.filter((widget) => widget.kind === 'tool'),
     lgColumns: 2,
     lead: 'home.toolsLead',
     columns: 'sm:grid-cols-2',
@@ -305,8 +310,8 @@ function Gallery() {
           sm: getGalleryShapes(widgets, 2),
           lg: getGalleryShapes(widgets, group.lgColumns),
         };
-        return { ...group, widgets, shapes };
-      }).filter((group) => group.widgets.length > 0),
+        return { ...group, widgets, shapes, cloud: inCategory(group.cloud, category) };
+      }).filter((group) => group.widgets.length + group.cloud.length > 0),
     [category],
   );
 
@@ -317,7 +322,7 @@ function Gallery() {
         title={t('home.galleryTitle')}
         lead={t('home.galleryLead')}
       />
-      <WidgetFilter widgets={WIDGETS} value={category} onChange={choose} className="mt-8" />
+      <WidgetFilter widgets={LISTED_WIDGETS} value={category} onChange={choose} className="mt-8" />
       <div className="mt-10 space-y-14">
         {groups.map((group) => (
           <div key={group.key}>
@@ -349,6 +354,7 @@ function Gallery() {
                 </li>
               ))}
             </ul>
+            {group.cloud.length > 0 && <CloudCards widgets={group.cloud} className="mt-5" />}
           </div>
         ))}
       </div>
