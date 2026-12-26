@@ -26,10 +26,14 @@ func TestMakeUniqueArray(t *testing.T) {
 			expected:    []string{"abc", "def"},
 		},
 		{
-
 			description: "with the unique elements",
 			input:       []string{"abc", "def", "ghi"},
 			expected:    []string{"abc", "def", "ghi"},
+		},
+		{
+			description: "deduplicates after removing exclamation prefix",
+			input:       []string{"!abc", "abc", "!def"},
+			expected:    []string{"abc", "def"},
 		},
 	}
 
@@ -38,6 +42,38 @@ func TestMakeUniqueArray(t *testing.T) {
 			uniqueArr := helper.MakeUniqueArray(testCase.input)
 
 			assert.Equal(t, testCase.expected, uniqueArr, "they should be equal")
+		})
+	}
+}
+
+func TestGetAliasCommandCreateParams(t *testing.T) {
+	testCases := []struct {
+		description string
+		input       []string
+		command     string
+		aliases     []string
+	}{
+		{
+			description: "lowercases and trims aliases",
+			input:       []string{"Hello", "Hi", "!HI", "hi"},
+			command:     "hello",
+			aliases:     []string{"hi"},
+		},
+		{
+			description: "normalizes command and aliases",
+			input:       []string{"!Game", "!Yo", "Yo"},
+			command:     "game",
+			aliases:     []string{"yo"},
+		},
+	}
+
+	for _, testCase := range testCases {
+		t.Run(testCase.description, func(t *testing.T) {
+			command, aliases, ok := helper.GetAliasCommandCreateParams(testCase.input)
+
+			assert.True(t, ok)
+			assert.Equal(t, testCase.command, command)
+			assert.Equal(t, testCase.aliases, aliases)
 		})
 	}
 }

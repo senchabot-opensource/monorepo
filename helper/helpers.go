@@ -92,7 +92,11 @@ func GetAliasCommandCreateParams(params []string) (string, []string, bool) {
 	params = params[1:]
 
 	command = TrimExclamationPrefix(command)
-	aliasCommands := MakeUniqueArray(params)
+	normalizedAliases := make([]string, 0, len(params))
+	for _, param := range params {
+		normalizedAliases = append(normalizedAliases, strings.ToLower(TrimExclamationPrefix(param)))
+	}
+	aliasCommands := MakeUniqueArray(normalizedAliases)
 
 	return command, aliasCommands, true
 }
@@ -113,9 +117,9 @@ func MakeUniqueArray(stringSlice []string) []string {
 	keys := make(map[string]bool)
 	list := []string{}
 	for _, entry := range stringSlice {
+		entry = TrimExclamationPrefix(entry)
 		if _, value := keys[entry]; !value {
 			keys[entry] = true
-			entry = TrimExclamationPrefix(entry)
 			list = append(list, entry)
 		}
 	}
